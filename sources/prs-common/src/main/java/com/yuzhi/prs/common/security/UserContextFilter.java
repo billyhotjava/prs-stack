@@ -5,6 +5,9 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -37,8 +40,8 @@ public class UserContextFilter extends OncePerRequestFilter {
         Set<String> roles = split(request.getHeader(H_ROLES));
         UserContextHolder.set(new CurrentUser(
             userId,
-            request.getHeader(H_USERNAME),
-            request.getHeader(H_NICKNAME),
+            decode(request.getHeader(H_USERNAME)),
+            decode(request.getHeader(H_NICKNAME)),
             roles,
             request.getHeader(H_DEPT),
             request.getHeader(H_TENANT)));
@@ -47,6 +50,15 @@ public class UserContextFilter extends OncePerRequestFilter {
     } finally {
       UserContextHolder.clear();
     }
+  }
+
+  /** HTTP 头只能可靠传输 ASCII，姓名等文本按 URL 编码传递。 */
+  public static String encode(String value) {
+    return value == null ? "" : URLEncoder.encode(value, StandardCharsets.UTF_8);
+  }
+
+  private static String decode(String value) {
+    return value == null ? null : URLDecoder.decode(value, StandardCharsets.UTF_8);
   }
 
   private static Set<String> split(String csv) {

@@ -14,6 +14,5 @@
 ## 验证
 ```bash
 helm lint deploy/helm/prs-service
-helm template prs-shadow deploy/helm/prs-service --values deploy/helm/prs-service/values.yaml
+helm template prs-app deploy/helm/prs-service --values deploy/helm/prs-service/values.yaml
 ```
-结论记入 `it/baseline.md` 附注（F4/T03）。

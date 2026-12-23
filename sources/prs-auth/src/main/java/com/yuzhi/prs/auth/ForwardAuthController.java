@@ -5,10 +5,11 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -22,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Traefik forwardAuth 端点。Traefik 把原始请求的 Authorization/Cookie 原样转发到此；
  * 本端点返回 2xx + X-DTS-* 响应头（Traefik 按 authResponseHeaders 回注为下游请求头），
- * 否则 401。下游服务只信任头，不验 token。
+ * 否则 401；身份有效但没有唯一租户时 403。下游服务只信任头，不验 token。
  *
  * 双模：① Authorization: Bearer JWT（PC/API）；② Cookie PRS_SESSION（H5/BFF 会话）。
  */
@@ -33,6 +34,8 @@ public class ForwardAuthController {
   private static final Set<String> IGNORED_ROLES = Set.of(
       "default-roles-flower-test", "default-roles-flower",
       "offline_access", "uma_authorization");
+
+  private static final Pattern TENANT_GROUP = Pattern.compile("/?tenants/(\\d+)(/.*)?");
 
   private static final Logger log = LoggerFactory.getLogger(ForwardAuthController.class);
 
@@ -46,16 +49,23 @@ public class ForwardAuthController {
 
   @GetMapping("/forward")
   public ResponseEntity<?> forward(HttpServletRequest request) {
-    return resolve(request)
-        .map(id -> ResponseEntity.ok()
-            .header(UserContextFilter.H_USER_ID, id.userId())
-            .header(UserContextFilter.H_USERNAME, orEmpty(id.username()))
-            .header(UserContextFilter.H_NICKNAME, orEmpty(id.nickName()))
-            .header(UserContextFilter.H_ROLES, String.join(",", id.roles()))
-            .header(UserContextFilter.H_DEPT, orEmpty(id.deptCode()))
-            .header(UserContextFilter.H_TENANT, orEmpty(id.tenantId()))
-            .build())
-        .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+    Optional<Identity> identity = resolve(request);
+    if (identity.isEmpty()) {
+      return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+    }
+    Identity id = identity.get();
+    if (id.tenantId() == null) {
+      log.warn("forward auth: user {} has no unique tenant", id.userId());
+      return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+    }
+    return ResponseEntity.ok()
+        .header(UserContextFilter.H_USER_ID, id.userId())
+        .header(UserContextFilter.H_USERNAME, UserContextFilter.encode(id.username()))
+        .header(UserContextFilter.H_NICKNAME, UserContextFilter.encode(id.nickName()))
+        .header(UserContextFilter.H_ROLES, String.join(",", id.roles()))
+        .header(UserContextFilter.H_DEPT, id.deptCode() == null ? "" : id.deptCode())
+        .header(UserContextFilter.H_TENANT, id.tenantId())
+        .build();
   }
 
   private Optional<Identity> resolve(HttpServletRequest request) {
@@ -104,48 +114,34 @@ public class ForwardAuthController {
       }
     }
     roles.removeAll(IGNORED_ROLES);
-    String tenant = null;
-    Object groups = jwt.getClaim("groups");
-    if (groups instanceof Collection<?> c) {
-      for (Object g : c) {
-        String s = String.valueOf(g);
-        String t = tenantOf(s);
-        if (t != null) {
-          tenant = t;
-          break;
-        }
-      }
-    }
     return Optional.of(new Identity(
         userId,
         jwt.getClaimAsString("preferred_username"),
         jwt.getClaimAsString("name"),
         roles,
         null,
-        tenant == null ? "default" : tenant));
+        uniqueTenant(jwt.getClaim("groups"))));
   }
 
-  /** groups 形如 /tenants/{id}[...] 取首段；兼容无前导斜杠。 */
-  static String tenantOf(String group) {
-    if (group == null) {
+  /** groups 形如 /tenants/{数字 id}[/...]。没有或属于多个租户时返回 null，由调用方拒绝。 */
+  static String uniqueTenant(Object groups) {
+    if (!(groups instanceof Collection<?> c)) {
       return null;
     }
-    String s = group.startsWith("/") ? group.substring(1) : group;
-    String[] parts = s.split("/");
-    if (parts.length >= 2 && "tenants".equals(parts[0]) && !parts[1].isBlank()) {
-      return parts[1];
+    Set<String> tenants = new HashSet<>();
+    for (Object g : c) {
+      Matcher m = TENANT_GROUP.matcher(String.valueOf(g));
+      if (m.matches()) {
+        tenants.add(m.group(1));
+      }
     }
-    return null;
+    return tenants.size() == 1 ? tenants.iterator().next() : null;
   }
 
   private Optional<Identity> fromSession(String sessionId) {
     return sessions.validate(sessionId)
         .map(d -> new Identity(d.userId(), d.username(), d.nickName(), d.roles(),
-            d.deptCode(), d.tenantId() == null ? "default" : d.tenantId()));
-  }
-
-  private static String orEmpty(String s) {
-    return s == null ? "" : s;
+            d.deptCode(), d.tenantId()));
   }
 
   private record Identity(String userId, String username, String nickName, Set<String> roles,

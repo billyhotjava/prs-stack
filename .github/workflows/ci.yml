@@ -3,11 +3,30 @@ name: prs-ci
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
 
 jobs:
-  verify:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Build and test (unit, module boundaries, PostgreSQL integration)
+        run: mvn -B -f sources/pom.xml verify
+
+      - name: Check compose file
+        run: docker compose -f sources/deploy/docker-compose.dev.yml config --quiet
+
+  # 3 月原型，仅作参考保留
+  prototype:
     runs-on: ubuntu-latest
 
     steps:
@@ -21,17 +40,17 @@ jobs:
           java-version: "21"
           cache: maven
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Install frontend dependencies
         working-directory: frontend

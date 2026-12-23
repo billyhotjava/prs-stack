@@ -1,19 +1,10 @@
-# TEMPLATE — 新服务接入模板（prs-shadow 为范本）
+# 新增业务模块
 
-## 新建一个服务（如 prs-biz）
-1. 复制 `prs-shadow/` 为新目录，改名包与类（`com.yuzhi.prs.shadow` → `com.yuzhi.prs.biz`）。
-2. parent `pom.xml` 加 `<module>`；新服务 pom 沿用 shadow 依赖，按需加：
-   JPA+Liquibase+PG（要建表时，Liquibase change-log 指向自有目录）、Redis（要会话/缓存时）。
-3. 启动类加 `@Import(PrsCommonConfig.class)`（R 信封/异常/Long 转字符串/上下文/OpenAPI 全得）。
-4. 需要鉴权的接口：从 `UserContextHolder.get()` 取身份，为空抛 `BizException(401, "未登录")`；
-   不要在服务里验 token（网关 forwardAuth 已做）。
-5. Dockerfile 复制 shadow 的改模块名；`deploy/traefik/dynamic/prs.yml` 加 router
-   （受保护路径挂 `prs-forward-auth` 中间件；公开路径直通）。
-6. 需要新表：在自有 `db/changelog/` 加 changeSet（禁止 @Table 手动建表、禁止跨服务直连他库表）。
+PRS 是模块化单体。新增业务域 = 在 `prs-app` 的 `com.yuzhi.prs.app` 下加一个直接子包，不新建服务。
 
-## 默认即得、不许绕过
-tenant 字段（新表必备，DataScope 二期强制）、审计字段（create_by/time）、
-幂等键（写接口必备，Sprint-2 规范细化）、outbox（领域事件经 outbox 表，Kafka 接入后由 relay 投递）。
-
-## 本模板验证状态
-F2/T03：prs-shadow 即模板实例，本地启动 + 默认能力（401/信封/文档）已验证（见任务实际结果）。
+1. 建包 `com.yuzhi.prs.app.<模块>`，写 `package-info.java`，用 `@ApplicationModule(allowedDependencies = …)` 声明允许依赖的模块。
+2. 包根目录的 `public` 类型是对其他模块开放的 API；实现类用包内可见，或放进子包。`ModularityTest` 会拒绝越界引用和循环依赖。
+3. 需要同事务的跨模块写入，调用对方模块的公开服务；事后通知类协作发布领域事件。禁止直接读写其他模块的表。
+4. 表放 `prs` schema，用 Flyway 新增 `V{n}__{说明}.sql`，必须有 `tenant_id`，并照 `V2__project.sql` 启用 `ENABLE` + `FORCE ROW LEVEL SECURITY` 和策略。`TenantIsolationIT` 会检查遗漏。
+5. 读写业务表的服务方法必须带 `@Transactional`（只读用 `readOnly = true`）；租户在事务开始时设置，事务外查询返回 0 行。
+6. 接口路径 `/api/v1/<资源>`，返回 `R<T>`，分页用 `PageResult<T>`。`/api/**` 默认要求登录。

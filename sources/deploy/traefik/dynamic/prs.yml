@@ -1,32 +1,16 @@
-# 受保护路径走 forwardAuth（鉴权服务双模验证），成功后回注 X-DTS-* 头给下游。
-# 白名单（健康检查、鉴权服务自身）直通，避免认证环路。
-# /api/internal/sync 为集群内同步端点（dev 直通；生产靠 NetworkPolicy 限制，见 T05）。
+# 边缘只暴露 /api/v1（forwardAuth 鉴权）和健康检查。
+# 鉴权端点由 Traefik 经内网直接调用，不对外路由；内部端点一律不在此登记。
+# Traefik 会先清除客户端自带的 authResponseHeaders 同名头，再写入鉴权结果，外部无法伪造身份。
 http:
   routers:
-    prs-auth-internal:
-      rule: "PathPrefix(`/api/internal/auth`)"
-      service: prs-auth
-      entryPoints: ["web"]
-
     prs-health:
-      rule: "PathPrefix(`/actuator/health`)"
-      service: prs-shadow
+      rule: "Path(`/actuator/health`)"
+      service: prs-app
       entryPoints: ["web"]
 
-    prs-internal-sync:
-      rule: "PathPrefix(`/api/internal/sync`)"
-      service: prs-project
-      entryPoints: ["web"]
-
-    prs-projects:
-      rule: "PathPrefix(`/api/prs/`)"
-      service: prs-project
-      entryPoints: ["web"]
-      middlewares: ["prs-forward-auth"]
-
-    prs-shadow:
-      rule: "PathPrefix(`/api/`)"
-      service: prs-shadow
+    prs-api:
+      rule: "PathPrefix(`/api/v1/`)"
+      service: prs-app
       entryPoints: ["web"]
       middlewares: ["prs-forward-auth"]
 
@@ -46,15 +30,7 @@ http:
           - "X-DTS-Tenant-Id"
 
   services:
-    prs-auth:
+    prs-app:
       loadBalancer:
         servers:
-          - url: "http://prs-auth:8081"
-    prs-shadow:
-      loadBalancer:
-        servers:
-          - url: "http://prs-shadow:8083"
-    prs-project:
-      loadBalancer:
-        servers:
-          - url: "http://prs-project:8084"
+          - url: "http://prs-app:8080"
