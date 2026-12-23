@@ -1,0 +1,177 @@
+旧表,字段数,注释,实体,结构来源,去向
+DATABASECHANGELOGLOCK,4,,,2024 年脚本,不迁
+a_afforest_account,15,,AfforestAccount,2024 年脚本,F16/S3
+a_back_green,27,,DayBackGreen,2024 年脚本,F10/S4
+a_biz_batch,19,,,2024 年脚本,不迁
+a_biz_batch_item,20,,,2024 年脚本,不迁
+a_biz_batch_item_detail,33,,,2024 年脚本,不迁
+a_collection_item,5,,CollectionItem,2024 年脚本,F16/S5
+a_collection_record,19,,CollectionRecord,2024 年脚本,F16/S5
+a_flower_biz_accounting,31,,FlowerBizAccounting,2024 年脚本,F16/S1
+a_green_accounting,43,对账明细表-项目点应收月结算明细表,GreenAccounting,2024 年脚本,F16/S1
+a_green_accounting_temp,39,,GreenAccountTemp,2024 年脚本,F16/S1
+a_invoice_info,33,,InvoiceInfo,2024 年脚本,F16/S4
+a_invoice_item,5,,InvoiceItem,2024 年脚本,F16/S4
+a_invoice_record,,,InvoiceRecord,缺完整建表脚本，需从生产导出,F16/S4
+a_month_accounting,44,月对账表-项目点应收月结算表,MonthAccounting,2024 年脚本,F16/S1
+a_month_rent_snapshot,,,MonthRentSnapshot,缺完整建表脚本，需从生产导出,F16/S1
+a_sale_account,13,,SaleAccount,2024 年脚本,F16/S3
+a_sale_account_rent_item,18,,SaleInRentItem,2024 年脚本,F16/S3
+b_design_compose,16,公司组合设计表,DesignCompose,2024 年脚本,F8/S3
+b_goods,16,物品信息表,Goods,2024 年脚本,F8/S1
+b_goods_attribute,10,物品属性,GoodsAttribute,2024 年脚本,F8/S1
+b_goods_attribute_item,4,物品属性明细,GoodsAttributeItem,2024 年脚本,F8/S1
+b_goods_classify,9,备品分类表,GoodsClassify,2024 年脚本,F8/S1
+b_goods_price,16,物品价格表,GoodsPrice,2024 年脚本,F8/S2
+b_goods_price_attribute_item,6,物品价格属性关联表,GoodsPriceAttributeItem,2024 年脚本,F8/S2
+b_goods_price_record,7,价格记录表,GoodsPriceRecord,2024 年脚本,F8/S2
+b_goods_relation_attribute,6,物品关联属性,GoodsRelationAttribute,2024 年脚本,F8/S1
+b_subject,12,科目配置表,Subject,2024 年脚本,F18/S1
+back_project_green,22,,ProjectGreenBack,2024 年脚本,F10/S4
+back_project_put_place,10,,ProjectPutPlace,2024 年脚本,F10/S4
+back_project_put_place_item,19,,ProjectPutPlaceItem,2024 年脚本,F10/S4
+back_settle_month,5,,SettleMonthBack,2024 年脚本,F10/S4
+bi_curing_green_problem,,,BiCuringGreenProblemBo,缺完整建表脚本，需从生产导出,不迁
+bi_green_change_total,,,BiGreenChangeTotalBo,缺完整建表脚本，需从生产导出,不迁
+bi_project_change_scale,,,BiProjectChangeScaleBo,缺完整建表脚本，需从生产导出,不迁
+bi_project_green_total,,,BiProjectGreenTotalBo,缺完整建表脚本，需从生产导出,不迁
+bi_project_info,,,BiProjectInfoBo,缺完整建表脚本，需从生产导出,不迁
+bi_purchase_price_total,,,BiPurchasePriceTotalBo,缺完整建表脚本，需从生产导出,不迁
+bi_real_statistics,,,BiRealStatisticsBo,缺完整建表脚本，需从生产导出,不迁
+f_account_period,,,AccountPeriod,缺完整建表脚本，需从生产导出,F18/S1
+f_advance_approval_node,9,,,2024 年脚本,F17/S1
+f_advance_info,36,,AdvanceInfo,2024 年脚本,F17/S1
+f_advance_offset_record,6,,AdvanceOffsetRecord,2024 年脚本,F17/S1
+f_apply_supply_record,7,,ApplySupplyRecord,2024 年脚本,F6/S2
+f_bank_statement,,,BankStatement,缺完整建表脚本，需从生产导出,F18/S5
+f_bank_template,,,BankTemplate,缺完整建表脚本，需从生产导出,F18/S5
+f_expense_account_info,35,,ExpenseAccountInfo,2024 年脚本,F17/S2
+f_expense_account_item,10,,ExpenseAccountItem,2024 年脚本,F17/S2
+f_expense_purchase_item,14,,ExpensePurchaseGoodItem,2024 年脚本,F17/S3
+f_finance_voucher,,,FinanceVoucher,缺完整建表脚本，需从生产导出,F18/S4
+f_finance_voucher_item,,,FinanceVoucherItem,缺完整建表脚本，需从生产导出,F18/S4
+f_pay_record,33,凭证记录表,PayRecord,2024 年脚本,F17/S4
+f_project_month_rent,,,ProjectMonthRent,缺完整建表脚本，需从生产导出,F16/S1
+f_settled_items,,,SettledItems,缺完整建表脚本，需从生产导出,F18/S2
+f_settlement,,,Settlement,缺完整建表脚本，需从生产导出,F18/S2
+f_settlement_item,,,SettlementItem,缺完整建表脚本，需从生产导出,F18/S2
+f_settlement_purchase_invoice,,,SettlementPurchaseInvoice,缺完整建表脚本，需从生产导出,F17/S3
+f_voucher,,,Voucher,缺完整建表脚本，需从生产导出,F18/S4
+f_voucher_item,,,VoucherItem,缺完整建表脚本，需从生产导出,F18/S4
+g_spel_rules,,,SpELRules,缺完整建表脚本，需从生产导出,F18/S3
+i_pendulum_budget,23,初摆预算表,PendulumBudget,2024 年脚本,F15/S4
+i_pendulum_budget_item,5,初摆预算明细表,PendulumBudgetItem,2024 年脚本,F15/S4
+i_pendulum_delivery_info,20,,PendulumDeliveryInfo,2024 年脚本,F15/S4
+i_pendulum_delivery_info_item,11,,PendulumDeliveryInfoItem,2024 年脚本,F15/S4
+i_pendulum_final_account_green,14,,PendulumFinalAccountGreen,2024 年脚本,F15/S4
+i_pendulum_final_account_other,6,,PendulumFinalAccountOther,2024 年脚本,F15/S4
+i_pendulum_final_accounts,8,,PendulumFinalAccounts,2024 年脚本,F15/S4
+i_pendulum_green_plan,28,初摆绿植方案,PendulumGreenPlan,2024 年脚本,F15/S4
+i_pendulum_imprest,18,初摆备用金申请表,PendulumImprest,2024 年脚本,F15/S4
+i_pendulum_info,23,初摆信息表,PendulumInfo,2024 年脚本,F15/S4
+i_pendulum_personnel,15,初摆人员需求表,PendulumPersonnel,2024 年脚本,F15/S4
+i_pendulum_purchase,20,,PendulumPurchase,2024 年脚本,F15/S4
+i_pendulum_purchase_item,14,,PendulumPurchaseItem,2024 年脚本,F15/S4
+i_pendulum_stock,13,项目点初摆库存,PendulumStock,2024 年脚本,F15/S4
+i_pendulum_work_record,9,,PendulumWorkRecord,2024 年脚本,F15/S4
+i_purchase_info,17,,PendulumPurchaseInfo,2024 年脚本,F15/S4
+i_purchase_item,18,,PendulumPurchaseInfoItem,2024 年脚本,F15/S4
+p_contract,41,合同信息表,Contract,2024 年脚本,F9/S2
+p_contract_dept,10,合同部门信息,ContractDept,2024 年脚本,F9/S2
+p_contract_rentfee,,,ContractRentFee,缺完整建表脚本，需从生产导出,F9/S3
+p_contract_rentfee_log,,,ContractFeeLog,缺完整建表脚本，需从生产导出,F9/S3
+p_curing_green,6,养护绿植记录表,CuringGreen,2024 年脚本,F14/S1
+p_curing_position,8,摆位养护关联表,CuringPosition,2024 年脚本,F9/S5
+p_curing_schedule,,,CuringSchedule,缺完整建表脚本，需从生产导出,F14/S3
+p_curing_schedule_record,,,CuringScheduleRecord,缺完整建表脚本，需从生产导出,F14/S3
+p_customer,18,客户信息表,Customer,2024 年脚本,F9/S1
+p_customer_user,14,客户用户表,CustomerUser,2024 年脚本,F9/S1
+p_floor_layer,12,楼层信息表,FloorLayer,2024 年脚本,F9/S5
+p_floor_number,11,楼号信息表,FloorNumber,2024 年脚本,F9/S5
+p_position,24,项目点摆位信息表,Position,2024 年脚本,F9/S5
+p_position_adjustment,23,,PositionAdjustment,2024 年脚本,F10/S3
+p_position_adjustment_item,20,,PositionAdjustmentItem,2024 年脚本,F10/S3
+p_problem_record,15,,ProblemRecord,2024 年脚本,F14/S1
+p_project,37,项目点表,Project,2024 年脚本,F9/S4
+p_project_cost_config,16,,ProjectCostConfig,2024 年脚本,F16/S2
+p_project_extra_green,20,,ProjectExtraGreen,2024 年脚本,F10/S1
+p_project_good_alias,17,,ProjectGoodAlias,2024 年脚本,F16/S2
+p_project_green,34,,ProjectGreen,2024 年脚本,F10/S1
+p_project_green_item,5,,ProjectGreenItem,2024 年脚本,F10/S1
+p_project_green_sett,9,,ProjectGreenSett,2024 年脚本,F10/S1
+p_project_role,25,,ProjectRole,2024 年脚本,F9/S4
+p_project_settlement_config,19,项目点结算配置,ProjectSettlementConfig,2024 年脚本,F16/S2
+p_project_settlement_record,23,,ProjectSettlementRecord,2024 年脚本,F16/S1
+p_project_user_settlement_record,23,,ProjectUserSettlementRecord,2024 年脚本,F16/S1
+r_config_info,16,,ReportConfigInfo,2024 年脚本,F23/S2
+r_fine_report_config,17,,FineReportConfig,2024 年脚本,不迁
+r_fine_report_role,9,,FineReportRole,2024 年脚本,不迁
+r_month_register_cost,8,,RegisterCost,2024 年脚本,F23/S2
+r_month_reprot_info,12,,MonthReportInfo,2024 年脚本,F23/S2
+r_month_reprot_item,14,,MonthReportItem,2024 年脚本,F23/S2
+s_stock_info,21,库存信息表,StockInfo,2024 年脚本,F13/S1
+s_stock_item,11,,StockItem,2024 年脚本,F13/S1
+s_storehouse_info,15,库房信息表,StorehouseInfo,2024 年脚本,F13/S1
+t_allocation,32,库房调拨信息主表,Allocation,2024 年脚本,F13/S3
+t_allocation_item,12,,AllocationItem,2024 年脚本,F13/S3
+t_back_good_info,21,,BackGoodInfo,2024 年脚本,F13/S4
+t_back_good_item,10,,BackGoodItem,2024 年脚本,F13/S4
+t_change_info,34,,ChangeInfo,2024 年脚本,F11/S6
+t_curing_record,15,养护记录主表,CuringRecord,2024 年脚本,F14/S1
+t_curing_record_item,19,,CuringRecordItem,2024 年脚本,F14/S1
+t_daily_task_info,47,,DailyTaskInfo,2024 年脚本,F15/S1
+t_daily_task_item,23,,DailyTaskItem,2024 年脚本,F15/S1
+t_daily_task_log,8,,DailyTaskLog,2024 年脚本,F15/S1
+t_delivery_info,28,配送信息表,DeliveryInfo,2024 年脚本,F12/S3
+t_delivery_item,16,,DeliveryItem,2024 年脚本,F12/S3
+t_ex_warehouse_info,30,出库信息表,ExWarehouseInfo,2024 年脚本,F13/S2
+t_ex_warehouse_item,12,出库明细表,ExWarehouseItem,2024 年脚本,F13/S2
+t_flower_biz_info,78,报花业务主表,FlowerBizInfo,2024 年脚本,F11/S1
+t_flower_biz_item,62,报花业务表,FlowerBizItem,2024 年脚本,F11/S1
+t_flower_biz_item_detailed,8,,FlowerBizItemDetailed,2024 年脚本,F11/S1
+t_flower_biz_log,10,,FlowerBizLog,2024 年脚本,F11/S1
+t_flower_extra_cost,17,,FlowerExtraCost,2024 年脚本,F11/S1
+t_flower_rent_time_log,8,,FlowerRentTimeChangeLog,2024 年脚本,F11/S1
+t_frm_loss,24,报损信息表,FrmLoss,2024 年脚本,F13/S4
+t_frm_loss_item,11,,FrmLossItem,2024 年脚本,F13/S4
+t_inventory_green,25,,InventoryGreen,2024 年脚本,F14/S4
+t_inventory_info,10,,InventoryInfo,2024 年脚本,F14/S4
+t_inventory_item,15,,InventoryItem,2024 年脚本,F14/S4
+t_inventory_room_info,5,,InventoryRoomInfo,2024 年脚本,F14/S4
+t_inventory_room_item,15,,InventoryRoomItem,2024 年脚本,F14/S4
+t_msg_info,11,,MsgInfo,2024 年脚本,F5/S3
+t_plan_purchase_info,21,计划采购表,PlanPurchaseInfo,2024 年脚本,F12/S1
+t_plan_purchase_item,14,计划采购明细表,PlanPurchaseItem,2024 年脚本,F12/S1
+t_plant_picking_good,25,,PlantPickingGood,2024 年脚本,F12/S1
+t_purchase_info,15,市场采购信息主表,PurchaseInfo,2024 年脚本,F12/S2
+t_purchase_price_item,17,,PurchasePriceItem,2024 年脚本,F12/S2
+t_purchase_reject,13,,PurchaseReject,2024 年脚本,F12/S4
+t_recovery_info,20,,RecoveryInfo,2024 年脚本,F13/S5
+t_recovery_info_item,15,,RecoveryInfoItem,2024 年脚本,F13/S5
+t_reject_record,13,,RejectRecord,2024 年脚本,F12/S4
+t_self_mining_info,25,,SelfMiningIinfo,2024 年脚本,F12/S4
+t_self_mining_item,10,,SelfMiningItem,2024 年脚本,F12/S4
+t_supervise_check_batch,13,,SuperviseCheckBatch,2024 年脚本,F14/S4
+t_supervise_check_green,20,,SuperviseCheckGreen,2024 年脚本,F14/S4
+t_supervise_check_position,10,,SuperviseCheckPosition,2024 年脚本,F14/S4
+t_supervise_info,27,监管主表,SuperviseInfo,2024 年脚本,F14/S2
+t_supervise_item,27,监管明细表,SuperviseItem,2024 年脚本,F14/S2
+t_supervise_problem_item,8,,SuperviseProbleItem,2024 年脚本,F14/S2
+t_task_good_source_record,21,,TaskGoodSourceRecord,2024 年脚本,F15/S2
+t_task_green_plan,23,,TaskGreenPlan,2024 年脚本,F15/S3
+t_task_info,19,任务主表,TaskInfo,2024 年脚本,F15/S1
+t_task_item,,,TaskItem,缺完整建表脚本，需从生产导出,F15/S1
+t_task_log,,,TaskLog,缺完整建表脚本，需从生产导出,F15/S1
+t_task_pose_green_related,3,,TaskPoseGreenRelated,2024 年脚本,F15/S4
+t_task_puchase_plant,15,,TaskPuchasePlant,2024 年脚本,F15/S1
+t_task_spend_record,15,,TaskSpendRecord,2024 年脚本,F15/S2
+t_task_template,,,TaskTemplate,缺完整建表脚本，需从生产导出,F15/S1
+t_task_workovertime_record,13,,TaskWorkOvertimeRecord,2024 年脚本,F15/S2
+t_warehousing_info,21,入库信息表,WarehousingInfo,2024 年脚本,F13/S2
+t_warehousing_item,11,入库明细表,WarehousingItem,2024 年脚本,F13/S2
+temp_project,8,,,2024 年脚本,不迁
+u_leave_info,25,,LeaveInfo,2024 年脚本,F7/S2
+u_personnel,23,员工档案表,Personnel,2024 年脚本,F7/S1
+u_salary_template,35,,SalaryTemplate,2024 年脚本,F7/S3
+u_staff_salary_record,15,,StaffSalaryRecord,2024 年脚本,F7/S3
+u_staff_take_register,12,,StaffTakeRegister,2024 年脚本,F7/S3
