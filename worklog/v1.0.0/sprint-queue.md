@@ -5,7 +5,7 @@
 ## 总览
 - 23 个 Feature（DRAFT 21、IN_PROGRESS 2）
 - 103 个 Story（DONE 1、DRAFT 100、IN_PROGRESS 2）
-- 277 个 Task（DONE 9、DRAFT 268），估算 777 点
+- 278 个 Task（DONE 9、DRAFT 269），估算 781 点
 
 点数只表示相对大小，团队人员与历史速度未确认，不能换算为工期或承诺日期。
 
@@ -49,7 +49,7 @@ F22 的测试与观测从 W2 起持续进行。财务口径签字（F2/S2）是 
 | [F8 物品与价格](backlog/F8-物品与价格/README.md) | PF-CATALOG | 模块 | W2 | 3 | 7 | 17 | DRAFT |
 | [F9 客户、合同与项目点](backlog/F9-客户-合同与项目点/README.md) | PF-PROJECT | 模块 | W3 | 5 | 11 | 30 | DRAFT |
 | [F10 实摆与租金基线](backlog/F10-实摆与租金基线/README.md) | PF-PLACEMENT | 模块 | W3 | 5 | 13 | 34 | DRAFT |
-| [F11 报花单据](backlog/F11-报花单据/README.md) | PF-FLOWERBIZ | 模块 | W4 | 7 | 19 | 55 | DRAFT |
+| [F11 报花单据](backlog/F11-报花单据/README.md) | PF-FLOWERBIZ | 模块 | W4 | 7 | 20 | 59 | DRAFT |
 | [F12 备货、采购与配送](backlog/F12-备货-采购与配送/README.md) | PF-SUPPLY | 模块 | W4 | 4 | 10 | 31 | DRAFT |
 | [F13 仓储管理](backlog/F13-仓储管理/README.md) | PF-WAREHOUSE | 模块 | W4 | 5 | 11 | 32 | DRAFT |
 | [F14 养护、监管与盘点](backlog/F14-养护-监管与盘点/README.md) | PF-CARE | 模块 | W5 | 4 | 10 | 30 | DRAFT |

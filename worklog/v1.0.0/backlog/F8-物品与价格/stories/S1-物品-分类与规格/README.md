@@ -11,11 +11,16 @@
 ## 规则
 - 物品类型旧值 1、2、3 等保持映射
 - 物品名加规格在租户内唯一
+- 迁移前列出疑似重复规格，如小绿萝的“规格:0.3m”与“描述:无#规格:0.3m”；是否合并由业务确认，不自动合并
 
 ## 验收示例
 Given 规格已有库存  
 When 删除  
 Then 拒绝并列出引用位置。
+
+Given 小绿萝有 0.3m 普通、水培、长藤三种规格  
+When 在单据中搜索“小绿萝”  
+Then 三种规格并排显示，差异属性突出，选中后单据显示完整规格。
 
 ## 覆盖的旧功能
 - 接口 23 个：`AppGoodController`（2）、`GoodsAttributeController`（6）、`GoodsClassifyController`（6）、`GoodsController`（9）。逐条见 [endpoints.csv](../../../../design/endpoints.csv)，按“去向 = F8/S1”筛选。
@@ -24,6 +29,8 @@ Then 拒绝并列出引用位置。
 
 ## 界面
 左分类树右卡片或表格；规格以矩阵方式编辑；图片优先展示。
+
+物品选择器供各单据共用：同名物品归为一组，并排显示图片、差异属性、价格与可用库存；选中后自动收起，按 Esc 只关闭选择器，不影响单据内容。
 
 ## 契约
 /api/v1/goods、/goods-categories、/goods-attributes。

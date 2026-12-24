@@ -20,13 +20,13 @@
 |---|---|---|---|---|---|
 | [S1](stories/S1-统一单据模型与状态机/README.md) | 统一单据模型与状态机 | 4 | 15 | [F10/S1](../F10-实摆与租金基线/stories/S1-实摆台账与汇总查询/README.md)、[F5/S1](../F5-公共业务能力/stories/S1-单号-字典与系统参数/README.md) | DRAFT |
 | [S2](stories/S2-换花/README.md) | 换花 | 3 | 8 | [F11/S1](stories/S1-统一单据模型与状态机/README.md) | DRAFT |
-| [S3](stories/S3-加花-加盆架与起租确认/README.md) | 加花、加盆架与起租确认 | 2 | 6 | [F11/S1](stories/S1-统一单据模型与状态机/README.md)、[F10/S5](../F10-实摆与租金基线/stories/S5-统一租金计算/README.md) | DRAFT |
+| [S3](stories/S3-加花-加盆架与起租确认/README.md) | 加花、加盆架与起租确认 | 3 | 10 | [F11/S1](stories/S1-统一单据模型与状态机/README.md)、[F10/S5](../F10-实摆与租金基线/stories/S5-统一租金计算/README.md) | DRAFT |
 | [S4](stories/S4-减花与调花/README.md) | 减花与调花 | 2 | 7 | [F11/S1](stories/S1-统一单据模型与状态机/README.md)、[F10/S5](../F10-实摆与租金基线/stories/S5-统一租金计算/README.md) | DRAFT |
 | [S5](stories/S5-售花-内购与坏账/README.md) | 售花、内购与坏账 | 3 | 8 | [F11/S1](stories/S1-统一单据模型与状态机/README.md)、[F6/S2](../F6-统一审批中心/stories/S2-处理待办-驳回与重新提交/README.md) | DRAFT |
 | [S6](stories/S6-辅料-品种变更与成本变更/README.md) | 辅料、品种变更与成本变更 | 3 | 6 | [F11/S1](stories/S1-统一单据模型与状态机/README.md)、[F13/S1](../F13-仓储管理/stories/S1-仓库与库存台账/README.md) | DRAFT |
 | [S7](stories/S7-报花查询与汇总/README.md) | 报花查询与汇总 | 2 | 5 | [F11/S2](stories/S2-换花/README.md)、[F11/S3](stories/S3-加花-加盆架与起租确认/README.md)、[F11/S4](stories/S4-减花与调花/README.md) | DRAFT |
 
-合计 7 个 Story、19 个 Task、55 点。估算为规划假设，未经团队校准。
+合计 7 个 Story、20 个 Task、59 点。估算为规划假设，未经团队校准。
 
 ## 联合验收
 十类单据全流程可用，非法状态跳转全部被拒绝。
