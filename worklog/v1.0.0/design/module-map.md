@@ -23,8 +23,9 @@
 | payable | 预支、报销、付款 | F17 | supply、task、approval |
 | ledger | 账期、结算、凭证、流水 | F18 | receivable、payable、flowerbiz、task |
 | workspace | 工作台、客户自助 | F20 | 各模块的公开查询 |
+| assistant | AI 业务工具、报花草稿与人工确认 | F24 | project；F11 完成后加 flowerbiz |
 
-表中省略对 tenancy、identity、common 的依赖。所有模块都不得依赖 workspace。
+表中省略对 tenancy、identity、common 的依赖。所有模块都不得依赖 workspace 与 assistant。
 
 ```mermaid
 flowchart BT

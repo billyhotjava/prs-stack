@@ -3,9 +3,9 @@
 版本目标：用模块化单体、PostgreSQL 与 React 重建花卉租赁系统，核心运营一次性切换。
 
 ## 总览
-- 23 个 Feature（DRAFT 21、IN_PROGRESS 2）
-- 103 个 Story（DONE 1、DRAFT 100、IN_PROGRESS 2）
-- 278 个 Task（DONE 9、DRAFT 269），估算 781 点
+- 24 个 Feature（DRAFT 22、IN_PROGRESS 2）
+- 109 个 Story（DONE 1、DRAFT 106、IN_PROGRESS 2）
+- 303 个 Task（DONE 9、DRAFT 294），估算 837 点
 
 点数只表示相对大小，团队人员与历史速度未确认，不能换算为工期或承诺日期。
 
@@ -62,12 +62,14 @@ F22 的测试与观测从 W2 起持续进行。财务口径签字（F2/S2）是 
 | [F21 数据迁移与一次性切换](backlog/F21-数据迁移与一次性切换/README.md) | PF-CUTOVER | 系统 | W7 | 5 | 14 | 54 | DRAFT |
 | [F22 质量、安全与运行保障](backlog/F22-质量-安全与运行保障/README.md) | PF-OPERATIONS | 系统 | W2 | 5 | 12 | 37 | DRAFT |
 | [F23 经营报表与数据中台对接](backlog/F23-经营报表与数据中台对接/README.md) | PF-DATACONTRACT | 系统 | W7 | 3 | 7 | 21 | DRAFT |
+| [F24 AI 助手与团队协作](sprint-3-202701/features/F24-AI-助手与团队协作/README.md) | PF-ASSISTANT | 系统 | W1 | 6 | 25 | 56 | DRAFT |
 
 ## Sprint
 | Sprint | 目标 | 范围 | 状态 |
 |---|---|---|---|
 | sprint-1-202609 | 底座与三系统契约 | 归档于 [dts-rdc](https://github.com/billyhotjava/dts-rdc/tree/main/dts-worklog/spaces/prs/archive/prs-stack-worklog/v1.0.0) | 历史 |
 | [sprint-2-202612](sprint-2-202612/README.md) | 修复底座，补齐清单，完成整体规划 | F1、F2 | IN_PROGRESS |
+| [sprint-3-202701](sprint-3-202701/README.md) | AI 助手查询与报花草稿，首个登录页和业务页面 | F24、F3/S1、F4/S1/T01 | DRAFT |
 
 ## 切换单元
 1. 人事试点（F7）可单独先切。
