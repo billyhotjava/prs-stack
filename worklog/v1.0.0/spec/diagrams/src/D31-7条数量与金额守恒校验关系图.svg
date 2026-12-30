@@ -1,0 +1,132 @@
+<svg width="1360" height="780" viewBox="0 0 1360 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D31  跨模块 7 条数量与金额守恒校验公式及 5 条核心主链验证图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">依据：design/module-map.md 守恒检查 + F19 跨模块联验 + F21 切换核对（所有老系统隐患对照标红）</text>
+
+  <!-- UPPER: 7 Conservation Equations Grid -->
+  <rect x="20" y="88" width="1320" height="442" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="20" y="88" width="1320" height="32" rx="10" fill="#1e3a8a"/>
+  <text x="40" y="109" font-size="13" font-weight="700" fill="#ffffff">一、7 条不可违背的业务守恒公式（新系统自动巡检 + 数据迁移切换对账统一基准）</text>
+
+  <!-- Row 1: Cards 1..4 -->
+  <g transform="translate(36, 136)">
+    <!-- Eq 1 -->
+    <rect x="0" y="0" width="308" height="176" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <rect x="0" y="0" width="308" height="30" rx="8" fill="#2563eb"/>
+    <text x="154" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">守恒 1：准备池备货需求守恒</text>
+    <text x="154" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">需求数量 = 已接收 + 在途 + 待备 + 取消</text>
+    <text x="14" y="80" font-size="10.5" fill="#334155">• 涉及模块：报花(F11) ↔ 供应(F12)</text>
+    <text x="14" y="98" font-size="10.5" fill="#334155">• 校验：plant_number ≥ finish_distribute</text>
+    <text x="14" y="116" font-size="10.5" fill="#334155">  ≥ finish_number；退回精确释放</text>
+    <text x="14" y="140" font-size="10.2" fill="#b91c1c">⚠ 老系统隐患：备货分派服务端直接 +=</text>
+    <text x="14" y="156" font-size="10.2" fill="#b91c1c">未验超量，新系统须服务端强约束！</text>
+
+    <!-- Eq 2 -->
+    <rect x="326" y="0" width="308" height="176" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect x="326" y="0" width="308" height="30" rx="8" fill="#0f766e"/>
+    <text x="480" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">守恒 2：仓库实时库存守恒</text>
+    <text x="480" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">期末库存 = 期初 + 入库 − 出库 ± 调整</text>
+    <text x="340" y="80" font-size="10.5" fill="#334155">• 涉及模块：仓储(F13) × 7入 / 10出</text>
+    <text x="340" y="98" font-size="10.5" fill="#334155">• 校验：入库/出库明细汇总 = 台账变动</text>
+    <text x="340" y="116" font-size="10.5" fill="#334155">  APP 入库 CAS 防重；重存先废后建</text>
+    <text x="340" y="140" font-size="10.2" fill="#b91c1c">⚠ 老系统隐患：出库无库存锁，s_stock_item</text>
+    <text x="340" y="156" font-size="10.2" fill="#b91c1c">一物一行膨胀，新系统改流水+乐观锁。</text>
+
+    <!-- Eq 3 -->
+    <rect x="652" y="0" width="308" height="176" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+    <rect x="652" y="0" width="308" height="30" rx="8" fill="#15803d"/>
+    <text x="806" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">守恒 3：项目实摆台账守恒</text>
+    <text x="806" y="54" text-anchor="middle" font-size="12.2" font-weight="700" fill="#14532d">实摆 = 期初 + 加 − 减 ± 调整 = 流水还原</text>
+    <text x="666" y="80" font-size="10.5" fill="#334155">• 涉及模块：实摆(F10) ↔ 报花(F11) ↔ 初摆</text>
+    <text x="666" y="98" font-size="10.5" fill="#334155">• 校验：可用数 = 总数 − (换+减+调+坏锁)</text>
+    <text x="666" y="116" font-size="10.5" fill="#334155">  单品/组合父子树加权平均成本一致</text>
+    <text x="666" y="140" font-size="10.2" fill="#b91c1c">⚠ 老系统隐患：主表缺止租日与标准流水，</text>
+    <text x="666" y="156" font-size="10.2" fill="#b91c1c">靠每日 03:00 全量拷贝 a_back_green 支撑。</text>
+
+    <!-- Eq 4 -->
+    <rect x="978" y="0" width="310" height="176" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+    <rect x="978" y="0" width="310" height="30" rx="8" fill="#b45309"/>
+    <text x="1133" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">守恒 4：减花/调减回收去向守恒</text>
+    <text x="1133" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">应回收 = 回库 + 留用 + 报损</text>
+    <text x="992" y="80" font-size="10.5" fill="#334155">• 涉及模块：报花(3/4) ↔ 仓储回收(F13)</text>
+    <text x="992" y="98" font-size="10.5" fill="#334155">• 校验：三项 ≥ 0 且严格等于 |plantNumber|</text>
+    <text x="992" y="116" font-size="10.5" fill="#334155">  库管拒收自动将差额从回库转记留用</text>
+    <text x="992" y="140" font-size="10.2" fill="#b91c1c">⚠ 老系统隐患：新自动回缓养库与旧人工</text>
+    <text x="992" y="156" font-size="10.2" fill="#b91c1c">回收(减花终态4 vs 5)双轨并存须合并。</text>
+  </g>
+
+  <!-- Row 2: Cards 5..7 -->
+  <g transform="translate(36, 330)">
+    <!-- Eq 5 -->
+    <rect x="0" y="0" width="418" height="182" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="0" y="0" width="418" height="30" rx="8" fill="#6d28d9"/>
+    <text x="209" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">守恒 5：租摆月账单与回款核销守恒</text>
+    <text x="209" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">账单期末 = 期初 + 本期加 − 本期减 ± 调整</text>
+    <text x="16" y="80" font-size="10.8" fill="#334155">• 涉及模块：应收对账(F16) ↔ 实摆/合同(F9/F10)</text>
+    <text x="16" y="100" font-size="10.8" fill="#334155">• 账单欠款 = 应收 − SUM(a_collection_item 核销额)</text>
+    <text x="16" y="120" font-size="10.8" fill="#334155">• 跨月回款按 pay_time 归属现金流月，不可直接相减算欠款</text>
+    <text x="16" y="144" font-size="10.5" fill="#b91c1c">⚠ 核对注意：确认当月账单会覆盖写入次月 a_month_rent_snapshot，</text>
+    <text x="16" y="162" font-size="10.5" fill="#b91c1c">已确认收入必须以账单表为准，避免快照重复计入。</text>
+
+    <!-- Eq 6 -->
+    <rect x="436" y="0" width="418" height="182" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="436" y="0" width="418" height="30" rx="8" fill="#6d28d9"/>
+    <text x="645" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">守恒 6：采购报销与发票额度守恒</text>
+    <text x="645" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">采购可报销 = 实收发票 − 立项额 − 在途报销</text>
+    <text x="452" y="80" font-size="10.8" fill="#334155">• 涉及模块：采购(F12) ↔ 费用报销(F17) ↔ 结算(F18)</text>
+    <text x="452" y="100" font-size="10.8" fill="#334155">• 采购总金额 = 已报销 + 审批/待付在途 + 可报销</text>
+    <text x="452" y="120" font-size="10.8" fill="#334155">• 发票对冲额度 = max(0, 实收 − 立项)，先冲非花木再冲花木</text>
+    <text x="452" y="144" font-size="10.5" fill="#15803d">✓ 2026-12 已修：REQ-051 扣在途防重复报销；b580e577 负差额</text>
+    <text x="452" y="162" font-size="10.5" fill="#15803d">clamp 到 0 防对冲反向加额。</text>
+
+    <!-- Eq 7 -->
+    <rect x="872" y="0" width="416" height="182" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="872" y="0" width="416" height="30" rx="8" fill="#6d28d9"/>
+    <text x="1080" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">守恒 7：会计凭证借贷严格平衡</text>
+    <text x="1080" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">每张凭证  Σ 借方金额  ≡  Σ 贷方金额</text>
+    <text x="888" y="80" font-size="10.8" fill="#334155">• 涉及模块：账期/结算/凭证(F18) ↔ 应收/应付</text>
+    <text x="888" y="100" font-size="10.8" fill="#334155">• 结算凭证应收按“售花”与“其他”分流平衡至销售/租摆收入</text>
+    <text x="888" y="120" font-size="10.8" fill="#334155">• 2 位小数舍入尾差统一落在最后一条租摆收入行(REQ-044)</text>
+    <text x="888" y="144" font-size="10.5" fill="#b91c1c">⚠ 老系统隐患：SpEL 规则 RCE 风险 + 科目中文名硬匹配；</text>
+    <text x="888" y="162" font-size="10.5" fill="#b91c1c">新系统须结构化规则 + ASCII 科目码 + 辅助核算。</text>
+  </g>
+
+  <!-- LOWER: 5 End-to-End Verification Chains & 4 Active Cron Jobs -->
+  <rect x="20" y="546" width="1320" height="214" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="20" y="546" width="1320" height="32" rx="10" fill="#166534"/>
+  <text x="40" y="567" font-size="13" font-weight="700" fill="#ffffff">二、F19 五条跨模块联验主链 &amp; 4 个现行生效定时任务（源码实证汇总）</text>
+
+  <!-- Left: 5 Chains -->
+  <g transform="translate(38, 592)">
+    <rect x="0" y="0" width="720" height="152" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="16" y="22" font-size="12" font-weight="700" fill="#14532d">F19 联合验证五条业务主链</text>
+    <text x="16" y="45" font-size="11" fill="#1e293b">1. <tspan font-weight="700">换花/加花主链</tspan>：报花锁实摆 → 审批 → 准备池 → 采购/出库 → 配送签收 → 复核落账实摆</text>
+    <text x="16" y="67" font-size="11" fill="#1e293b">2. <tspan font-weight="700">减花/调花与回收主链</tspan>：去处三项守恒 → 自动回缓养库/提货入库 → 复核扣减实摆与算减租</text>
+    <text x="16" y="89" font-size="11" fill="#1e293b">3. <tspan font-weight="700">监管巡检主链</tspan>：iPad 盘点与打分定位 → 强制即刻生换花单 / 建议定时生换花单 → 养护整改结案</text>
+    <text x="16" y="111" font-size="11" fill="#1e293b">4. <tspan font-weight="700">作废补偿主链</tspan>：草稿/审核/备货/复核前作废 → 7步解锁实摆 + 冲销采购/出库/入库单无残留</text>
+    <text x="16" y="133" font-size="11" fill="#1e293b">5. <tspan font-weight="700">业务到财务主链</tspan>：实摆/报花/调租 → 月对账/开票/回款 + 报销/付款 → 关账顺延/结算/凭证平衡</text>
+  </g>
+
+  <!-- Right: 4 Active Scheduled Jobs -->
+  <g transform="translate(778, 592)">
+    <rect x="0" y="0" width="542" height="152" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="16" y="22" font-size="12" font-weight="700" fill="#115e59">全库 11 个 Job 类中仅 4 个现行生效定时任务（均缺分布式锁）</text>
+    <text x="16" y="46" font-size="10.8" fill="#334155">1. <tspan font-weight="700">每天 03:00</tspan> `PublicJob.autoSyncSuperviceCheckData` → 按周期初始化监管盘点批次</text>
+    <text x="16" y="68" font-size="10.8" fill="#334155">2. <tspan font-weight="700">每小时整点</tspan> `PublicJob.autoSuperviseTasks` → 扫到期建议换花生成免审换花单</text>
+    <text x="16" y="90" font-size="10.8" fill="#334155">3. <tspan font-weight="700">每天 03:00</tspan> `PublicJob.autoDayBackGreenTasks` → 全量实摆日备份至 a_back_green</text>
+    <text x="16" y="112" font-size="10.8" fill="#334155">4. <tspan font-weight="700">每天 04:00</tspan> `AutoMonthRentSnapshotJob` → 计算月度租金快照(覆写当/次月)</text>
+    <text x="16" y="136" font-size="10.2" fill="#b45309">注：48h自动接收、月末备份、自动算薪、BI同步、账期自动生成等均已注释停用。</text>
+  </g>
+</svg>

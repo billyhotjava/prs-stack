@@ -12,9 +12,9 @@ a_green_accounting,43,对账明细表-项目点应收月结算明细表,GreenAcc
 a_green_accounting_temp,39,,GreenAccountTemp,2024 年脚本,F16/S1
 a_invoice_info,33,,InvoiceInfo,2024 年脚本,F16/S4
 a_invoice_item,5,,InvoiceItem,2024 年脚本,F16/S4
-a_invoice_record,,,InvoiceRecord,缺完整建表脚本，需从生产导出,F16/S4
+a_invoice_record,9,发票记录表,InvoiceRecord,增量脚本（add_invoice_record_table.sql），仍需与生产核对,F16/S4
 a_month_accounting,44,月对账表-项目点应收月结算表,MonthAccounting,2024 年脚本,F16/S1
-a_month_rent_snapshot,,,MonthRentSnapshot,缺完整建表脚本，需从生产导出,F16/S1
+a_month_rent_snapshot,20,月度租金快照表,MonthRentSnapshot,增量脚本（add_month_rent_snapshot.sql），仍需与生产核对,F16/S1
 a_sale_account,13,,SaleAccount,2024 年脚本,F16/S3
 a_sale_account_rent_item,18,,SaleInRentItem,2024 年脚本,F16/S3
 b_design_compose,16,公司组合设计表,DesignCompose,2024 年脚本,F8/S3
@@ -31,20 +31,20 @@ back_project_green,22,,ProjectGreenBack,2024 年脚本,F10/S4
 back_project_put_place,10,,ProjectPutPlace,2024 年脚本,F10/S4
 back_project_put_place_item,19,,ProjectPutPlaceItem,2024 年脚本,F10/S4
 back_settle_month,5,,SettleMonthBack,2024 年脚本,F10/S4
-bi_curing_green_problem,,,BiCuringGreenProblemBo,缺完整建表脚本，需从生产导出,不迁
-bi_green_change_total,,,BiGreenChangeTotalBo,缺完整建表脚本，需从生产导出,不迁
-bi_project_change_scale,,,BiProjectChangeScaleBo,缺完整建表脚本，需从生产导出,不迁
-bi_project_green_total,,,BiProjectGreenTotalBo,缺完整建表脚本，需从生产导出,不迁
-bi_project_info,,,BiProjectInfoBo,缺完整建表脚本，需从生产导出,不迁
-bi_purchase_price_total,,,BiPurchasePriceTotalBo,缺完整建表脚本，需从生产导出,不迁
-bi_real_statistics,,,BiRealStatisticsBo,缺完整建表脚本，需从生产导出,不迁
-f_account_period,,,AccountPeriod,缺完整建表脚本，需从生产导出,F18/S1
+bi_curing_green_problem,2,,BiCuringGreenProblemBo,BI 脚本（bi_flower2024-9-11.sql）,不迁
+bi_green_change_total,3,,BiGreenChangeTotalBo,BI 脚本（bi_flower2024-9-11.sql）,不迁
+bi_project_change_scale,3,,BiProjectChangeScaleBo,BI 脚本（bi_flower2024-9-11.sql）,不迁
+bi_project_green_total,3,,BiProjectGreenTotalBo,BI 脚本（bi_flower2024-9-11.sql）,不迁
+bi_project_info,5,,BiProjectInfoBo,BI 脚本（bi_flower2024-9-11.sql）,不迁
+bi_purchase_price_total,4,,BiPurchasePriceTotalBo,BI 脚本（bi_flower2024-9-11.sql）,不迁
+bi_real_statistics,7,,BiRealStatisticsBo,BI 脚本（bi_flower2024-9-11.sql）,不迁
+f_account_period,8,财务账期表,AccountPeriod,增量脚本（add_account_period_table.sql），仍需与生产核对,F18/S1
 f_advance_approval_node,9,,,2024 年脚本,F17/S1
 f_advance_info,36,,AdvanceInfo,2024 年脚本,F17/S1
 f_advance_offset_record,6,,AdvanceOffsetRecord,2024 年脚本,F17/S1
 f_apply_supply_record,7,,ApplySupplyRecord,2024 年脚本,F6/S2
-f_bank_statement,,,BankStatement,缺完整建表脚本，需从生产导出,F18/S5
-f_bank_template,,,BankTemplate,缺完整建表脚本，需从生产导出,F18/S5
+f_bank_statement,30,银行流水记录表,BankStatement,增量脚本（add_bank_template.sql），仍需与生产核对,F18/S5
+f_bank_template,15,银行导入模板配置表,BankTemplate,增量脚本（add_bank_template.sql），仍需与生产核对,F18/S5
 f_expense_account_info,35,,ExpenseAccountInfo,2024 年脚本,F17/S2
 f_expense_account_item,10,,ExpenseAccountItem,2024 年脚本,F17/S2
 f_expense_purchase_item,14,,ExpensePurchaseGoodItem,2024 年脚本,F17/S3
@@ -55,9 +55,9 @@ f_project_month_rent,,,ProjectMonthRent,缺完整建表脚本，需从生产导�
 f_settled_items,,,SettledItems,缺完整建表脚本，需从生产导出,F18/S2
 f_settlement,,,Settlement,缺完整建表脚本，需从生产导出,F18/S2
 f_settlement_item,,,SettlementItem,缺完整建表脚本，需从生产导出,F18/S2
-f_settlement_purchase_invoice,,,SettlementPurchaseInvoice,缺完整建表脚本，需从生产导出,F17/S3
-f_voucher,,,Voucher,缺完整建表脚本，需从生产导出,F18/S4
-f_voucher_item,,,VoucherItem,缺完整建表脚本，需从生产导出,F18/S4
+f_settlement_purchase_invoice,15,采购人员发票信息表,SettlementPurchaseInvoice,增量脚本（add_settlement_purchase_invoice_table.sql），仍需与生产核对,F17/S3
+f_voucher,16,财务凭证表,Voucher,增量脚本（add_voucher_table.sql），仍需与生产核对,F18/S4
+f_voucher_item,18,财务凭证明细表,VoucherItem,增量脚本（add_voucher_table.sql），仍需与生产核对,F18/S4
 g_spel_rules,,,SpELRules,缺完整建表脚本，需从生产导出,F18/S3
 i_pendulum_budget,23,初摆预算表,PendulumBudget,2024 年脚本,F15/S4
 i_pendulum_budget_item,5,初摆预算明细表,PendulumBudgetItem,2024 年脚本,F15/S4
@@ -78,7 +78,7 @@ i_purchase_info,17,,PendulumPurchaseInfo,2024 年脚本,F15/S4
 i_purchase_item,18,,PendulumPurchaseInfoItem,2024 年脚本,F15/S4
 p_contract,41,合同信息表,Contract,2024 年脚本,F9/S2
 p_contract_dept,10,合同部门信息,ContractDept,2024 年脚本,F9/S2
-p_contract_rentfee,,,ContractRentFee,缺完整建表脚本，需从生产导出,F9/S3
+p_contract_rentfee,17,合同租赁费表,ContractRentFee,增量脚本（add.sql），仍需与生产核对,F9/S3
 p_contract_rentfee_log,,,ContractFeeLog,缺完整建表脚本，需从生产导出,F9/S3
 p_curing_green,6,养护绿植记录表,CuringGreen,2024 年脚本,F14/S1
 p_curing_position,8,摆位养护关联表,CuringPosition,2024 年脚本,F9/S5

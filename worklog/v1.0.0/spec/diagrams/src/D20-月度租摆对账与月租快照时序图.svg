@@ -1,0 +1,165 @@
+<svg width="1420" height="840" viewBox="0 0 1420 840" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="840" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1380" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D20  月度租摆对账单两阶段生成、归档联动与月租快照覆写时序图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">溯源：MonthAccountingServiceImpl / ProjectPutPlaceServiceImpl / MonthRentSnapshotServiceImpl / AutoMonthRentSnapshotJob（含 27283af1 按天折算公式）</text>
+
+  <!-- UPPER HALF: Sequence Diagram of Two-Stage Generation & Confirm -->
+  <rect x="20" y="88" width="1380" height="474" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="20" y="88" width="1380" height="30" rx="10" fill="#1e3a8a"/>
+  <text x="40" y="108" font-size="13" font-weight="700" fill="#ffffff">一、月度租摆对账单（纯手工触发）预览 → 正式保存 → 确认归档 → 次月快照联动时序</text>
+
+  <!-- Lifelines (6 participants) -->
+  <!-- P1: 财务/运营员 x=120; P2: MonthAccountingService x=360; P3: a_green_accounting_temp/formal x=620; P4: ProjectPutPlace归档 x=870; P5: a_month_rent_snapshot x=1110; P6: AutoMonthRentSnapshotJob x=1305 -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="44" y="128" width="152" height="36" rx="6" fill="#2563eb"/>
+    <text x="120" y="150" fill="#ffffff">运营 / 财务人员 (PC)</text>
+
+    <rect x="268" y="128" width="184" height="36" rx="6" fill="#1d4ed8"/>
+    <text x="360" y="150" fill="#ffffff">MonthAccountingService</text>
+
+    <rect x="524" y="128" width="192" height="36" rx="6" fill="#0f766e"/>
+    <text x="620" y="150" fill="#ffffff">账单主表 &amp; 临时/正式明细</text>
+
+    <rect x="782" y="128" width="176" height="36" rx="6" fill="#7c3aed"/>
+    <text x="870" y="150" fill="#ffffff">ProjectPutPlace 归档</text>
+
+    <rect x="1016" y="128" width="188" height="36" rx="6" fill="#c2410c"/>
+    <text x="1110" y="150" fill="#ffffff">a_month_rent_snapshot</text>
+
+    <rect x="1224" y="128" width="160" height="36" rx="6" fill="#334155"/>
+    <text x="1304" y="150" fill="#ffffff">每日 04:00 快照 Job</text>
+  </g>
+
+  <!-- Vertical Lifelines -->
+  <line x1="120" y1="164" x2="120" y2="548" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="360" y1="164" x2="360" y2="548" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="620" y1="164" x2="620" y2="548" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="870" y1="164" x2="870" y2="548" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="1110" y1="164" x2="1110" y2="548" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="1304" y1="164" x2="1304" y2="548" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+
+  <!-- Step 1: 阶段 1 预览计算 -->
+  <rect x="28" y="182" width="84" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="70" y="197" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">阶段 1：预览</text>
+
+  <line x1="120" y1="198" x2="354" y2="198" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="130" y="191" text-anchor="start" font-size="10.3" fill="#1e3a8a">① 选项目/年月/日期 → getMonthSettlementData &amp; getNextMonthAccountDetail</text>
+
+  <!-- Self box on Service: contract + cycle + calc -->
+  <rect x="256" y="210" width="218" height="60" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="266" y="226" font-size="10" font-weight="700" fill="#1e3a8a">合同交接(endDay&lt;15取新) &amp; 防重校验</text>
+  <text x="266" y="241" font-size="9.8" fill="#334155">期初(上月归档/当日备份)+加/减/调+销售摊入</text>
+  <text x="266" y="256" font-size="9.8" fill="#334155">同日等额加减抵消(offsetAddCut) + 按天折算</text>
+
+  <line x1="360" y1="296" x2="614" y2="296" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+  <text x="372" y="289" text-anchor="start" font-size="10.3" fill="#115e59">② 异步写入临时明细表 a_green_accounting_temp（返回预览 VO）</text>
+
+  <!-- Step 2: 阶段 2 正式保存 -->
+  <rect x="28" y="314" width="84" height="22" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="70" y="329" text-anchor="middle" font-size="10.2" font-weight="700" fill="#166534">阶段 2：落库</text>
+
+  <line x1="120" y1="330" x2="354" y2="330" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="130" y="323" text-anchor="start" font-size="10.3" fill="#1e3a8a">③ 勾选忽略单据(offset_biz_ids) → saveMonthAccountData</text>
+
+  <line x1="360" y1="358" x2="614" y2="358" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+  <text x="372" y="351" text-anchor="start" font-size="10.3" fill="#115e59">④ 扣减忽略单 + 锁销售摊入(2) + 写主表(status=1) + 拷入正式表 + 清 temp</text>
+
+  <!-- Step 3: 阶段 3 确认归档 -->
+  <rect x="28" y="378" width="84" height="22" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="70" y="393" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5b21b6">阶段 3：确认</text>
+
+  <line x1="120" y1="394" x2="354" y2="394" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="130" y="387" text-anchor="start" font-size="10.3" fill="#1e3a8a">⑤ 点击确认归档 → confirmMonthAccountById (status 1→2)</text>
+
+  <line x1="360" y1="424" x2="864" y2="424" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="372" y="417" text-anchor="start" font-size="10.3" fill="#5b21b6">⑥ 联动 1：期初+加/调加−减/调减 → 生成 data_source=2 期末归档（强校验总额，不等重试5次×2s回滚）</text>
+
+  <line x1="360" y1="456" x2="1104" y2="456" stroke="#c2410c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="372" y="449" text-anchor="start" font-size="10.3" fill="#9a3412">⑦ 联动 2（try-catch隔离）：将本单 M 月金额写入/覆盖 (project_id, M+1) 次月快照（start/end留空）</text>
+
+  <!-- Step 4: 04:00 Job Collision -->
+  <rect x="984" y="476" width="398" height="62" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="1000" y="494" font-size="11" font-weight="700" fill="#991b1b">⚠ 碰撞点：同一唯一键 uk_project_month(project_id, M+1)</text>
+  <line x1="1304" y1="504" x2="1116" y2="504" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arr-red)"/>
+  <text x="1000" y="518" font-size="9.8" fill="#7f1d1d">• M+1 周期起始日 04:00 触发 Job → 用实时实摆全量覆盖(补起止日)</text>
+  <text x="1000" y="532" font-size="9.8" fill="#7f1d1d">• 若 M 月账单延迟至 M+1 周期日后才确认 → 反向覆写快照金额与时间！</text>
+
+  <!-- LOWER HALF: Left Formula Card + Right Two-Table Comparison -->
+  <!-- Left Card: 租金折算与状态流转公式 -->
+  <rect x="20" y="576" width="680" height="248" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="20" y="576" width="680" height="30" rx="10" fill="#2563eb"/>
+  <text x="38" y="596" font-size="12.5" font-weight="700" fill="#ffffff">二、月度租金折算核心公式（含 2026-11 commit 27283af1 修复口径）</text>
+
+  <text x="36" y="626" font-size="11" font-weight="700" fill="#1e3a8a">1. 结算周期与日租金基准（FlowerUtils.dayRent）：</text>
+  <text x="48" y="644" font-size="10.5" fill="#1e293b">• verifyType=1 自然月；verifyType=2 指定结算日 D：D&lt;15 为 [当月D+1, 下月D]，D≥15 为 [上月D+1, 当月D]</text>
+  <text x="48" y="661" font-size="10.5" fill="#1e293b">• 手工指定 billTimes → 强制 rentByDay=1（所有整月标志 flag=false，全部按天折算）</text>
+  <text x="48" y="678" font-size="10.5" font-weight="700" fill="#0f766e">• 日租金公式：dayRent = round_10( totalRent × 12 ÷ 365 )，折后 = round_4( totalRealRent × discountRate )</text>
+
+  <text x="36" y="702" font-size="11" font-weight="700" fill="#1e3a8a">2. 加花/调加 vs 减花/调减折算（source_type: 1期初/2加/3减/4调减/5调加/6-7摆位/8销售摊入）：</text>
+  <text x="48" y="720" font-size="10.5" fill="#1e293b">• 加花/调加：按整月 → totalRent；按天 → dayRent × dayNumber（勾选“加花不加租”→ 0）</text>
+  <text x="48" y="737" font-size="10.5" fill="#1e293b">• 减花/调减（totalRent&lt;0）：按天采用“保留在摆期租金反推退租” → totalRealRent = totalRent − dayRent × rentDays</text>
+  <text x="58" y="754" font-size="10.2" fill="#475569">其中：正常账期 rentDays = totalDay − cutDayNumber；指定日期(rentByDay=1) rentDays = 起租月自然天数 − cutDayNumber</text>
+  <text x="48" y="772" font-size="10.5" fill="#1e293b">• 固定租金(rentType=2)：忽略实摆明细，直接按合同 regularRent（rentByDay=1 时按天折算）× discountRate</text>
+  <text x="48" y="792" font-size="10.3" font-weight="700" fill="#b91c1c">• 账单状态机：1 待确认 → 2 已对账待开票（≤2允许物理删除）→ 3 开票申请中 → 4 待回款 → 5 已回款</text>
+  <text x="48" y="809" font-size="10" fill="#64748b">注：AccountingJob 定时自动生成账单已全部注释停用；坏账与报花额外费用不计入租摆月账单。</text>
+
+  <!-- Right Card: 两张月租表对比 -->
+  <rect x="718" y="576" width="682" height="248" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+  <rect x="718" y="576" width="682" height="30" rx="10" fill="#0f766e"/>
+  <text x="736" y="596" font-size="12.5" font-weight="700" fill="#ffffff">三、两张“月租”表严格区分（避免财务与数仓混用）</text>
+
+  <!-- Comparison Mini Table -->
+  <rect x="734" y="618" width="650" height="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="1"/>
+  <text x="802" y="635" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">对比维度</text>
+  <text x="1008" y="635" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">a_month_rent_snapshot（月度租金快照）</text>
+  <text x="1264" y="635" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">f_project_month_rent（财务项目月租）</text>
+
+  <rect x="734" y="644" width="650" height="36" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="744" y="666" font-size="10.2" font-weight="700" fill="#334155">定位与粒度</text>
+  <text x="876" y="659" font-size="10" fill="#334155">运营预期/期初月租，每项目每月唯一 1 行</text>
+  <text x="876" y="674" font-size="9.5" fill="#64748b">uk_project_month(project_id, year_and_month)</text>
+  <text x="1150" y="659" font-size="10" fill="#334155">财务账期台账明细（1期初+N变动行）</text>
+  <text x="1150" y="674" font-size="9.5" fill="#64748b">按 (account_period, project_id) 聚合</text>
+
+  <rect x="734" y="680" width="650" height="44" fill="#f8fafc" stroke="#99f6e4" stroke-width="1"/>
+  <text x="744" y="706" font-size="10.2" font-weight="700" fill="#334155">驱动来源</text>
+  <text x="876" y="697" font-size="10" fill="#334155">① 每日 04:00 Job（命中起始日覆盖）</text>
+  <text x="876" y="713" font-size="10" fill="#334155">② 确认月账单写 M+1 ③ 手工历史回补</text>
+  <text x="1150" y="697" font-size="10" fill="#334155">① 结算提审(2)插变动行 ② 确认结算回填应收</text>
+  <text x="1150" y="713" font-size="10" fill="#334155">③ 账期关闭(0)汇总结转下期期初(source=2)</text>
+
+  <rect x="734" y="724" width="650" height="40" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="744" y="748" font-size="10.2" font-weight="700" fill="#334155">汇总公式</text>
+  <text x="876" y="741" font-size="10" fill="#334155">无独立管理页，供大屏/数仓统计</text>
+  <text x="876" y="756" font-size="10" fill="#334155">存折前/折后月租与合同固定月租</text>
+  <text x="1150" y="741" font-size="10" fill="#334155">期末租金=SUM(total_rent)</text>
+  <text x="1150" y="756" font-size="10" fill="#334155">期末应收=期初(source=2)+SUM(receivable)</text>
+
+  <rect x="734" y="764" width="650" height="46" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="744" y="783" font-size="10.2" font-weight="700" fill="#991b1b">对账红线</text>
+  <text x="876" y="781" font-size="10" fill="#7f1d1d">严禁将次月快照计入当月已确认收入！</text>
+  <text x="876" y="797" font-size="10" fill="#7f1d1d">已确认收入必须以 a_month_accounting 为准</text>
+  <text x="1150" y="781" font-size="10" fill="#7f1d1d">租金变动(99)确认时物理删同账期旧期初</text>
+  <text x="1150" y="797" font-size="10" fill="#7f1d1d">重新启用已关账期不回滚已生期初(重关重复)</text>
+
+  <line x1="866" y1="618" x2="866" y2="810" stroke="#99f6e4" stroke-width="1"/>
+  <line x1="1140" y1="618" x2="1140" y2="810" stroke="#99f6e4" stroke-width="1"/>
+</svg>

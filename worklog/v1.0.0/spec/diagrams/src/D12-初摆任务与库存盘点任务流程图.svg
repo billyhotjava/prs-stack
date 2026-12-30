@@ -1,0 +1,144 @@
+<svg width="1360" height="760" viewBox="0 0 1360 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="760" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D12  初摆任务（含 iPad 6 栏监控与转实摆）及三类盘点任务流程图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：pendulum/* · tasknew/TaskPendulumServiceImpl · app/pages/ipad/task · task/Inventory*ServiceImpl</text>
+
+  <!-- UPPER: Pendulum (Initial Placement) Two-Generation Flow -->
+  <rect x="20" y="88" width="1320" height="328" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="20" y="88" width="1320" height="32" rx="10" fill="#166534"/>
+  <text x="40" y="109" font-size="13" font-weight="700" fill="#ffffff">一、项目初摆全流程（任务化初摆 t_task_green_plan 五态转实摆 + iPad 6 栏指挥大屏）</text>
+
+  <!-- Row 1: 5-state Green Plan -->
+  <g transform="translate(42, 138)">
+    <rect x="0" y="0" width="218" height="106" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="109" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">0 未开始（待备货）</text>
+    <text x="12" y="42" font-size="10.8" fill="#334155">• 依托 taskType=6 初摆任务</text>
+    <text x="12" y="59" font-size="10.8" fill="#334155">• 编制方案 t_task_green_plan</text>
+    <text x="12" y="76" font-size="10.8" fill="#334155">• 分派基地提货(4)/市场采购(5)</text>
+    <text x="12" y="94" font-size="10.5" fill="#15803d">→ 确认备货 finishChoiceById</text>
+
+    <rect x="260" y="0" width="222" height="106" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="371" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">1 待分配（iPad 派单）</text>
+    <text x="272" y="42" font-size="10.8" fill="#334155">• 组合子项递归同步置 1</text>
+    <text x="272" y="59" font-size="10.8" fill="#334155">• 调度员在 iPad“待分配”Tab</text>
+    <text x="272" y="76" font-size="10.8" fill="#334155">  派发现场摆放子任务(type=6)</text>
+    <text x="272" y="94" font-size="10.5" fill="#15803d">→ 写 t_task_pose_green_related</text>
+
+    <rect x="524" y="0" width="222" height="106" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="635" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">2 待摆放（摆放中）</text>
+    <text x="536" y="42" font-size="10.8" fill="#334155">• 现场人员按摆位逐盆实施</text>
+    <text x="536" y="59" font-size="10.8" fill="#334155">• iPad“摆放进行中”实时监控</text>
+    <text x="536" y="76" font-size="10.8" fill="#334155">• 现场拍照确认摆放完毕</text>
+    <text x="536" y="94" font-size="10.5" fill="#b45309">→ savePendulumFinishPose</text>
+
+    <rect x="788" y="0" width="222" height="106" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="899" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">3 已摆放（待转实摆）</text>
+    <text x="800" y="42" font-size="10.8" fill="#334155">• 绑定现场完工照片</text>
+    <text x="800" y="59" font-size="10.8" fill="#334155">• 支持单条或整任务批量转实摆</text>
+    <text x="800" y="76" font-size="10.8" fill="#1d4ed8">• 成本取历史采购均价</text>
+    <text x="800" y="94" font-size="10.5" fill="#1d4ed8">→ allGreenPlantToProjectReal</text>
+
+    <rect x="1052" y="10" width="224" height="86" rx="43" fill="#15803d"/>
+    <text x="1164" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4 已转实摆（幂等）</text>
+    <text x="1164" y="64" text-anchor="middle" font-size="10.8" fill="#dcfce7">正式写入 p_project_green</text>
+    <text x="1164" y="80" text-anchor="middle" font-size="10.2" fill="#bbf7d0">各锁定量初始 0 · 拒绝重复转</text>
+
+    <path d="M 218 53 L 258 53" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <path d="M 482 53 L 522 53" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <path d="M 746 53 L 786 53" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <path d="M 1010 53 L 1050 53" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- Row 2: Legacy Pendulum & iPad 6-Tab Summary -->
+  <g transform="translate(42, 266)">
+    <rect x="0" y="0" width="618" height="130" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="16" y="23" font-size="12" font-weight="700" fill="#14532d">老版独立初摆模块（pendulum/ · 表前缀 i_）</text>
+    <text x="16" y="44" font-size="10.8" fill="#334155">• 主单 i_pendulum_info（单号 初+yyyy+4位，同项目禁重）：1草稿 → 2初摆中 → 3已结束</text>
+    <text x="16" y="63" font-size="10.8" fill="#334155">• 预算单表审批(1→2→3通过/4拒绝) · 备用金(草稿→待打款→结束) · 人员与出勤记录</text>
+    <text x="16" y="82" font-size="10.8" fill="#334155">• 采购申请自动分流：市场采购生成 i_purchase_info，基地出库生成 outHouseType=2 出库单</text>
+    <text x="16" y="101" font-size="10.8" fill="#15803d">• 终结：finishPendulum 落库初摆决算(绿植+其他费用)并置主单 status=3</text>
+    <text x="16" y="119" font-size="10.2" fill="#64748b">• 注：两代初摆模块在老系统并存，新系统 F15/S3 需统一合并为一套初摆能力</text>
+
+    <rect x="646" y="0" width="630" height="130" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="662" y="23" font-size="12" font-weight="700" fill="#92400e">iPad 初摆指挥大屏 6 栏结构（app/pages/ipad/task/task-monitor-index.vue）</text>
+    <text x="662" y="45" font-size="10.8" fill="#334155">• 入口筛选 taskType=6 进行中[2]/已结束[-1,10]，展示子任务进度、摆位总数与已摆数</text>
+    <text x="662" y="66" font-size="10.8" fill="#78350f">① <tspan font-weight="700">初摆总览(task-zl)</tspan>：实时汇总预算/杂费/人工/市场与库房成本/摆位与绿植各态KPI</text>
+    <text x="662" y="85" font-size="10.8" fill="#78350f">② <tspan font-weight="700">执行任务</tspan> · ③ <tspan font-weight="700">待备货</tspan> · ④ <tspan font-weight="700">待分配</tspan> · ⑤ <tspan font-weight="700">摆放进行中</tspan> · ⑥ <tspan font-weight="700">摆放明细</tspan></text>
+    <text x="662" y="114" font-size="10.5" fill="#b45309">• 新系统 F4/S5 平板双栏布局须覆盖此 6 项现场指挥视角</text>
+  </g>
+
+  <!-- LOWER: Inventory Tasks (3 Types) -->
+  <rect x="20" y="434" width="1320" height="306" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="20" y="434" width="1320" height="32" rx="10" fill="#1e3a8a"/>
+  <text x="40" y="455" font-size="13" font-weight="700" fill="#ffffff">二、盘点任务流程（t_inventory_info · 区别于第7章监管盘点：支持实摆/初摆/库房 3 类 &amp; 多层分派）</text>
+
+  <!-- Top Flow Steps -->
+  <g transform="translate(42, 484)">
+    <rect x="0" y="0" width="185" height="72" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="92" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1 待接收</text>
+    <text x="92" y="44" text-anchor="middle" font-size="10.5" fill="#334155">挂在 t_task_info 下</text>
+    <text x="92" y="60" text-anchor="middle" font-size="10.2" fill="#475569">type: 1实摆/2初摆/3库房</text>
+
+    <rect x="225" y="0" width="215" height="72" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="332" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">2 待分配（confirmReceipt）</text>
+    <text x="332" y="44" text-anchor="middle" font-size="10.5" fill="#334155">负责人在 APP 确认接收</text>
+    <text x="332" y="60" text-anchor="middle" font-size="10.2" fill="#1d4ed8">准备按楼层/摆位或库房派人</text>
+
+    <rect x="480" y="0" width="275" height="72" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="617" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">3 盘点中（初始化快照 + APP 实盘）</text>
+    <text x="617" y="44" text-anchor="middle" font-size="10.5" fill="#334155">实摆/初摆快照→t_inventory_green</text>
+    <text x="617" y="60" text-anchor="middle" font-size="10.5" fill="#334155">库房快照(数≠0)→t_inventory_room_item</text>
+
+    <rect x="795" y="0" width="235" height="72" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="912" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">4 已结束（强校验全盘完）</text>
+    <text x="912" y="44" text-anchor="middle" font-size="10.5" fill="#334155">校验无 inventoryStatus=1 摆位</text>
+    <text x="912" y="60" text-anchor="middle" font-size="10.5" fill="#15803d">全完自动置 t_task_info.status=2</text>
+
+    <rect x="1068" y="0" width="208" height="72" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="1172" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">差异结果与后置平账</text>
+    <text x="1172" y="44" text-anchor="middle" font-size="10.5" fill="#334155">1盘平 / 2盘亏 / 3盘盈</text>
+    <text x="1172" y="60" text-anchor="middle" font-size="10.2" fill="#6d28d9">PC 端差异汇总 + 导出</text>
+
+    <path d="M 185 36 L 223 36" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <path d="M 440 36 L 478 36" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <path d="M 755 36 L 793 36" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <path d="M 1030 36 L 1066 36" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Bottom comparison boxes -->
+  <g transform="translate(42, 578)">
+    <rect x="0" y="0" width="618" height="142" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="16" y="23" font-size="12" font-weight="700" fill="#1e3a8a">实摆盘点(type=1) / 初摆盘点(type=2) 处理机制</text>
+    <text x="16" y="45" font-size="10.8" fill="#334155">• APP 现场逐摆位核对，支持盘点中新建摆位、识别绿植跨摆位搬移；</text>
+    <text x="16" y="64" font-size="10.8" fill="#15803d">• PC 结果页（real/result-summary.vue）按组展示成本与租金差异，</text>
+    <text x="26" y="82" font-size="10.8" fill="#15803d" font-weight="700">支持操作员对差异项一键跳转触发加花(盘盈)、减花(盘亏)、调花单据，</text>
+    <text x="26" y="100" font-size="10.8" fill="#334155">并将处理方式追加记录到 handleAction；</text>
+    <text x="16" y="124" font-size="10.5" fill="#475569">• 与第7章监管盘点区别：任务盘点支持多盘点人分层派单且可直调报花平账。</text>
+
+    <rect x="646" y="0" width="630" height="142" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.4"/>
+    <text x="662" y="23" font-size="12" font-weight="700" fill="#9f1239">库房盘点(type=3) 重要边界实证（不自动调库存！）</text>
+    <text x="662" y="45" font-size="10.8" fill="#334155">• 分配库房盘点人时快照 s_stock_info(goodNumber≠0) 至 t_inventory_room_item，</text>
+    <text x="672" y="63" font-size="10.8" fill="#334155">成本取 stockInfo.outCost（APP 新增盘盈项 totalNumber=0，成本取 goodsPrice.costPrice）；</text>
+    <text x="662" y="84" font-size="10.8" fill="#b91c1c" font-weight="700">• 实证真相：盘点结束(finishStockInventory)绝不自动修改 s_stock_info/item！</text>
+    <text x="662" y="104" font-size="10.8" fill="#334155">• 仅记录盘盈/盘亏差异、供 PC 端填报文本 handleAction 与导出 Excel；</text>
+    <text x="662" y="124" font-size="10.8" fill="#475569">  真实库存平账需另走库房报损单、自采入库或 PC 手工调账接口。</text>
+  </g>
+</svg>

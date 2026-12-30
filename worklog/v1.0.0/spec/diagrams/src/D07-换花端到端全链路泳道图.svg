@@ -1,0 +1,201 @@
+<svg width="1360" height="840" viewBox="0 0 1360 840" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="840" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D07  换花业务（biz_type=1）端到端全链路泳道图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：FlowerBizInfoServiceImpl · PlantItemMapper · DeliveryInfoServiceImpl · FlowerBizFinishServiceImpl</text>
+
+  <!-- 5 Swimlanes -->
+  <!-- Lane 1: 发起方 (养护/客服/监管/客户) -->
+  <rect x="20" y="88" width="1320" height="142" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="88" width="110" height="142" fill="#dcfce7" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="75" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">发起与接收</text>
+  <text x="75" y="170" text-anchor="middle" font-size="11" fill="#166534">(养护/客服/</text>
+  <text x="75" y="186" text-anchor="middle" font-size="11" fill="#166534">监管/外链客户)</text>
+
+  <!-- Lane 2: 报花与实摆服务 -->
+  <rect x="20" y="230" width="1320" height="146" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="230" width="110" height="146" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="75" y="294" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">报花与实摆</text>
+  <text x="75" y="314" text-anchor="middle" font-size="11" fill="#475569">t_flower_biz_*</text>
+  <text x="75" y="330" text-anchor="middle" font-size="11" fill="#475569">p_project_green</text>
+
+  <!-- Lane 3: 准备池调度 -->
+  <rect x="20" y="376" width="1320" height="136" fill="#eff6ff" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="376" width="110" height="136" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="75" y="438" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">准备池调度</text>
+  <text x="75" y="458" text-anchor="middle" font-size="11" fill="#1e40af">(客服/调度)</text>
+
+  <!-- Lane 4: 采购与仓储履约 -->
+  <rect x="20" y="512" width="1320" height="148" fill="#fffbeb" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="512" width="110" height="148" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="75" y="576" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">采购与仓储</text>
+  <text x="75" y="596" text-anchor="middle" font-size="11" fill="#92400e">(采购/库管/配送)</text>
+
+  <!-- Lane 5: 财务/管理员复核 -->
+  <rect x="20" y="660" width="1320" height="158" fill="#f5f3ff" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="660" width="110" height="158" fill="#ede9fe" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="75" y="728" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">复核与财务</text>
+  <text x="75" y="748" text-anchor="middle" font-size="11" fill="#6d28d9">(复核落账实摆)</text>
+
+  <!-- LANE 1 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="148" y="106" width="235" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="265" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">1. 选实摆发起换花单</text>
+    <text x="162" y="148" font-size="11" fill="#334155">• 按楼号/楼层/摆位多选实摆绿植</text>
+    <text x="162" y="165" font-size="11" fill="#334155">• 校验：同单唯一养护人、合同未过期</text>
+    <text x="162" y="182" font-size="11" fill="#334155">• 加急限每人每月 3 次；可存草稿(20)</text>
+    <text x="162" y="199" font-size="10.5" fill="#15803d">• 监管强制/建议换花也可免审自动触发</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="424" y="106" width="248" height="104" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <text x="548" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">2. 提交后即时弹窗选现货(可选)</text>
+    <text x="438" y="148" font-size="11" fill="#334155">• 查该项目关联缓养库可用库存</text>
+    <text x="438" y="165" font-size="11" fill="#334155">• 填写 distribute_slow_number</text>
+    <text x="438" y="182" font-size="11" fill="#c2410c">• 校验总量 ≤ 缓养库可用库存</text>
+    <text x="438" y="199" font-size="10.5" fill="#475569">• 触发 handleFlowerBizOutHouse 直出</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="850" y="106" width="230" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="965" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">7. 现场确认接收（APP）</text>
+    <text x="862" y="148" font-size="10" fill="#334155">• DeliveryInfoServiceImpl.confirmReceive</text>
+    <text x="864" y="165" font-size="11" fill="#334155">• 累加 finish_number 并按加权平均</text>
+    <text x="864" y="182" font-size="11" fill="#334155">  重算明细实际成本 item.cost</text>
+    <text x="864" y="199" font-size="10.5" fill="#15803d">• 达标置 item.status=3（尚未改实摆）</text>
+  </g>
+
+  <!-- LANE 2 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="148" y="250" width="235" height="106" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+    <text x="265" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">免审批直达备货 + 锁实摆</text>
+    <text x="162" y="292" font-size="11" fill="#334155">• 单号：换 + yyyyMM + 4位流水</text>
+    <text x="162" y="309" font-size="11" fill="#15803d" font-weight="700">• 主/明细直接 status = 2（备货中）</text>
+    <text x="160" y="326" font-size="10.2" fill="#b91c1c">• 锁 p_project_green.lock_change_number</text>
+    <text x="162" y="343" font-size="10.5" fill="#475569">  (强校验 lockNumber ≤ notUseNumber)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="850" y="250" width="230" height="106" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="965" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">8. 异步汇总整单完结待复核</text>
+    <text x="864" y="292" font-size="11" fill="#334155">• @Async flowerBizFinishByBizId</text>
+    <text x="864" y="309" font-size="11" fill="#334155">  (延迟2s检查全部有效明细 status=3)</text>
+    <text x="864" y="326" font-size="11" fill="#1d4ed8" font-weight="700">• 主单 status: 2 → 3（核算/复核中）</text>
+    <text x="864" y="343" font-size="10.5" fill="#475569">• 写 finish_time、汇总 biz_total_cost</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1114" y="250" width="206" height="106" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="1217" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">10. 复核落账实摆</text>
+    <text x="1128" y="293" font-size="11" fill="#1e293b">• handleFinishChangeGreenData</text>
+    <text x="1128" y="311" font-size="11" fill="#15803d" font-weight="700">• 释放 lock_change_number</text>
+    <text x="1128" y="328" font-size="11" fill="#1e293b">• 更新 p_project_green.last_cost</text>
+    <text x="1128" y="345" font-size="10.5" fill="#475569">• 不改变实摆数量与月租金</text>
+  </g>
+
+  <!-- LANE 3 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="396" width="320" height="96" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="420" y="418" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">3. 汇入准备池（未分配数 = plant - finish_dist）</text>
+    <text x="274" y="438" font-size="11" fill="#334155">• 客服/调度在准备池按物品汇总各项目换花需求</text>
+    <text x="274" y="455" font-size="11" fill="#334155">• 分两路派单：A. 优先从库房分配现货出库；</text>
+    <text x="274" y="472" font-size="11" fill="#1d4ed8">  B. 不足部分转市场采购（回写 finish_distribute_number）</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="620" y="404" width="205" height="80" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="722" y="425" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">异常：无法采购删明细</text>
+    <text x="632" y="444" font-size="10.8" fill="#334155">• deleteChangerItemByItemId</text>
+    <text x="632" y="460" font-size="10.8" fill="#b91c1c">• 缩减数=0 置 status=-1 并解锁</text>
+    <text x="632" y="475" font-size="10.5" fill="#475569">• 否则置 3 并触发整单完结检查</text>
+  </g>
+
+  <!-- LANE 4 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="532" width="285" height="106" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="342" y="554" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">4A. 市场采购路径（PlanPurchaseItem）</text>
+    <text x="214" y="574" font-size="11" fill="#334155">• 采购员 APP 接单并录入采购实价</text>
+    <text x="214" y="591" font-size="11" fill="#334155">• 校验 ≤ 指导价，反写 b_goods_price</text>
+    <text x="214" y="608" font-size="11" fill="#334155">• 直送项目现场或先采入仓库</text>
+    <text x="214" y="625" font-size="10.5" fill="#b45309">• 缺货/品质不符可发起采购驳回回池</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="515" y="532" width="285" height="106" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="657" y="554" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">4B. 库房出库路径（PlantPickingGood）</text>
+    <text x="529" y="574" font-size="11" fill="#334155">• 含缓养库直出(outHouseType=6)与备货出库</text>
+    <text x="529" y="591" font-size="11" fill="#334155">• 库管 APP/PC 备货并确认出库(status=5)</text>
+    <text x="529" y="608" font-size="11" fill="#334155">• 配送员确认提货，扣减 s_stock_info</text>
+    <text x="529" y="625" font-size="10.5" fill="#b45309">• 出库加权单价传递至配送与报花成本</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="850" y="532" width="230" height="106" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <text x="965" y="554" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">6. 统一配送发车与送达</text>
+    <text x="864" y="574" font-size="11" fill="#334155">• 生成 t_delivery_info / item</text>
+    <text x="864" y="591" font-size="11" fill="#334155">• 配送员发车 → 运抵项目点确认送达</text>
+    <text x="864" y="608" font-size="11" fill="#334155">• 推送待接收通知给项目养护人</text>
+    <text x="864" y="625" font-size="10.5" fill="#92400e">• 注：48h自动接收 Job 已注释停用</text>
+  </g>
+
+  <!-- LANE 5 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="750" y="684" width="330" height="114" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="915" y="707" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5b21b6">9. 业务复核（FlowerBizFinishServiceImpl.flowerReview）</text>
+    <text x="766" y="727" font-size="11" fill="#334155">• 核对换花明细成本，录入额外费用(t_flower_extra_cost)：</text>
+    <text x="774" y="743" font-size="10.8" fill="#475569">运费(1)/人工(2)/税费(3)/其他(4)/垃圾清理(5)</text>
+    <text x="766" y="761" font-size="11" fill="#334155">• 指定成本承担方 bear_cost_type (1养护/2负责/3公司/4客户)</text>
+    <text x="766" y="780" font-size="11" fill="#6d28d9" font-weight="700">• 主/明细 status: 3 → 5(已结束)，写 document_finish_time</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1114" y="698" width="206" height="86" rx="8" fill="#15803d"/>
+    <text x="1217" y="728" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">进入财务待结算池</text>
+    <text x="1217" y="750" text-anchor="middle" font-size="11" fill="#dcfce7">可供 f_settlement 建结算单</text>
+    <text x="1217" y="768" text-anchor="middle" font-size="11" fill="#bbf7d0">支持打印 flower-change.docx</text>
+  </g>
+
+  <!-- ARROWS -->
+  <path d="M 265 210 L 265 248" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 383 158 L 422 158" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M 548 210 L 548 394" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M 265 356 L 265 384 L 360 384 L 360 394" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 580 444 L 618 444" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M 342 492 L 342 530" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 490 492 L 490 518 L 657 518 L 657 530" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 485 585 L 513 585" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+  <path d="M 800 585 L 848 585" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Direct delivery from purchase -->
+  <path d="M 342 638 L 342 652 L 910 652 L 910 640" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Delivery -> Site receive (up through right side of middle boxes) -->
+  <path d="M 1080 585 L 1098 585 L 1098 158 L 1082 158" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="1095" y="475" font-size="10.5" fill="#15803d" transform="rotate(-90 1095 475)">送达待现场接收</text>
+  <!-- Receive -> Async Finish -->
+  <path d="M 965 210 L 965 248" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <!-- Async Finish -> Review -->
+  <path d="M 850 303 L 834 303 L 834 682" fill="none" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <!-- Review -> Update Placement -->
+  <path d="M 1080 715 L 1217 715 L 1217 358" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <!-- Review -> Settle -->
+  <path d="M 1080 745 L 1112 745" fill="none" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow-purple)"/>
+</svg>

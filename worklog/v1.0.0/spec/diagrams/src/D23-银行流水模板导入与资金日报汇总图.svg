@@ -1,0 +1,160 @@
+<svg width="1420" height="780" viewBox="0 0 1420 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1380" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D23  银行流水模板导入、关联核销/生凭证与资金日报（2026-12-22）汇总图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">溯源：BankTemplateServiceImpl / BankStatementServiceImpl / VoucherServiceImpl（含 8da77a9b 资金日报三合一统计口径）</text>
+
+  <!-- UPPER: 银行流水导入与业务操作流 -->
+  <rect x="20" y="88" width="1380" height="316" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <rect x="20" y="88" width="1380" height="30" rx="10" fill="#0369a1"/>
+  <text x="40" y="108" font-size="13" font-weight="700" fill="#ffffff">一、多银行模板导入、手工现金录入与流水后置关联（f_bank_template / f_bank_statement）</text>
+
+  <!-- Box 1: 导入源 -->
+  <rect x="38" y="136" width="256" height="248" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="166" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">① 两条流水入账来源</text>
+
+  <rect x="52" y="170" width="228" height="104" rx="6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+  <text x="64" y="188" font-size="11" font-weight="700" fill="#0c4a6e">来源 A：银行对账单模板导入</text>
+  <text x="64" y="206" font-size="10" fill="#334155">• 预置建行(CCB)，扩展农商(BRCB)/</text>
+  <text x="72" y="220" font-size="10" fill="#334155">光大(CEB)/华夏(HXB)/中信/上海</text>
+  <text x="64" y="236" font-size="10" fill="#334155">• 配置表头/数据起止行(1-based减1)</text>
+  <text x="64" y="252" font-size="10" fill="#334155">• 动态列映射：时间/收支/余额/对方户</text>
+  <text x="64" y="267" font-size="9.6" fill="#0369a1">表：f_bank_template</text>
+
+  <rect x="52" y="284" width="228" height="88" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="64" y="302" font-size="11" font-weight="700" fill="#92400e">来源 B：现金收支手工录入</text>
+  <text x="64" y="320" font-size="10" fill="#334155">• bank_code 固定为 "CASH"</text>
+  <text x="64" y="336" font-size="10" fill="#334155">• 自动生成流水号 CASH-{timestamp}</text>
+  <text x="64" y="352" font-size="10" fill="#334155">• 强校验：收入 XOR 支出 &gt; 0（不可同有）</text>
+  <text x="64" y="366" font-size="9.6" fill="#b45309">不计入银行余额，单独统计现金收支</text>
+
+  <!-- Box 2: 去重落库 -->
+  <rect x="330" y="154" width="248" height="212" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="454" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">② 唯一去重与台账落库</text>
+  <text x="342" y="198" font-size="10.2" fill="#334155">• 去重联合键（del_flag='0'）：</text>
+  <text x="352" y="216" font-size="10.5" font-weight="700" fill="#0369a1">(trans_no, counterparty_account)</text>
+  <text x="342" y="236" font-size="10.2" fill="#334155">• 初始状态 status = 1（待处理）</text>
+  <text x="342" y="254" font-size="10.2" fill="#334155">• 字段：trans_date、income、expense、</text>
+  <text x="352" y="270" font-size="10.2" fill="#334155">balance、counterparty_name、abstract</text>
+  <text x="342" y="294" font-size="9.8" fill="#b91c1c">⚠ 源码隐患1：counterpartyAccount 为</text>
+  <text x="352" y="309" font-size="9.8" fill="#b91c1c">null 时去重拼接存在 NPE 风险！</text>
+  <text x="342" y="328" font-size="9.8" fill="#b91c1c">⚠ 源码隐患2：generateVoucher 为未</text>
+  <text x="352" y="343" font-size="9.8" fill="#b91c1c">实现 TODO 桩，实际走 VoucherService。</text>
+
+  <!-- Box 3: 分支操作 1 - 关联开票 -->
+  <rect x="616" y="136" width="366" height="118" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="799" y="156" text-anchor="middle" font-size="11.8" font-weight="700" fill="#115e59">③-A 关联开票核销（PUT /{id}/associateInvoice）</text>
+  <text x="628" y="176" font-size="10.2" fill="#334155">• 逗号追加 invoice_id（支持 1 笔流水关联多张开票单）</text>
+  <text x="628" y="192" font-size="10.2" fill="#334155">• 流水置 status = 2（已关联），触发 InvoiceInfoService.completeInvoice</text>
+  <text x="628" y="208" font-size="10.2" fill="#0f766e">• 累加发票已收额，满额置 10 并联动上游账单(租摆5/销售3/绿化3)</text>
+  <text x="628" y="226" font-size="9.8" fill="#b91c1c">⚠ 清除关联(clearAssociate)仅重置 status=1，不回滚发票核销额！</text>
+  <text x="628" y="242" font-size="9.6" fill="#64748b">提示：银行流水与收款单(a_collection_record)并行双轨，互不写对方表。</text>
+
+  <!-- Box 4: 分支操作 2 - 凭证联动 -->
+  <rect x="616" y="266" width="366" height="118" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="799" y="286" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">③-B 生成 / 绑定会计凭证（f_voucher）</text>
+  <text x="628" y="306" font-size="10.2" fill="#334155">• 新生凭证(addBankVoucher)：写 f_voucher(bizType=20)，回写</text>
+  <text x="638" y="322" font-size="10.2" fill="#334155">f_bank_statement.voucher_id（注：未改流水 status！）</text>
+  <text x="628" y="338" font-size="10.2" fill="#334155">• 绑定既有凭证(assignBankVoucher)：挂接 voucher_id 并同步 pay_date</text>
+  <text x="628" y="356" font-size="10.2" fill="#5b21b6">• 反向保护：已被流水引用的凭证禁止作废(cancelVoucher 拦截)</text>
+  <text x="628" y="372" font-size="9.6" fill="#64748b">注：现金流查询(/voucher/cashFlow/list)查凭证科目含“现金”，与本表独立。</text>
+
+  <!-- Box 5: 状态与查询 -->
+  <rect x="1018" y="154" width="362" height="212" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="1199" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">④ 状态流转与外围消费方</text>
+  <text x="1032" y="200" font-size="10.4" font-weight="700" fill="#075985">流水状态码（f_bank_statement.status）：</text>
+  <text x="1042" y="218" font-size="10.2" fill="#334155">1 待处理 → 2 已关联开票 → (3 已生凭证，常量定义)</text>
+  <text x="1032" y="244" font-size="10.4" font-weight="700" fill="#075985">三大业务消费出口：</text>
+  <text x="1042" y="264" font-size="10.2" fill="#334155">1. 开票列表“回款日期”筛选（FIND_IN_SET 关联）</text>
+  <text x="1042" y="284" font-size="10.2" fill="#334155">2. 资金日报（三合一实时汇总与收入明细展开）</text>
+  <text x="1042" y="304" font-size="10.2" fill="#334155">3. 凭证管理作废前置引用拦截校验</text>
+  <text x="1032" y="332" font-size="9.8" fill="#0369a1">新系统建议：引入独立“流水-发票关联明细表”替代逗号串，</text>
+  <text x="1032" y="348" font-size="9.8" fill="#0369a1">并支持清除关联时事务级回滚已核销金额。</text>
+
+  <!-- Arrows Upper -->
+  <path d="M 294 260 L 328 260" stroke="#0369a1" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 578 220 L 598 220 L 598 195 L 614 195" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+  <path d="M 578 290 L 598 290 L 598 324 L 614 324" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+  <path d="M 982 195 L 1002 195 L 1002 240 L 1016 240" stroke="#0369a1" stroke-width="1.6" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 982 324 L 1002 324 L 1002 280 L 1016 280" stroke="#0369a1" stroke-width="1.6" fill="none" marker-end="url(#arr-blue)"/>
+
+  <!-- LOWER: 2026-12-22 资金日报三合一架构 -->
+  <rect x="20" y="422" width="1380" height="342" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="20" y="422" width="1380" height="30" rx="10" fill="#0f766e"/>
+  <text x="40" y="442" font-size="13" font-weight="700" fill="#ffffff">二、资金日报三合一聚合口径（GET /finace/bankStatement/statistics/daily-report，Commit 8da77a9b，默认统计昨日）</text>
+
+  <!-- Card 1: 顶部汇总卡片 -->
+  <rect x="38" y="468" width="434" height="278" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <rect x="38" y="468" width="434" height="28" rx="8" fill="#0d9488"/>
+  <text x="255" y="487" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">模块 1：资金汇总指标（DailyReportSummary）</text>
+
+  <text x="52" y="518" font-size="10.5" font-weight="700" fill="#115e59">① 当日四象限收支（按 trans_date = 目标日）：</text>
+  <text x="62" y="536" font-size="10.2" fill="#334155">• cashIncome / cashExpense：bank_code = 'CASH'</text>
+  <text x="62" y="553" font-size="10.2" fill="#334155">• bankIncome / bankExpense：bank_code ≠ 'CASH'</text>
+  <text x="62" y="570" font-size="10.2" font-weight="700" fill="#0f766e">• 当日净额 = (现金收+银行收) − (现金支+银行支)</text>
+
+  <text x="52" y="596" font-size="10.5" font-weight="700" fill="#115e59">② 本月累计与开票去重：</text>
+  <text x="62" y="614" font-size="10.2" fill="#334155">• monthNetAmount：目标日所在自然月全月收支净额</text>
+  <text x="62" y="631" font-size="10.2" fill="#334155">• invoiceAmount（当日回款对应开票总额）：</text>
+  <text x="72" y="647" font-size="10" fill="#0369a1">通过 EXISTS 子查询按发票主键去重统计 invoice_amoney，</text>
+  <text x="72" y="662" font-size="10" fill="#0369a1">避免 1 张发票关联多笔流水时被重复加总！</text>
+
+  <text x="52" y="688" font-size="10.5" font-weight="700" fill="#115e59">③ 银行结余口径（bankBalance）：</text>
+  <text x="62" y="706" font-size="10.2" fill="#334155">• 取目标日及之前非 CASH 流水最新 1 条 balance</text>
+  <text x="62" y="724" font-size="9.8" fill="#b91c1c">⚠ 注意：多银行账户并行时仅取单条最新，非多行加总，</text>
+  <text x="72" y="738" font-size="9.8" fill="#b91c1c">新系统应按“各银行账户末笔余额之和”升级口径。</text>
+
+  <!-- Card 2: 支出明细 -->
+  <rect x="492" y="468" width="420" height="278" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <rect x="492" y="468" width="420" height="28" rx="8" fill="#b45309"/>
+  <text x="702" y="487" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">模块 2：当日支出明细（ExpenseDetailList）</text>
+
+  <text x="506" y="518" font-size="10.5" font-weight="700" fill="#92400e">筛选与展示口径：</text>
+  <text x="516" y="538" font-size="10.2" fill="#334155">• 取目标日 f_bank_statement 中 expense &gt; 0 的全部流水</text>
+  <text x="516" y="556" font-size="10.2" fill="#334155">• 同时包含银行网银支出与现金手工支出（CASH）</text>
+  <text x="516" y="574" font-size="10.2" fill="#334155">• 展示字段：银行/现金账户、对方户名、摘要/用途、</text>
+  <text x="526" y="590" font-size="10.2" fill="#334155">支出金额、关联凭证号、备注</text>
+
+  <rect x="508" y="612" width="388" height="118" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="520" y="632" font-size="10.5" font-weight="700" fill="#92400e">与“支出/付款管理(f_pay_record)”关系说明：</text>
+  <text x="520" y="652" font-size="10" fill="#334155">• 资金日报直接基于真实银行/现金流水，反映实际资金流出；</text>
+  <text x="520" y="670" font-size="10" fill="#334155">• f_pay_record 反映审批流内的报销/预支付款台账；</text>
+  <text x="520" y="688" font-size="10" fill="#334155">• 两者通过 f_voucher（出纳付款生凭证 ↔ 流水绑凭证）间接</text>
+  <text x="520" y="704" font-size="10" fill="#334155">  实现银企对账钩稽，目前无自动直连字段。</text>
+
+  <!-- Card 3: 收入明细展开 -->
+  <rect x="932" y="468" width="450" height="278" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="932" y="468" width="450" height="28" rx="8" fill="#2563eb"/>
+  <text x="1157" y="487" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">模块 3：当日收入按开票明细展开（IncomeDetailList）</text>
+
+  <text x="946" y="518" font-size="10.5" font-weight="700" fill="#1e3a8a">展开映射规则（流水 → 开票主表 → 开票明细）：</text>
+  <text x="956" y="538" font-size="10.2" fill="#334155">• 取目标日 income &gt; 0 流水，拆分逗号拼接的 invoice_id</text>
+  <text x="956" y="556" font-size="10.2" fill="#334155">• 若已关联开票：按 a_invoice_item 逐行展开项目与业务类型</text>
+  <text x="956" y="574" font-size="10.2" font-weight="700" fill="#1d4ed8">• 业务分类以明细 biz_type 为准（严禁读废弃 bill_type）：</text>
+  <text x="966" y="592" font-size="10.2" fill="#334155">  1 = 租摆业务 ｜ 2 = 销售业务 ｜ 3 = 绿化养护 ｜ 4 = 其他</text>
+  <text x="956" y="610" font-size="10.2" fill="#334155">• 若未关联开票：保留原流水行展示“未关联/对方户名/摘要”</text>
+
+  <rect x="948" y="630" width="418" height="100" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="960" y="650" font-size="10.5" font-weight="700" fill="#1e3a8a">前端交互（fund-daily-report.vue）：</text>
+  <text x="960" y="668" font-size="10" fill="#334155">• 进入页面默认请求昨天日期，支持切换任意日期即时重算</text>
+  <text x="960" y="686" font-size="10" fill="#334155">• 顶部 6 张汇总 KPI 卡片 + 下方“收入明细 / 支出明细”双表联动</text>
+  <text x="960" y="704" font-size="10" fill="#334155">• 收入明细按业务类型着色标签，清晰区分回款来源与项目归属</text>
+  <text x="960" y="720" font-size="9.8" fill="#0f766e">→ 新系统保留为 OLTP 实时出纳日结看板（F18/S5）。</text>
+</svg>

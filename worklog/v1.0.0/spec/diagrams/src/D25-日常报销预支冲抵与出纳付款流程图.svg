@@ -1,0 +1,163 @@
+<svg width="1420" height="840" viewBox="0 0 1420 840" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="840" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1380" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D25  日常报销（业务线/任务冲抵）、预支申请（含超额双分支）与出纳付款凭证流程图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">溯源：ExpenseAccountInfoServiceImpl / AdvanceInfoServiceImpl / FlowlabeInfoServiceImpl / PayRecordServiceImpl / VoucherServiceImpl</text>
+
+  <!-- UPPER: 日常报销主线 -->
+  <rect x="20" y="88" width="1380" height="224" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="20" y="88" width="1380" height="30" rx="10" fill="#2563eb"/>
+  <text x="40" y="108" font-size="13" font-weight="700" fill="#ffffff">一、日常报销流程（expense_type=2，Flowable bizType=1，含 REQ-040 业务线与任务预支自动冲抵）</text>
+
+  <rect x="38" y="134" width="290" height="162" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="183" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">① 发起日常报销（PC / APP）</text>
+  <text x="50" y="174" font-size="10.2" fill="#334155">• 业务线 business_line（REQ-040）：</text>
+  <text x="60" y="190" font-size="10.2" font-weight="700" fill="#1d4ed8">1=租摆（默认） ｜ 2=烘焙</text>
+  <text x="50" y="208" font-size="10.2" fill="#334155">• 科目树全路径回显(主科目/子科目)</text>
+  <text x="60" y="223" font-size="9.8" fill="#64748b">落库 f_expense_account_item.subject_name</text>
+  <text x="50" y="241" font-size="10.2" fill="#334155">• 可选关联任务单(taskInfoId)：拉取待报</text>
+  <text x="60" y="256" font-size="10" fill="#334155">TaskSpendRecord(置status=2) &amp; 记任务日志</text>
+  <text x="50" y="274" font-size="10.2" fill="#0f766e">• 填预支冲抵额：≤总额 且 ≤待冲抵预支额</text>
+
+  <rect x="364" y="134" width="246" height="162" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="487" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">② Flowable 业务线路由审批</text>
+  <text x="376" y="176" font-size="10.2" fill="#334155">• startFlow / restartFlow 注入</text>
+  <text x="386" y="192" font-size="10.2" font-weight="700" fill="#5b21b6">变量 businessLine = 1 或 2</text>
+  <text x="376" y="212" font-size="10.2" fill="#334155">• BPMN 网关按业务线分流审批人</text>
+  <text x="376" y="230" font-size="10.2" fill="#334155">• status：0草稿 → 1审核中 →</text>
+  <text x="386" y="246" font-size="10.2" fill="#334155">  2待付款(yf_pay) / 20驳回</text>
+  <text x="376" y="268" font-size="9.8" fill="#64748b">审批记录供套打取最新经理意见</text>
+
+  <rect x="646" y="134" width="356" height="162" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="824" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">③ 出纳付款与任务预支联动核销（finishPay）</text>
+  <text x="658" y="174" font-size="10.2" fill="#334155">• 校验 draweePrice ≤ oldAmount，回写调整后科目</text>
+  <text x="658" y="191" font-size="10.2" fill="#334155">• 生成 f_pay_record（ZC+yyyyMMdd+4位, status=2）</text>
+  <text x="658" y="208" font-size="10.2" font-weight="700" fill="#0f766e">• 若关联任务且 advanceOffset ≠ 0（handAdvanceOffset）：</text>
+  <text x="668" y="224" font-size="10" fill="#334155">查 f_advance_info(biz_id=taskInfoId, status=4) 逐笔冲抵：</text>
+  <text x="668" y="239" font-size="10" fill="#334155">足额/超额完结该笔预支冲抵节点(finishTask=true)；</text>
+  <text x="668" y="254" font-size="10" fill="#334155">部分冲抵仅累加 offsetTotalAmount 并追加审批意见。</text>
+  <text x="658" y="274" font-size="10" fill="#5b21b6">• 自动生付款凭证 f_voucher(bizType=11)；有票未交→状态9</text>
+
+  <rect x="1038" y="134" width="344" height="162" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="1210" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">④ 支出凭证打印（Word→PDF）与导出</text>
+  <text x="1050" y="176" font-size="10.2" fill="#1e293b">• 201 EXPEND_VOUCHER：付款记录支出凭证</text>
+  <text x="1050" y="194" font-size="10.2" fill="#1e293b">• 202 EXPEND_VOUCHER_P：日常/采购报销凭证</text>
+  <text x="1050" y="212" font-size="10.2" fill="#1e293b">• 203 EXPEND_VOUCHER_A：预支申请支出凭证</text>
+  <text x="1050" y="230" font-size="10.2" fill="#1e293b">• 204 EXPEND_VOUCHER_A1：预支超额支出凭证</text>
+  <text x="1050" y="252" font-size="9.8" fill="#1d4ed8">• 多轮驳回取最新财务/总经理审批意见(findLatestProcLog)</text>
+  <text x="1050" y="270" font-size="9.8" fill="#0f766e">• 付款明细导出按报销/预支拆一二级科目(payRecordItemExport)</text>
+  <text x="1050" y="286" font-size="9.6" fill="#b91c1c">• 补票节点已改 transactionTemplate 防跨服务死锁</text>
+
+  <path d="M 328 215 L 362 215" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 610 215 L 644 215" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr-purple)"/>
+  <path d="M 1002 215 L 1036 215" stroke="#c2410c" stroke-width="1.8" fill="none" marker-end="url(#arr-amber)"/>
+
+  <!-- MIDDLE: 预支申请状态机与超额分支 -->
+  <rect x="20" y="328" width="1380" height="332" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="20" y="328" width="1380" height="30" rx="10" fill="#7c3aed"/>
+  <text x="40" y="348" font-size="13" font-weight="700" fill="#ffffff">二、3 类预支申请全生命周期状态机（f_advance_info，单号 YZ+yyyyMMdd+4位，含未超额/超额双分支）</text>
+
+  <!-- Node A1: 发起 -->
+  <rect x="38" y="380" width="212" height="164" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="144" y="400" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">① 发起预支 (1→2)</text>
+  <text x="48" y="420" font-size="10.2" fill="#334155">• type=1 工资预支(biz=2)</text>
+  <text x="48" y="436" font-size="10.2" fill="#334155">• type=2 任务预支(biz=3)</text>
+  <text x="56" y="451" font-size="9.6" fill="#64748b">禁同bizId存在状态2/3在途单；</text>
+  <text x="56" y="465" font-size="9.6" fill="#64748b">累加旧任务 totalBudget</text>
+  <text x="48" y="482" font-size="10.2" fill="#334155">• type=3 备用金(biz=4)</text>
+  <text x="48" y="502" font-size="10" fill="#5b21b6">1草稿 → 2审批中 → 3待付款</text>
+  <text x="48" y="520" font-size="9.6" fill="#b91c1c">驳回→20；作废→-1</text>
+
+  <!-- Node A2: 首次付款 -->
+  <rect x="278" y="394" width="200" height="136" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="378" y="414" text-anchor="middle" font-size="11.8" font-weight="700" fill="#9a3412">② 首次付款 (3→4)</text>
+  <text x="288" y="435" font-size="10.2" fill="#334155">• 节点 yf_pay (status=3)</text>
+  <text x="288" y="452" font-size="10.2" fill="#334155">• 付款上限 = totalAmount</text>
+  <text x="288" y="469" font-size="10.2" fill="#334155">• 写 f_pay_record</text>
+  <text x="288" y="486" font-size="10.2" fill="#334155">• 生凭证(bizType=12~14)</text>
+  <text x="288" y="506" font-size="10.2" font-weight="700" fill="#5b21b6">→ 进入 yf_dk(status=4)</text>
+
+  <!-- Node A3: 发起人冲抵判定 -->
+  <rect x="506" y="380" width="236" height="164" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="624" y="400" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e3a8a">③ 发起人冲抵 (status=4)</text>
+  <text x="518" y="420" font-size="10.2" fill="#334155">• 提交实际花销 offsetAmount</text>
+  <text x="518" y="436" font-size="10.2" fill="#334155">• 写 f_advance_offset_record</text>
+  <text x="526" y="451" font-size="9.8" fill="#64748b">(offset_type: 1现金/2报销冲抵)</text>
+  <text x="518" y="468" font-size="10.2" fill="#334155">• 可同步录挂账凭证分录：</text>
+  <text x="526" y="483" font-size="9.8" fill="#0f766e">advanceOffsetSettle → f_voucher</text>
+  <text x="526" y="497" font-size="9.8" fill="#0f766e">(bizType=2, 校验账期未关账)</text>
+  <text x="518" y="518" font-size="10.4" font-weight="700" fill="#1d4ed8">◆ 网关判定：totalAmount vs offset</text>
+
+  <!-- Branch 1 (Top Right): 未超额 -->
+  <rect x="814" y="374" width="320" height="94" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="974" y="394" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">分支 A：未超额（totalAmount ≥ offsetAmount）</text>
+  <text x="826" y="414" font-size="10.2" fill="#334155">• 变量 deduct=true → cn_qr(status=7 出纳确认中)</text>
+  <text x="826" y="431" font-size="10.2" fill="#334155">• 出纳核对退回余款/票据(finishCashierConfirm)</text>
+  <text x="826" y="448" font-size="10.2" fill="#0f766e">• 若 payAmount ≠ offsetTotalAmount，录退款/挂账分录</text>
+
+  <!-- Branch 2 (Bottom Right): 超额 -->
+  <rect x="814" y="484" width="320" height="106" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="974" y="504" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">分支 B：超额（totalAmount &lt; offsetAmount）</text>
+  <text x="826" y="524" font-size="10.2" fill="#334155">• 变量 deduct=false → cz_sp(status=5 超额审批中)</text>
+  <text x="826" y="541" font-size="10.2" fill="#334155">  (财务经理超额审批 → 总经理超额审批)</text>
+  <text x="826" y="558" font-size="10.2" fill="#334155">• → dk_fk(status=6 超额付款中)：按差额二次付款</text>
+  <text x="826" y="575" font-size="10.2" font-weight="700" fill="#c2410c">  二次付款上限 = offsetTotalAmount − totalAmount</text>
+
+  <!-- End Node: 9 / 10 -->
+  <rect x="1168" y="410" width="214" height="140" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1275" y="432" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">④ 补票 / 终结</text>
+  <text x="1180" y="456" font-size="10.2" fill="#334155">• 有发票未交：</text>
+  <text x="1188" y="472" font-size="10.2" fill="#5b21b6">tgfp → status = 9(待补票)</text>
+  <text x="1180" y="494" font-size="10.2" fill="#334155">• 票据齐备 / 流程结束：</text>
+  <text x="1188" y="510" font-size="10.5" font-weight="700" fill="#0f766e">→ status = 10（已结束）</text>
+  <text x="1180" y="534" font-size="9.6" fill="#64748b">GlobalEventListener 驱动</text>
+
+  <!-- Arrows Middle -->
+  <path d="M 250 462 L 276 462" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr-purple)"/>
+  <path d="M 478 462 L 504 462" stroke="#c2410c" stroke-width="1.8" fill="none" marker-end="url(#arr-amber)"/>
+  <path d="M 742 436 L 778 436 L 778 421 L 812 421" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+  <path d="M 742 496 L 778 496 L 778 537 L 812 537" stroke="#ea580c" stroke-width="1.8" fill="none" marker-end="url(#arr-amber)"/>
+  <rect x="748" y="402" width="58" height="16" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="0.8"/>
+  <text x="777" y="413" text-anchor="middle" font-size="9.2" fill="#065f46">未超额</text>
+  <rect x="748" y="516" width="58" height="16" rx="4" fill="#ffffff" stroke="#fdba74" stroke-width="0.8"/>
+  <text x="777" y="527" text-anchor="middle" font-size="9.2" fill="#9a3412">已超额</text>
+
+  <path d="M 1134 421 L 1150 421 L 1150 464 L 1166 464" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr-purple)"/>
+  <path d="M 1134 537 L 1150 537 L 1150 500 L 1166 500" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr-purple)"/>
+
+  <!-- Task Offset Cross Link note -->
+  <rect x="38" y="604" width="1344" height="40" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.1"/>
+  <text x="54" y="628" font-size="10.5" fill="#334155"><tspan font-weight="700" fill="#5b21b6">跨单联动说明：</tspan>任务预支在 status=4（待冲抵）时，除发起人手动提交现金/发票冲抵外，也可由「日常报销关联同一 taskInfoId」在出纳付款瞬间自动触发 handAdvanceOffset 核销。</text>
+
+  <!-- LOWER: 出纳付款凭证映射与科目说明 -->
+  <rect x="20" y="676" width="1380" height="148" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+  <rect x="20" y="676" width="1380" height="28" rx="10" fill="#c2410c"/>
+  <text x="40" y="695" font-size="12.5" font-weight="700" fill="#ffffff">三、出纳付款自动生凭证规则（VoucherServiceImpl.finishSettleByPayRecord）</text>
+
+  <text x="38" y="726" font-size="10.8" font-weight="700" fill="#9a3412">1. 业务类型映射（f_pay_record.business_type → f_voucher.biz_type = businessType + 10）：</text>
+  <text x="48" y="746" font-size="10.4" fill="#334155">• 1 日常报销 → 凭证 11 ｜ 2 工资预支 → 12 ｜ 3 任务预支 → 13 ｜ 4 备用金预支 → 14 ｜ 5 招待费 → 15 ｜ 6 薪资 → 16 ｜ 7 采购/结算报销 → 17</text>
+
+  <text x="38" y="772" font-size="10.8" font-weight="700" fill="#9a3412">2. 分录与账期校验（pay.vue 预填 + 服务端落库）：</text>
+  <text x="48" y="792" font-size="10.4" fill="#334155">• 账期优先取前端传入 accountPriod，缺省取付款日 draweeDate 所在 yyyyMM，强制调用 accountPeriodService.checkPeriodAvailable 拦截已关账期；</text>
+  <text x="48" y="810" font-size="10.4" fill="#334155">• 默认分录结构：借 费用/预支/采购人应付科目（+ 可选银行手续费默认 9 元，科目 ID 1676418439556932450），贷 银行存款/库存现金科目。</text>
+</svg>

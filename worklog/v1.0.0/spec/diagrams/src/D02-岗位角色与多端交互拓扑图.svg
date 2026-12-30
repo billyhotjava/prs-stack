@@ -1,0 +1,202 @@
+<svg width="1360" height="760" viewBox="0 0 1360 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="760" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D02  核心岗位角色与多端（PC / 手机 APP / iPad）交互拓扑图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">基于老系统 sys_role 实际角色键与 adminweb / app / pages/ipad 业务入口绘制</text>
+
+  <!-- Left Column: Roles (3 groups) -->
+  <text x="36" y="102" font-size="14" font-weight="700" fill="#0f172a">一、核心业务角色（12 类主力岗位）</text>
+
+  <!-- Group A: 现场执行与监管 -->
+  <rect x="20" y="114" width="380" height="196" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <text x="36" y="138" font-size="12.5" font-weight="700" fill="#166534">现场运营与质量保障团队</text>
+  <g filter="url(#shadow)">
+    <rect x="34" y="150" width="168" height="64" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="118" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">养护人员 / 主管</text>
+    <text x="118" y="190" text-anchor="middle" font-size="10.5" fill="#475569">CUR_ROLE / CURING_DIRECTOR</text>
+    <text x="118" y="205" text-anchor="middle" font-size="10.5" fill="#15803d">报花·接收·养护·整改</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="216" y="150" width="168" height="64" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="300" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">监管员 / 监管经理</text>
+    <text x="300" y="190" text-anchor="middle" font-size="10.5" fill="#475569">MANAGE_ROLE</text>
+    <text x="300" y="205" text-anchor="middle" font-size="10.5" fill="#15803d">周期盘点·巡检打分·定位</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="34" y="228" width="168" height="64" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="118" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">项目经理 / 业务经理</text>
+    <text x="118" y="268" text-anchor="middle" font-size="10.5" fill="#475569">PRO_ROLE / YWJL_ROLE</text>
+    <text x="118" y="283" text-anchor="middle" font-size="10.5" fill="#15803d">合同/项目·审批·任务统筹</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="216" y="228" width="168" height="64" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="300" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">客服 / 客服经理</text>
+    <text x="300" y="268" text-anchor="middle" font-size="10.5" fill="#475569">CUS_ROLE / KFJL</text>
+    <text x="300" y="283" text-anchor="middle" font-size="10.5" fill="#15803d">报花/结算建单·对账协同</text>
+  </g>
+
+  <!-- Group B: 供应链团队 -->
+  <rect x="20" y="326" width="380" height="128" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="36" y="350" font-size="12.5" font-weight="700" fill="#1e40af">备货、采购与仓储团队</text>
+  <g filter="url(#shadow)">
+    <rect x="34" y="362" width="168" height="74" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="118" y="384" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">采购 / 配送 / 自采</text>
+    <text x="118" y="402" text-anchor="middle" font-size="10.5" fill="#475569">MAKE_ROLE / purchase / pur</text>
+    <text x="118" y="418" text-anchor="middle" font-size="10.5" fill="#1d4ed8">接单录价·配送·采购报销</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="216" y="362" width="168" height="74" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="300" y="384" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">库房管理员</text>
+    <text x="300" y="402" text-anchor="middle" font-size="10.5" fill="#475569">ROOM_ROLE / AN_TEMP_ROLE</text>
+    <text x="300" y="418" text-anchor="middle" font-size="10.5" fill="#1d4ed8">出入库·调拨·报损·回收</text>
+  </g>
+
+  <!-- Group C: 财务与管理层 -->
+  <rect x="20" y="470" width="380" height="202" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <text x="36" y="494" font-size="12.5" font-weight="700" fill="#5b21b6">财务、运营、管理层与外部客户</text>
+  <g filter="url(#shadow)">
+    <rect x="34" y="506" width="168" height="68" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="118" y="528" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">财务经理 / 会计</text>
+    <text x="118" y="546" text-anchor="middle" font-size="10.5" fill="#475569">FIN_ROLE / KJ</text>
+    <text x="118" y="562" text-anchor="middle" font-size="10.5" fill="#6d28d9">对账·账期·结算·凭证</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="216" y="506" width="168" height="68" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="300" y="528" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">出纳 / 运营</text>
+    <text x="300" y="546" text-anchor="middle" font-size="10.5" fill="#475569">CN_ROLE / MARK_ROLE</text>
+    <text x="300" y="562" text-anchor="middle" font-size="10.5" fill="#6d28d9">付款确认·流水·资金日报</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="34" y="588" width="168" height="68" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="118" y="610" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">总/副总/部门负责人</text>
+    <text x="118" y="628" text-anchor="middle" font-size="10.5" fill="#475569">LEAD / FZJL / DEPT_MANGE</text>
+    <text x="118" y="644" text-anchor="middle" font-size="10.5" fill="#6d28d9">终审决策·报表问数</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="216" y="588" width="168" height="68" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <text x="300" y="610" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">外链客户 / 信息管理</text>
+    <text x="300" y="628" text-anchor="middle" font-size="10.5" fill="#475569">CustomerUser / XXGL_ROLE</text>
+    <text x="300" y="644" text-anchor="middle" font-size="10.5" fill="#475569">客户自助查花 · 主数据维护</text>
+  </g>
+
+  <!-- Middle Column: 3 Client Terminals -->
+  <text x="480" y="102" font-size="14" font-weight="700" fill="#0f172a">二、多端接入形态（现状与分工）</text>
+
+  <!-- Terminal 1: PC Web -->
+  <g filter="url(#shadow)">
+    <rect x="466" y="114" width="380" height="196" rx="10" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <rect x="466" y="114" width="380" height="36" rx="10" fill="#1e3a8a"/>
+    <text x="656" y="137" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">PC 管理端（adminweb · Vue 2 + Element UI）</text>
+    <text x="486" y="172" font-size="12" font-weight="700" fill="#0f172a">主力人群：财务、客服、运营、库管、经理、管理员</text>
+    <text x="486" y="194" font-size="11.5" fill="#334155">• 全量主数据维护（物品/价格/客户/合同/项目/摆位）</text>
+    <text x="486" y="213" font-size="11.5" fill="#334155">• 准备池统一调度、批量导单、Excel 导入/导出</text>
+    <text x="486" y="232" font-size="11.5" fill="#334155">• 完整财务闭环（对账/开票/回款/结算/凭证/资金日报）</text>
+    <text x="486" y="251" font-size="11.5" fill="#334155">• 打印中心（30 套 Word→PDF 模板 + 积木/帆软报表）</text>
+    <text x="486" y="274" font-size="11" fill="#1d4ed8">调用接口：仅 PC 754 个 + 共用 23 个（约占 63%）</text>
+  </g>
+
+  <!-- Terminal 2: Mobile APP -->
+  <g filter="url(#shadow)">
+    <rect x="466" y="326" width="380" height="186" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect x="466" y="326" width="380" height="36" rx="10" fill="#0f766e"/>
+    <text x="656" y="349" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">手机 APP 端（app · uni-app Android/iOS + H5）</text>
+    <text x="486" y="384" font-size="12" font-weight="700" fill="#0f172a">主力人群：养护员、采购/配送员、库管、项目经理</text>
+    <text x="486" y="406" font-size="11.5" fill="#334155">• 现场报花（换/加/减/调/售）、确认接收、日常养护拍照</text>
+    <text x="486" y="425" font-size="11.5" fill="#334155">• 养护整改唯一执行端（单条/一键落实与整改确认）</text>
+    <text x="486" y="444" font-size="11.5" fill="#334155">• 采购接单录价/配送/发票报销、APP 幂等入库与出库</text>
+    <text x="486" y="463" font-size="11.5" fill="#334155">• 移动端审批、请假、预支、日常报销、个推消息推送</text>
+    <text x="486" y="486" font-size="11" fill="#0f766e">调用接口：仅 APP 390 个（208 路由；含 /app/* 独立套口）</text>
+  </g>
+
+  <!-- Terminal 3: iPad -->
+  <g filter="url(#shadow)">
+    <rect x="466" y="528" width="380" height="144" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <rect x="466" y="528" width="380" height="36" rx="10" fill="#b45309"/>
+    <text x="656" y="551" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">iPad 专用端（app/pages/ipad · 强制横屏）</text>
+    <text x="486" y="586" font-size="12" font-weight="700" fill="#0f172a">主力人群：监管员、初摆现场调度人员</text>
+    <text x="486" y="608" font-size="11.5" fill="#334155">• 唯一监管盘点执行端（楼层树+摆位格+实摆+在途报花五区联动）</text>
+    <text x="486" y="627" font-size="11.5" fill="#334155">• 同批跨多养护人监管录入 + 自动采集 GCJ02 经纬度定位</text>
+    <text x="486" y="646" font-size="11.5" fill="#334155">• 初摆任务大屏监控（待分配/待备货/摆放进行中/明细）</text>
+  </g>
+
+  <!-- Right Column: Old Backend vs New Backend Mapping -->
+  <text x="926" y="102" font-size="14" font-weight="700" fill="#0f172a">三、后端服务承接（老架构 → 新 v1.0.0 底座）</text>
+
+  <rect x="912" y="114" width="428" height="252" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="932" y="140" font-size="13" font-weight="700" fill="#9f1239">老系统后端架构（adminapi · 现状痛点）</text>
+  <g filter="url(#shadow)">
+    <rect x="932" y="154" width="388" height="52" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.2"/>
+    <text x="1126" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">rs-gateway（硬编码 TENANT-ID=20 + 打印 Token）</text>
+    <text x="1126" y="194" text-anchor="middle" font-size="11" fill="#475569">Redis 令牌校验，无细粒度接口权限拦截</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="932" y="218" width="186" height="62" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.2"/>
+    <text x="1025" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">rs-flowers-base</text>
+    <text x="1025" y="257" text-anchor="middle" font-size="10.5" fill="#475569">11.7万行 / 185 Controller</text>
+    <text x="1025" y="272" text-anchor="middle" font-size="10.5" fill="#be123c">后端权限注解 = 0</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1134" y="218" width="186" height="62" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.2"/>
+    <text x="1227" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">rs-flowable / system</text>
+    <text x="1227" y="257" text-anchor="middle" font-size="10.5" fill="#475569">跨服务同步 Feign 回调</text>
+    <text x="1227" y="272" text-anchor="middle" font-size="10.5" fill="#be123c">曾引发 InnoDB 行锁自死锁</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="932" y="292" width="388" height="58" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="1126" y="313" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">外部依赖：MySQL + Redis + Nacos + MinIO/OSS + 个推 + 高德 + Aspose</text>
+    <text x="1126" y="332" text-anchor="middle" font-size="11" fill="#64748b">另含 rs-ai（问数）、jmreport（积木报表）、rs-job（空壳）</text>
+  </g>
+
+  <rect x="912" y="384" width="428" height="288" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
+  <text x="932" y="410" font-size="13" font-weight="700" fill="#14532d">新系统目标架构（prs-stack v1.0.0 收敛方向）</text>
+  <g filter="url(#shadow)">
+    <rect x="932" y="424" width="388" height="54" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="1126" y="446" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Traefik + prs-auth (Keycloak + Valkey)</text>
+    <text x="1126" y="465" text-anchor="middle" font-size="11" fill="#334155">forwardAuth 注入唯一数字租户，外部伪造身份头自动清除</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="932" y="490" width="388" height="92" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="1126" y="512" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">prs-app 模块化单体（Spring Modulith + 内嵌审批）</text>
+    <text x="1126" y="532" text-anchor="middle" font-size="11" fill="#334155">• PC 与移动端共用一套 /api/v1/* 业务接口（消除 400 个重复口）</text>
+    <text x="1126" y="550" text-anchor="middle" font-size="11" fill="#334155">• 17 个业务模块按单向依赖 + 同事务事件协作（消除分布式事务）</text>
+    <text x="1126" y="568" text-anchor="middle" font-size="11" fill="#15803d">• 默认拒绝功能权限 + 项目职责数据范围 + 审批共事务防死锁</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="932" y="594" width="388" height="62" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="1126" y="616" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">PostgreSQL 18.7 (强制 RLS) + S3 + 数据中台只读视图</text>
+    <text x="1126" y="636" text-anchor="middle" font-size="11" fill="#334155">prs_app 普通账号 + 事务级 app.tenant_id，杜绝跨租户泄漏</text>
+  </g>
+
+  <!-- Connectors -->
+  <!-- Roles -> Terminals -->
+  <path d="M 400 200 L 464 200" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 400 260 L 432 260 L 432 390 L 464 390" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 400 185 L 420 185 L 420 595 L 464 595" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M 400 398 L 464 398" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 400 385 L 444 385 L 444 230 L 464 230" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 400 560 L 452 560 L 452 255 L 464 255" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Terminals -> Backends -->
+  <path d="M 846 212 L 910 212" fill="none" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 846 418 L 878 418 L 878 240 L 910 240" fill="none" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 846 600 L 890 600 L 890 520 L 910 520" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <path d="M 846 440 L 910 440" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <path d="M 846 250 L 866 250 L 866 490 L 910 490" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+
+  <!-- Footer Note -->
+  <rect x="20" y="690" width="1320" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="712" font-size="11.5" font-weight="700" fill="#0f172a">关键多端收敛提示（F4 / F20 规划依据）：</text>
+  <text x="275" y="712" font-size="11.5" fill="#334155">① 手机端与 iPad 端在老系统共用同一套 uni-app 仓库，通过入口路由与横竖屏强制切换分流；</text>
+  <text x="40" y="732" font-size="11.5" fill="#334155">② 迁移为纯 H5 时，需重点评估个推离线推送（plus.push）、WebSocket（/ws/chat）、iPad 强横屏五区工作台与 GCJ02 定位的替代/兼容方案。</text>
+</svg>

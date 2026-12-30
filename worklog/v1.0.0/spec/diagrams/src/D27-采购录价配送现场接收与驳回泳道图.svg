@@ -1,0 +1,166 @@
+<svg width="1360" height="820" viewBox="0 0 1360 820" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="820" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D27  采购计划、现场录价、发车配送、现场确认接收与退回泳道图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：PurchaseInfoServiceImpl · AppDistributionServiceImpl · DeliveryInfoServiceImpl · AppPurchaseInvoiceController</text>
+
+  <!-- 4 Swimlanes -->
+  <!-- Lane 1: 采购员 (APP 主力) -->
+  <rect x="20" y="88" width="1320" height="190" fill="#fffbeb" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="88" width="112" height="190" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="172" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">采购员</text>
+  <text x="76" y="192" text-anchor="middle" font-size="11" fill="#92400e">(APP 唯一</text>
+  <text x="76" y="208" text-anchor="middle" font-size="11" fill="#92400e">录价端)</text>
+
+  <!-- Lane 2: 配送员 / 司机 (APP) -->
+  <rect x="20" y="278" width="1320" height="156" fill="#eff6ff" fill-opacity="0.5" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="278" width="112" height="156" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="346" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">配送员</text>
+  <text x="76" y="366" text-anchor="middle" font-size="11" fill="#1e40af">(发车/送达)</text>
+
+  <!-- Lane 3: 养护人 / 库管 (APP 主签收 / PC 兜底) -->
+  <rect x="20" y="434" width="1320" height="178" fill="#f0fdf4" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="434" width="112" height="178" fill="#dcfce7" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="510" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">现场接收</text>
+  <text x="76" y="530" text-anchor="middle" font-size="11" fill="#166534">(养护人/库管)</text>
+
+  <!-- Lane 4: 商品库 / 财务 / 客服闭环 -->
+  <rect x="20" y="612" width="1320" height="188" fill="#f5f3ff" fill-opacity="0.5" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="612" width="112" height="188" fill="#ede9fe" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="694" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">价格/发票/</text>
+  <text x="76" y="714" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">财务闭环</text>
+
+  <!-- LANE 1 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="106" width="235" height="150" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="267" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">1. 查看待采购计划(status=1)</text>
+    <text x="164" y="148" font-size="10.8" fill="#334155">• 准备池分配即落入待采购列表</text>
+    <text x="164" y="165" font-size="10.8" fill="#334155">• 按“历史+未来7天”8时间桶查看</text>
+    <text x="164" y="182" font-size="10.8" fill="#334155">• 录价前支持 3 项调整：</text>
+    <text x="172" y="199" font-size="10.5" fill="#b45309">① 改采购日期(旧-1+新1)</text>
+    <text x="172" y="215" font-size="10.5" fill="#b45309">② 委托他人采购(旧-1+新1)</text>
+    <text x="172" y="231" font-size="10.5" fill="#dc2626">③ 退回准备池(写 ProblemRecord)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="425" y="106" width="380" height="150" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="615" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">2. 市场采购录价（enterPrice · status: 1 → 2）</text>
+    <text x="440" y="148" font-size="10.8" fill="#1e293b">• 仅拉取截止当日 23:59:59 计划，支持本地缓存暂存</text>
+    <text x="440" y="166" font-size="10.8" fill="#1e293b">• 建 t_purchase_info(市采+yyyyMM+4位) + t_purchase_price_item</text>
+    <text x="440" y="184" font-size="10.8" fill="#1d4ed8">• 现金(1)+不含税(2)：自动按 taxRate(默认3%)加税算含税价</text>
+    <text x="440" y="202" font-size="10.8" fill="#15803d">• 部分采购自动克隆余量为新 status=1 行(支持同单多次不同价)</text>
+    <text x="440" y="220" font-size="10.8" fill="#334155">• 挂账(payType=2)选供应商；未配送前(delivered=0)可改价</text>
+    <text x="440" y="238" font-size="10.5" fill="#b91c1c" font-weight="700">• 实证：isCheckGuidancePrice 从未调用，直接无条件覆写指导价!</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="850" y="114" width="465" height="134" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="1082" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">采购驳回/退回现状实证（旧表废弃 vs 现行回流）</text>
+    <text x="866" y="159" font-size="10.8" fill="#334155">• <tspan font-weight="700">旧表已停写</tspan>：t_purchase_reject / t_reject_record 保存逻辑已注释，仅余查询页；</text>
+    <text x="866" y="179" font-size="10.8" fill="#1e293b">• <tspan font-weight="700" fill="#b91c1c">现行机制</tspan>：采购员点“退回/全部退回”(batchRevokePlant)填无货/品质不符原因</text>
+    <text x="876" y="197" font-size="10.8" fill="#15803d">→ 释放 finish_distribute_number 回流准备池重分派 + 建 ProblemRecord(type=1)</text>
+    <text x="876" y="215" font-size="10.8" fill="#475569">→ 客服在 PC 准备池“问题记录”Tab 关联核查并录入处理方案完结；</text>
+    <text x="866" y="235" font-size="10.5" fill="#64748b">• 采购汇总/明细导出与事后修改结算方式/供应商均在 PC 采购管理页完成。</text>
+  </g>
+
+  <!-- LANE 2 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="296" width="380" height="118" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="450" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">3. 发起配送（autoStartDelivery · status=1）</text>
+    <text x="274" y="339" font-size="9.8" fill="#334155">• APP 按项目点/源业务单号拆单生成 t_delivery_info(配yyyyMM0001)</text>
+    <text x="274" y="357" font-size="9.8" fill="#334155">• 3 种配送方式：1自送 · 2外送(生成批次 PSSH 与运费主单) · 3委托</text>
+    <text x="274" y="375" font-size="9.8" fill="#1d4ed8">• 配送模式：1市场→项目 · 2库→项目 · 3调拨 · 4回库 · 7自采→库</text>
+    <text x="274" y="395" font-size="9.8" fill="#64748b">• 原外送运费审批态 status=2 已注释跳过，发车直接 status=1</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="680" y="296" width="320" height="118" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="840" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">4. 确认送达（confirmDelivery · status: 1→3）</text>
+    <text x="694" y="339" font-size="10.8" fill="#1e293b">• 配送员运抵现场在 APP 点击“确认送达”</text>
+    <text x="694" y="358" font-size="10.8" fill="#b91c1c" font-weight="700">• 若为外送运费主单(freightBizId≠null)，</text>
+    <text x="702" y="375" font-size="10.8" fill="#b91c1c">  强校验填写 freight &gt; 0 并落库运费</text>
+    <text x="694" y="395" font-size="10.5" fill="#15803d">• 配送单置 status=3(待接收)，推送给接收人</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1035" y="308" width="280" height="94" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="4,3"/>
+    <text x="1175" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">48h 自动接收停用实证</text>
+    <text x="1049" y="352" font-size="10.8" fill="#475569">• AutoReceiveJob 与 PublicJob 中</text>
+    <text x="1049" y="369" font-size="10.8" fill="#475569">  autoReceive() 均已注释且方法已删</text>
+    <text x="1049" y="388" font-size="10.5" fill="#1e40af">• 现全靠人工签收（PC支持兜底代收）</text>
+  </g>
+
+  <!-- LANE 3 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="180" y="454" width="485" height="138" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="422" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">5A. 报花市场直送签收（deliveryMode=1 · 养护人 APP 确认）</text>
+    <text x="194" y="497" font-size="10.8" fill="#334155">• 校验 status=3 且 receiveUserId==登录人（PC 端无接收人限制可兜底代收）</text>
+    <text x="194" y="516" font-size="10.8" fill="#334155">• 配送单置 status=4；PlanPurchaseItem 置 status=3（进入可报销池！）</text>
+    <text x="194" y="535" font-size="10.8" fill="#15803d" font-weight="700">• 按加权平均重算 t_flower_biz_item.cost，累加 finish_number 达标置 3</text>
+    <text x="194" y="554" font-size="10.8" fill="#1d4ed8">• 两阶段驱动：先异步推主单→3(待复核)；PC 复核(flowerReview)才改实摆→5</text>
+    <text x="194" y="574" font-size="10.5" fill="#475569">• 报花市场直送不经过仓库入库（区别于自主采购入库）</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="705" y="454" width="610" height="138" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="1010" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">5B. 自采/调拨/回库入库签收（deliveryMode=7 / 3 / 4 · 库管签收）</text>
+    <text x="720" y="498" font-size="10.8" fill="#334155">• <tspan font-weight="700" fill="#15803d">自主采购入库(mode=7)</tspan>：支持逐行改实收数或全拒(全拒置自采单-1)；实收部分自动生成</text>
+    <text x="730" y="515" font-size="10.8" fill="#334155">type=2 入库单并调 inStockInfo 增库存，外送运费写 FlowerExtraCost(22)</text>
+    <text x="720" y="536" font-size="10.8" fill="#334155">• <tspan font-weight="700" fill="#1d4ed8">仓库间调拨(mode=3)</tspan>：支持部分拒收(差额恢复调出库库存)，实收生成 type=3 入调入库</text>
+    <text x="720" y="556" font-size="10.8" fill="#334155">• <tspan font-weight="700" fill="#b45309">报花回库(mode=4)</tspan>：累加回库完成数并自动生成 type=1 入库单入库，推进源报花单→3</text>
+    <text x="720" y="576" font-size="10.5" fill="#64748b">• 注：自采/调拨实收改数与拒收能力仅 APP 端支持，PC 代收为全量确认</text>
+  </g>
+
+  <!-- LANE 4 NODES -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="634" width="335" height="142" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="317" y="656" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">商品指导价自动回写（b_goods_price）</text>
+    <text x="164" y="678" font-size="10.8" fill="#334155">• 录价完成即覆写 b_goods_price.guidance_price</text>
+    <text x="164" y="697" font-size="10.8" fill="#334155">• 写入 b_goods_price_record (price_source=2)</text>
+    <text x="164" y="716" font-size="10.8" fill="#b45309">• 注意：写入指导价的是原始录价 price，</text>
+    <text x="172" y="733" font-size="10.8" fill="#b45309">不是现金不含税加税后的 parchasePrice</text>
+    <text x="164" y="756" font-size="10.5" fill="#475569">• 供下次采购及信息管理价格审计参考</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="520" y="634" width="795" height="142" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="917" y="656" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">采购发票台账（f_settlement_purchase_invoice）与采购报销额度衔接（2026-12 新增）</text>
+    <text x="536" y="679" font-size="10.8" fill="#334155">1. <tspan font-weight="700">待报销边界</tspan>：报花单 status∈{3,4,5} &amp; PlanPurchaseItem.status=3 &amp; expense_id IS NULL → 提交报销回写 expense_id 防重；</text>
+    <text x="536" y="699" font-size="10.8" fill="#334155">2. <tspan font-weight="700">三类发票台账</tspan>：结算单生成现金采购应有发票(type=1，分花木票[1,2,3]/非花木票) · 财务手工补录(type=2) · 付款自动负数对冲(type=3)；</text>
+    <text x="536" y="719" font-size="10.8" fill="#6d28d9" font-weight="700">3. 可报销额度校验：SUM(实收发票) − SUM(立项额) − 在途采购报销额(REQ-051)，付款优先对冲非花木票，余量冲花木票；</text>
+    <text x="536" y="741" font-size="10.8" fill="#15803d">4. APP 采购发票页（REQ-048）：采购员实时查本人账期欠票与可报销额度，一键锁定当前用户发起采购报销（详第 10 章）。</text>
+    <text x="536" y="762" font-size="10.5" fill="#64748b">• 账期默认跟随结算单财务账期，缺失时回退创建时间自然月（REQ-048 / commit 99c0d24c）。</text>
+  </g>
+
+  <!-- ARROWS -->
+  <path d="M 385 181 L 423 181" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 805 181 L 848 181" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <path d="M 455 256 L 455 294" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 630 355 L 678 355" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 760 414 L 760 432 L 422 432 L 422 452" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 910 414 L 910 452" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <!-- Enter price -> Guidance price -->
+  <path d="M 480 256 L 480 272 L 138 272 L 138 705 L 148 705" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <!-- Receive -> Invoice/Reimburse -->
+  <path d="M 550 592 L 550 632" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,144 @@
+<svg width="1360" height="720" viewBox="0 0 1360 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D17  减花与调减回收分配闭环图（守恒校验 + 新旧双轨回库 + 拒收转留用）</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：FlowerBizInfoCutServiceImpl · AutoReceiptServiceImpl · PlantPickingGood(type=1) · RecoveryInfoServiceImpl</text>
+
+  <!-- TOP: Trigger & Conservation Rule -->
+  <rect x="20" y="90" width="1320" height="140" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+
+  <g filter="url(#shadow)">
+    <rect x="42" y="108" width="295" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="189" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">1. 触发源单（仅限两类）</text>
+    <text x="56" y="151" font-size="11" fill="#334155">• 减花单（t_flower_biz_info.biz_type = 3）</text>
+    <text x="56" y="169" font-size="11" fill="#334155">• 调花单调减侧（item.biz_type = 4）</text>
+    <text x="56" y="188" font-size="10.8" fill="#b45309">• 源码实证：换花(1)不走回收分配表</text>
+    <text x="56" y="203" font-size="10.5" fill="#475569">  养护人或发起人填报三类去向数量</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="385" y="108" width="530" height="104" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="650" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">2. 强守恒校验（FlowerBizInfoCutServiceImpl L703）</text>
+    <text x="650" y="158" text-anchor="middle" font-size="13.2" font-weight="700" fill="#78350f">|plant_number|（应回收数） =  回库(buyback) + 留用(keep) + 报损(frm_loss)</text>
+    <text x="650" y="182" text-anchor="middle" font-size="11" fill="#92400e">三项均须 ≥ 0，不相等抛“减花去处数量不一致!”；全回库(keep+frmLoss=0)自动短路去处确认</text>
+    <text x="650" y="200" text-anchor="middle" font-size="10.5" fill="#475569">映射 recovery_type：1 = 报损(不入库) · 2 = 回库(需物理入库) · 3 = 现场留用(不入库)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="962" y="108" width="356" height="104" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+    <text x="1140" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">3. 无回库快捷分支（buyback = 0）</text>
+    <text x="978" y="152" font-size="11" fill="#334155">• 全部为“现场留用”或“报损”，无需物流与入库</text>
+    <text x="978" y="170" font-size="11" fill="#15803d">• 新链路：明细直置 status=3 → 异步推主单→3 待复核</text>
+    <text x="978" y="188" font-size="11" fill="#475569">• 老链路：回收单直置 3 → 减花单置 4 并直扣实摆</text>
+    <text x="978" y="203" font-size="10.5" fill="#64748b">  (无需生成提货单/配送单/入库单)</text>
+  </g>
+
+  <path d="M 337 160 L 383 160" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 915 160 L 960 160" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- MIDDLE: Track A (2024 New Active Chain) -->
+  <rect x="20" y="250" width="1320" height="206" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="20" y="250" width="1320" height="32" rx="10" fill="#1e3a8a"/>
+  <text x="40" y="271" font-size="13" font-weight="700" fill="#ffffff">二、现行主链路（2024 备货提货回库 + 减花自动入项目缓养库 · buyback_number &gt; 0）</text>
+
+  <g transform="translate(42, 300)">
+    <rect x="0" y="0" width="320" height="134" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="160" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">路径 A1：减花/调减自动回项目缓养库</text>
+    <text x="14" y="43" font-size="10.8" fill="#334155">• AutoReceiptServiceImpl.handleFlowerBackStore</text>
+    <text x="14" y="61" font-size="10.8" fill="#334155">• 查该项目首个关联缓养库(无库则报错)</text>
+    <text x="14" y="79" font-size="10.8" fill="#1d4ed8">• 一步生成完结态：提货单(type=1,status=4) +</text>
+    <text x="22" y="96" font-size="10.8" fill="#1d4ed8">配送单(mode=4,status=4) + 入库单(type=1,status=2)</text>
+    <text x="14" y="116" font-size="10.8" fill="#15803d" font-weight="700">• 直接调 inStockInfo 入库 + 置明细 status=3</text>
+
+    <rect x="356" y="0" width="340" height="134" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="526" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">路径 A2：准备池手动分派回库提货</text>
+    <text x="370" y="43" font-size="10.8" fill="#334155">• 准备池回库 Tab 分派目标库房与司机</text>
+    <text x="370" y="61" font-size="10.8" fill="#334155">• 建 t_plant_picking_good (pickingType=1, status=1)</text>
+    <text x="370" y="79" font-size="10.8" fill="#334155">• 养护备货(1→2) → 司机提货建配送单(mode=4, 2→3)</text>
+    <text x="370" y="97" font-size="10.8" fill="#1d4ed8">• 目标库管签收(handleFlowerProjectToHouser)：</text>
+    <text x="378" y="116" font-size="10.8" fill="#15803d">自动建 status=2 入库单并调 inStockInfo，明细→3</text>
+
+    <rect x="732" y="0" width="265" height="134" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="864" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">异步汇总推进报花主单</text>
+    <text x="746" y="45" font-size="10.8" fill="#1e293b">• flowerBizFinishByBizId 检查全部</text>
+    <text x="754" y="62" font-size="10.8" fill="#1e293b">有效明细均达到 status = 3</text>
+    <text x="746" y="83" font-size="10.8" fill="#15803d" font-weight="700">• 主单 status: 2 → 3 (待复核)</text>
+    <text x="746" y="102" font-size="10.8" fill="#334155">• 汇总 biz_total_rent / cost</text>
+    <text x="746" y="120" font-size="10.5" fill="#475569">• 此时尚未扣减实摆台账</text>
+
+    <rect x="1032" y="16" width="244" height="102" rx="10" fill="#15803d"/>
+    <text x="1154" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">PC 复核（flowerReview）</text>
+    <text x="1154" y="70" text-anchor="middle" font-size="11" fill="#dcfce7">正式扣减实摆 p_project_green</text>
+    <text x="1154" y="88" text-anchor="middle" font-size="11" fill="#bbf7d0">释放 lock_cut / lock_transfer</text>
+    <text x="1154" y="106" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">报花主单 status → 5 (已结束)</text>
+
+    <path d="M 320 67 L 354 67" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
+    <path d="M 696 67 L 730 67" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <path d="M 997 67 L 1030 67" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- BOTTOM: Track B (Legacy Recovery Table + Rejection-to-Keep) -->
+  <rect x="20" y="476" width="1320" height="224" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="20" y="476" width="1320" height="32" rx="10" fill="#b45309"/>
+  <text x="40" y="497" font-size="13" font-weight="700" fill="#ffffff">三、历史人工回收单链路（t_recovery_info · PC 回收分配台）与库管拒收转留用机制</text>
+
+  <g transform="translate(42, 526)">
+    <rect x="0" y="0" width="265" height="150" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <text x="132" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1. PC 回收分配 (status=1)</text>
+    <text x="14" y="44" font-size="10.8" fill="#334155">• distributionRecoveryNew</text>
+    <text x="14" y="63" font-size="10.8" fill="#334155">• 建 t_recovery_info(status=1)</text>
+    <text x="14" y="82" font-size="10.8" fill="#334155">• 报损(1)/留用(3)明细初始即3</text>
+    <text x="14" y="101" font-size="10.8" fill="#334155">• 回库(2)明细初始 status=1</text>
+    <text x="14" y="122" font-size="10.5" fill="#b45309">• 减花单同步置 status=3(回收中)</text>
+
+    <rect x="305" y="0" width="295" height="150" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <text x="452" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">2. 回收员确认回收 (status: 1→2)</text>
+    <text x="319" y="44" font-size="10.8" fill="#334155">• RecoveryInfoServiceImpl.confirmRecovery</text>
+    <text x="319" y="63" font-size="10.8" fill="#334155">• 生成待入库单 warehousingType=1 (status=1)</text>
+    <text x="319" y="84" font-size="10.8" fill="#b91c1c">• ⚠ 老链路此处即驱动源单完结：</text>
+    <text x="327" y="102" font-size="10.5" fill="#334155">减花单置 status=4(旧态) 并直扣实摆；</text>
+    <text x="327" y="119" font-size="10.5" fill="#334155">调花减花明细置 3 并调 finishTransferFlower</text>
+    <text x="319" y="139" font-size="10.2" fill="#64748b">（与新链路“复核完结置5”存在双态并存）</text>
+
+    <rect x="640" y="0" width="295" height="150" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="787" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">3. 库管确认入库 (status: 2→3)</text>
+    <text x="654" y="44" font-size="10.8" fill="#334155">• 全量实收：handleWarehouse 增库存</text>
+    <text x="654" y="63" font-size="10.8" fill="#15803d">• 回调 handleRecoveryStatus 将回收单</text>
+    <text x="662" y="81" font-size="10.8" fill="#15803d">及回库明细置 status = 3 (已结束)</text>
+    <text x="654" y="102" font-size="10.8" fill="#334155">• 写报花日志 BIZ_LOG_TYPE_16</text>
+    <text x="654" y="124" font-size="10.5" fill="#475569">• 回收全链路守恒无遗漏</text>
+
+    <rect x="975" y="0" width="301" height="150" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="1125" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">异常闭环：库管部分/全部拒收</text>
+    <text x="989" y="44" font-size="10.8" fill="#334155">• 实收 = 0：删入库单，全量回退</text>
+    <text x="989" y="63" font-size="10.8" fill="#334155">• 0 &lt; 实收 &lt; 应收：实收部分正常入库，</text>
+    <text x="997" y="80" font-size="10.8" fill="#334155">差额调 handleBackRecoveryItem</text>
+    <text x="989" y="102" font-size="10.8" fill="#b91c1c" font-weight="700">• 守恒自动转换：拒收差额从回库</text>
+    <text x="997" y="119" font-size="10.8" fill="#b91c1c" font-weight="700">(buyback) 自动转记现场留用(keep)</text>
+    <text x="989" y="139" font-size="10.5" fill="#475569">  同步增补 recoveryType=3 留用明细</text>
+
+    <path d="M 265 75 L 303 75" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <path d="M 600 75 L 638 75" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <path d="M 935 75 L 973 75" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  </g>
+</svg>

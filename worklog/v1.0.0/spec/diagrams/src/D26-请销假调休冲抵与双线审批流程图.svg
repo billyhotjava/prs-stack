@@ -1,0 +1,126 @@
+<svg width="1400" height="620" viewBox="0 0 1400 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="620" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1360" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D26  请销假申请、年度调休余额冲抵与 pm=0/1 双线审批流程图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">溯源：LeaveInfoServiceImpl / FlowlabeInfoServiceImpl.finishBackLeaveTask / LeaveUserTaskListener（表 u_leave_info / u_staff_take_register）</text>
+
+  <!-- Main Process Band -->
+  <rect x="20" y="88" width="1360" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="20" y="88" width="1360" height="30" rx="10" fill="#1e3a8a"/>
+  <text x="40" y="108" font-size="13" font-weight="700" fill="#ffffff">一、请假发起 → 调休校验 → 角色双线路由审批 → 销假重算主流程（Flowable bizType=5，单号 QJ+yyyyMMdd+4位）</text>
+
+  <!-- Step 1: 发起请假 -->
+  <rect x="38" y="138" width="234" height="236" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="38" y="138" width="234" height="26" rx="8" fill="#2563eb"/>
+  <text x="155" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">① 员工提交请假申请</text>
+  <text x="50" y="184" font-size="10.2" fill="#334155">• 填请假类型、起止时间、理由</text>
+  <text x="50" y="202" font-size="10.2" fill="#334155">• 申请天数计算：</text>
+  <text x="58" y="219" font-size="10.4" font-weight="700" fill="#1d4ed8">day = 1 + diffDays(start, end)</text>
+  <text x="50" y="240" font-size="10.2" font-weight="700" fill="#b91c1c">• 硬上限拦截：day &gt; 7 直接报错</text>
+  <text x="58" y="255" font-size="9.8" fill="#7f1d1d">“不允许请假天数大于7天”</text>
+  <text x="50" y="276" font-size="10.2" fill="#334155">• 初始值：dayNumber = realDayNumber</text>
+  <text x="58" y="292" font-size="10.2" fill="#334155">realApplyDay = dayNumber − useTakeDay</text>
+  <text x="50" y="314" font-size="10.2" fill="#0f766e">• 写 u_leave_info，初始 status=1</text>
+  <text x="50" y="334" font-size="9.8" fill="#64748b">支持 PC 端与 APP 端同时发起</text>
+
+  <!-- Step 2: 调休余额校验 -->
+  <rect x="304" y="138" width="250" height="236" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="304" y="138" width="250" height="26" rx="8" fill="#0f766e"/>
+  <text x="429" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">② 年度调休余额冲抵校验</text>
+  <text x="316" y="184" font-size="10.2" fill="#334155">• 若勾选使用调休(useTakeDay &gt; 0)：</text>
+  <text x="326" y="201" font-size="10.2" fill="#0f766e">置 take_type = 1</text>
+  <text x="316" y="220" font-size="10.2" font-weight="700" fill="#115e59">• 当年可调休余额计算：</text>
+  <text x="324" y="238" font-size="10" fill="#334155">Σ u_staff_take_register.take_day</text>
+  <text x="324" y="253" font-size="9.6" fill="#64748b">(当年 create_time, status=1 登记额)</text>
+  <text x="324" y="270" font-size="10" fill="#334155">− Σ u_leave_info.use_take_day</text>
+  <text x="324" y="285" font-size="9.6" fill="#64748b">(当年 apply_time, take_type=1,</text>
+  <text x="324" y="299" font-size="9.6" fill="#64748b"> status ∈ {1审批中, 2待销假, 3已结束})</text>
+  <text x="316" y="322" font-size="10.2" font-weight="700" fill="#b91c1c">• 余额不足 → 抛“可调休天数不足！”</text>
+  <text x="316" y="344" font-size="9.6" fill="#0f766e">驳回(20)/作废(-1)自动不计入已用额</text>
+
+  <!-- Step 3: 双线审批路由 -->
+  <rect x="586" y="138" width="268" height="236" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="586" y="138" width="268" height="26" rx="8" fill="#7c3aed"/>
+  <text x="720" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">③ 双线审批路由（pm = 0 / 1）</text>
+  <text x="598" y="184" font-size="10.2" fill="#334155">• 查 p_project_role(role_type=1,</text>
+  <text x="608" y="199" font-size="10.2" fill="#334155">status=0) 判定是否为项目经理：</text>
+
+  <rect x="598" y="212" width="244" height="58" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="608" y="230" font-size="10.2" font-weight="700" fill="#5b21b6">分支 A：pm = 0（普通员工/养护员）</text>
+  <text x="608" y="248" font-size="9.8" fill="#334155">走所属项目经理 / 部门主管 → 后续审批</text>
+  <text x="608" y="262" font-size="9.8" fill="#64748b">流程标识：qjcode (bizType=5)</text>
+
+  <rect x="598" y="278" width="244" height="54" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="608" y="296" font-size="10.2" font-weight="700" fill="#1e3a8a">分支 B：pm = 1（项目经理本人）</text>
+  <text x="608" y="314" font-size="9.8" fill="#334155">跳过项目经理自审，直连上级/高管审批</text>
+
+  <text x="598" y="354" font-size="10" fill="#b91c1c">• 审批拒绝 → status = 20（审批拒绝）</text>
+
+  <!-- Step 4: 待销假 -->
+  <rect x="886" y="168" width="194" height="176" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="886" y="168" width="194" height="26" rx="8" fill="#d97706"/>
+  <text x="983" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">④ 待销假（status = 2）</text>
+  <text x="898" y="216" font-size="10.2" fill="#334155">• 审批通过后流转至</text>
+  <text x="908" y="233" font-size="10.4" font-weight="700" fill="#92400e">Flowable 节点 qj_xj</text>
+  <text x="898" y="254" font-size="10.2" fill="#334155">• LeaveUserTaskListener</text>
+  <text x="908" y="271" font-size="10.2" fill="#334155">监听自动置 status = 2</text>
+  <text x="898" y="294" font-size="10.2" fill="#334155">• 员工返岗后提交实际</text>
+  <text x="908" y="311" font-size="10.2" fill="#334155">销假时间 backLeaveTime</text>
+
+  <!-- Step 5: 销假完结 -->
+  <rect x="1112" y="138" width="250" height="236" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="1112" y="138" width="250" height="26" rx="8" fill="#059669"/>
+  <text x="1237" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">⑤ 销假重算与结案（status = 3）</text>
+  <text x="1124" y="184" font-size="10.2" fill="#334155">• finishBackLeaveTask 完成 qj_xj</text>
+  <text x="1124" y="202" font-size="10.2" fill="#334155">• 写 back_leave_time</text>
+  <text x="1124" y="222" font-size="10.2" font-weight="700" fill="#065f46">• 重算实际休假天数：</text>
+  <text x="1132" y="240" font-size="10" fill="#1e293b">realDayNumber = diffDays(start, back)</text>
+  <text x="1132" y="258" font-size="10" fill="#1e293b">realApplyDay = realDayNumber − useTakeDay</text>
+  <text x="1124" y="280" font-size="10.4" font-weight="700" fill="#059669">• 置 status = 3（已结束）</text>
+  <rect x="1124" y="294" width="226" height="68" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="1134" y="312" font-size="10" font-weight="700" fill="#b91c1c">⚠ 源码口径偏差（新系统必修）：</text>
+  <text x="1134" y="328" font-size="9.6" fill="#7f1d1d">申请时 1+diff，销假时仅 diff(未+1)，</text>
+  <text x="1134" y="343" font-size="9.6" fill="#7f1d1d">同一日期区间差 1 天且不支持半天请假！</text>
+
+  <!-- Arrows -->
+  <path d="M 272 256 L 302 256" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 554 256 L 584 256" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+  <path d="M 854 256 L 884 256" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr-purple)"/>
+  <path d="M 1080 256 L 1110 256" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+
+  <!-- LOWER: 状态字典 + 薪资联动边界 -->
+  <rect x="20" y="416" width="1360" height="186" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <rect x="20" y="416" width="1360" height="28" rx="10" fill="#c2410c"/>
+  <text x="40" y="435" font-size="12.5" font-weight="700" fill="#ffffff">二、状态码全集、调休台账关系与新系统改造规格</text>
+
+  <text x="38" y="468" font-size="11" font-weight="700" fill="#9a3412">1. u_leave_info 状态码全集：</text>
+  <text x="206" y="468" font-size="10.5" fill="#334155">1 审批中 → 2 待销假(qj_xj) → 3 已结束 ｜ 异常终态：20 审批拒绝 / -1 已作废（20 与 -1 均自动释放已占用的年度调休天数）。</text>
+
+  <text x="38" y="494" font-size="11" font-weight="700" fill="#9a3412">2. 调休登记表（u_staff_take_register）：</text>
+  <text x="266" y="494" font-size="10.5" fill="#334155">按自然年（create_time 所在年）统计 status=1 的登记调休天数，无跨年结转逻辑；员工在发起请假时实时扣减当年累计已用额。</text>
+
+  <text x="38" y="520" font-size="11" font-weight="700" fill="#9a3412">3. 考勤与薪资核算边界：</text>
+  <text x="192" y="520" font-size="10.5" fill="#334155">老系统 AutoInitStaffSalaryJob 定时算薪已停用，请假结果仅做审批归档与人工核对薪资参考，不自动扣发工资。</text>
+
+  <text x="38" y="546" font-size="11" font-weight="700" fill="#0f766e">4. 新系统优化建议（F17）：</text>
+  <text x="204" y="546" font-size="10.5" fill="#065f46">① 统一申请与销假时长口径，支持“上午/下午”半天（0.5天）或小时级请假；② 明确调休天数是否允许跨年结转及过期规则；</text>
+  <text x="204" y="566" font-size="10.5" fill="#065f46">③ 若销假导致 realDayNumber &lt; useTakeDay，需自动退回多扣的调休余额，防止 realApplyDayNumber 出现负数。</text>
+  <text x="204" y="586" font-size="10" fill="#64748b">（老系统若实际休假少于已用调休，realApplyDayNumber = realDayNumber − useTakeDay 会出现负值且不退还调休额。）</text>
+</svg>

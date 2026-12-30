@@ -1,0 +1,164 @@
+<svg width="1360" height="780" viewBox="0 0 1360 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D04  Flowable 审批发起、流转、回调状态机与跨服务自死锁剖析图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：FlowlabeInfoServiceImpl · FlowApiServiceImpl · GlobalEventListener · commit 64d0cef2(防自死锁) / e5fd7c1e(多轮日志)</text>
+
+  <!-- UPPER PANEL: Approval Lifecycle State Machine -->
+  <rect x="20" y="88" width="1320" height="350" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="20" y="88" width="1320" height="32" rx="10" fill="#1e3a8a"/>
+  <text x="40" y="109" font-size="13" font-weight="700" fill="#ffffff">一、审批实例生命周期与多轮驳回重提状态机（ProcessStatus + 业务表 status 双向联动）</text>
+
+  <!-- Start / Draft -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="162" width="165" height="84" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="126" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">1. 发起申请</text>
+    <text x="126" y="206" text-anchor="middle" font-size="10.8" fill="#334155">startFlow / startLeaveFlow</text>
+    <text x="126" y="222" text-anchor="middle" font-size="10.5" fill="#1d4ed8">自动完成首节点 sqfq</text>
+    <text x="126" y="237" text-anchor="middle" font-size="10.5" fill="#475569">写 process_id &amp; RUNNING</text>
+  </g>
+
+  <!-- Auditing -->
+  <g filter="url(#shadow)">
+    <rect x="268" y="154" width="225" height="100" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="380" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">2. 节点审批流转中</text>
+    <text x="280" y="198" font-size="10" fill="#334155">• 候选组 ROLE/DEPT + 监听器动态选人</text>
+    <text x="280" y="215" font-size="10" fill="#334155">• 办理免手动签收(setAssignee+complete)</text>
+    <text x="280" y="232" font-size="9.8" fill="#b45309">• taskId为空按procInsId自动解析(64d0cef2)</text>
+    <text x="280" y="247" font-size="10" fill="#475569">• 沟通：f_apply_supply_record 提问/回复</text>
+  </g>
+
+  <!-- Returned to Initiator (sqfq) -->
+  <g filter="url(#shadow)">
+    <rect x="268" y="302" width="225" height="112" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="380" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">退回发起人（sqfq · RUNNING）</text>
+    <text x="280" y="344" font-size="10" fill="#334155">• 适用：报销(1/6/7)、预支(2/3/4)、开票(10)</text>
+    <text x="280" y="361" font-size="10" fill="#c2410c">• taskReturn 跳回 sqfq(非上一节点!)</text>
+    <text x="280" y="378" font-size="10" fill="#334155">• 业务表 status=20；修改后调 restartFlow</text>
+    <text x="280" y="395" font-size="9.6" fill="#9a3412">• 打印批准日用 findLatestProcLog 取最新轮</text>
+  </g>
+
+  <!-- Business Execution Nodes (Pay / Offset / Invoice / BackLeave) -->
+  <g filter="url(#shadow)">
+    <rect x="556" y="154" width="286" height="100" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="699" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">3. 业务执行与监听器回写节点</text>
+    <text x="570" y="198" font-size="10.8" fill="#1e293b">• TaskListener(create) 同步回调改业务态：</text>
+    <text x="578" y="214" font-size="10.5" fill="#1d4ed8">yf_pay(待付款) · yf_dk(待冲抵) · cn_qr(出纳确认)</text>
+    <text x="578" y="230" font-size="10.5" fill="#1d4ed8">tgfp(待提供发票) · qj_xj(待销假) · 财务开票</text>
+    <text x="570" y="246" font-size="10.5" fill="#475569">• 付款触发生成 f_pay_record + 财务凭证 + 对冲发票</text>
+  </g>
+
+  <!-- Completed -->
+  <g filter="url(#shadow)">
+    <rect x="910" y="158" width="198" height="92" rx="46" fill="#15803d"/>
+    <text x="1009" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">COMPLETED 已完结</text>
+    <text x="1009" y="210" text-anchor="middle" font-size="10.5" fill="#dcfce7">GlobalEventListener 回调：</text>
+    <text x="1009" y="226" text-anchor="middle" font-size="10.5" fill="#bbf7d0">报销→3 / 预支→10 / 请假→3</text>
+  </g>
+
+  <!-- Terminated / Canceled -->
+  <g filter="url(#shadow)">
+    <rect x="910" y="302" width="405" height="112" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="1112" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">非正常终态：TERMINATED（拒绝）/ CANCELED（作废）</text>
+    <text x="926" y="346" font-size="11" fill="#1e293b">• <tspan font-weight="700" fill="#b91c1c">请假(bizType=5) 拒绝</tspan>：taskReject 直接跳 EndEvent(TERMINATED)，</text>
+    <text x="938" y="362" font-size="10.8" fill="#334155">不退回发起人，u_leave_info.status = 20；</text>
+    <text x="926" y="382" font-size="11" fill="#1e293b">• <tspan font-weight="700" fill="#b91c1c">全业务作废(stopBizProcess)</tspan>：跳 EndEvent(CANCELED)，业务表置 -1</text>
+    <text x="938" y="399" font-size="10.8" fill="#334155">(报销/开票同步执行 cancel 清理；GlobalEventListener 跳过不回调)。</text>
+  </g>
+
+  <!-- Open Invoice Note -->
+  <g filter="url(#shadow)">
+    <rect x="1132" y="158" width="184" height="92" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="1224" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">开票(bizType=10)特例</text>
+    <text x="1144" y="200" font-size="10.5" fill="#334155">无 Flowable 回调监听器；</text>
+    <text x="1144" y="217" font-size="10.5" fill="#334155">全部状态变更(1→2→3→4)</text>
+    <text x="1144" y="234" font-size="10.5" fill="#5b21b6">均在 FlowlabeInfoService</text>
+  </g>
+
+  <!-- Arrows Upper -->
+  <path d="M 209 204 L 266 204" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 493 204 L 554 204" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="524" y="196" text-anchor="middle" font-size="10.5" fill="#15803d">通过</text>
+  <path d="M 842 204 L 908 204" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="875" y="196" text-anchor="middle" font-size="10.5" fill="#15803d">结束事件</text>
+  <path d="M 355 254 L 355 300" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="310" y="282" font-size="10.5" fill="#b45309">驳回(非请假)</text>
+  <path d="M 408 302 L 408 256" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-green)"/>
+  <text x="456" y="282" font-size="10.5" fill="#15803d">restartFlow重提</text>
+  <path d="M 493 236 L 526 236 L 526 358 L 908 358" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <rect x="595" y="346" width="215" height="20" rx="4" fill="#fee2e2"/>
+  <text x="702" y="360" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">请假拒绝(taskReject) 或 任意节点作废</text>
+
+  <!-- LOWER PANEL: Cross-service Self-Deadlock Anatomy & Fix -->
+  <rect x="20" y="458" width="1320" height="302" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <rect x="20" y="458" width="1320" height="32" rx="10" fill="#be123c"/>
+  <text x="40" y="479" font-size="13" font-weight="700" fill="#ffffff">二、跨服务 InnoDB 行锁自死锁根因剖析与修复（架构决策 A-05 内嵌审批引擎的铁证）</text>
+
+  <!-- Left: Before Fix (Deadlock) -->
+  <rect x="38" y="506" width="635" height="236" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="54" y="528" font-size="12.5" font-weight="700" fill="#9f1239">修复前（死锁现场：completeBizTask 带 @Transactional）</text>
+
+  <rect x="54" y="544" width="210" height="74" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="159" y="564" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">① rs-flowers-base (Tx-A)</text>
+  <text x="64" y="582" font-size="10.5" fill="#334155">UPDATE f_expense (id=X)</text>
+  <text x="64" y="598" font-size="10.5" fill="#b91c1c" font-weight="700">持有行锁 X-Lock，未提交!</text>
+  <text x="64" y="612" font-size="10" fill="#64748b">同步阻塞调 Feign completeTask</text>
+
+  <rect x="315" y="544" width="155" height="74" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="392" y="564" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">② rs-flowable</text>
+  <text x="325" y="582" font-size="10.5" fill="#334155">完结 tgfp 到 EndEvent</text>
+  <text x="325" y="598" font-size="10.5" fill="#1d4ed8">同步触发 GlobalEvent</text>
+  <text x="325" y="612" font-size="10.5" fill="#1d4ed8">Feign 回调业务服务</text>
+
+  <rect x="512" y="544" width="146" height="74" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="585" y="564" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">③ 回调 (Tx-B)</text>
+  <text x="522" y="582" font-size="10.5" fill="#334155">另开 Conn-B 改同一行</text>
+  <text x="522" y="598" font-size="10.5" fill="#b91c1c" font-weight="700">死等 Tx-A 行锁!</text>
+  <text x="522" y="612" font-size="10" fill="#64748b">直到 50s/60s 超时回滚</text>
+
+  <path d="M 264 580 L 313 580" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <path d="M 470 580 L 510 580" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <path d="M 585 618 L 585 648 L 159 648 L 159 620" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <rect x="278" y="638" width="185" height="19" rx="4" fill="#fee2e2"/>
+  <text x="370" y="651" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">跨连接环形等待 → 必然超时回滚</text>
+
+  <text x="54" y="684" font-size="11" fill="#334155">• 现场表现：点击“提供发票”卡死 50~60 秒报错，本地发票标记被回滚，</text>
+  <text x="64" y="702" font-size="11" fill="#334155">系统反复提醒未提供发票；且原逻辑漏判采购报销 bizType=6。</text>
+  <text x="54" y="724" font-size="10.8" fill="#9f1239">• 本质缺陷：微服务拆分 + 同步双向 Feign + 双数据库连接无法共享行锁。</text>
+
+  <!-- Right: After Fix + New Architecture -->
+  <rect x="692" y="506" width="630" height="236" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="708" y="528" font-size="12.5" font-weight="700" fill="#14532d">老系统临时修复（commit 64d0cef2）与新系统根治方案（A-05）</text>
+
+  <rect x="708" y="544" width="598" height="84" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="722" y="564" font-size="11.5" font-weight="700" fill="#15803d">1. 老系统 2026-12-03 修复：拆事务先 Commit 再调 Feign</text>
+  <text x="722" y="584" font-size="10.8" fill="#334155">• 去掉 completeBizTask 的 @Transactional，改用 TransactionTemplate 短事务先提交本地更新释放行锁；</text>
+  <text x="722" y="601" font-size="10.8" fill="#334155">• 事务外再调 remoteFlowApiService.completeTask（同时补齐 bizType=6 及按 procInsId 自动解析 taskId）；</text>
+  <text x="722" y="618" font-size="10.5" fill="#b45309">• 残留风险：若先提交成功但后续 Feign 失败，仍可能产生业务态与流程态不一致。</text>
+
+  <rect x="708" y="640" width="598" height="86" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+  <text x="722" y="661" font-size="11.5" font-weight="700" fill="#14532d">2. 新系统根治（架构决策 A-05 + 模块化单体 F6）</text>
+  <text x="722" y="681" font-size="11" fill="#1e293b">• 审批引擎直接嵌入 prs-app，与业务表共用同一个 PostgreSQL 数据源与 PlatformTransactionManager；</text>
+  <text x="722" y="699" font-size="11" fill="#1e293b">• 审批完成改为同事务领域事件（ApprovalCompleted），同连接原子提交/回滚，彻底消灭死锁与半完成态。</text>
+  <text x="722" y="717" font-size="10.5" fill="#166534">• 关联待验证任务：F1/S2/T01 验证 Flowable 8 与 TenantTransactionManager 共用事务及异步执行器兼容。</text>
+</svg>

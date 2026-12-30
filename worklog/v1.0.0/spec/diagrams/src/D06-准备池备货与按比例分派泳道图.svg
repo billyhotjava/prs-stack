@@ -1,0 +1,169 @@
+<svg width="1360" height="780" viewBox="0 0 1360 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D06  准备池（虚拟 UNION ALL 视图）备货调度、拆行分派与退回回流泳道图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：PlantItemMapper.xml · PlantItemServiceImpl · DistributeInfoServiceImpl · PlantPickingGoodServiceImpl</text>
+
+  <!-- 4 Swimlanes -->
+  <!-- Lane 1: 源单汇入 -->
+  <rect x="20" y="88" width="1320" height="148" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="88" width="112" height="148" fill="#dcfce7" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">上游需求源</text>
+  <text x="76" y="172" text-anchor="middle" font-size="11" fill="#166534">(3路虚拟合并)</text>
+
+  <!-- Lane 2: 准备池调度员(PC) -->
+  <rect x="20" y="236" width="1320" height="198" fill="#eff6ff" fill-opacity="0.5" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="236" width="112" height="198" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="324" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">准备池调度</text>
+  <text x="76" y="344" text-anchor="middle" font-size="11" fill="#1e40af">(PC 唯一分派端)</text>
+
+  <!-- Lane 3: 双轨下游单据 -->
+  <rect x="20" y="434" width="1320" height="170" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="434" width="112" height="170" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="510" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">采购与仓储</text>
+  <text x="76" y="530" text-anchor="middle" font-size="11" fill="#92400e">(APP 一线执行)</text>
+
+  <!-- Lane 4: 异常处理与回流 -->
+  <rect x="20" y="604" width="1320" height="156" fill="#fff1f2" fill-opacity="0.5" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="604" width="112" height="156" fill="#fee2e2" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="76" y="672" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">退回与问题</text>
+  <text x="76" y="692" text-anchor="middle" font-size="11" fill="#b91c1c">(回流闭环)</text>
+
+  <!-- LANE 1: 3 Sources + Excluded Note -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="106" width="285" height="112" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="292" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">① 报花备货 (biz_item_type=1)</text>
+    <text x="164" y="148" font-size="10.8" fill="#334155">• 来源：换(1)/加(2)/调加(5)/坏(6)/售(7)/内(8)/备(10)</text>
+    <text x="164" y="166" font-size="10.8" fill="#334155">• 准入：status=2 &amp; good_price_id≠null</text>
+    <text x="164" y="184" font-size="10.8" fill="#15803d" font-weight="700">• 剩余待分配 = plant_number - finish_distribute</text>
+    <text x="164" y="202" font-size="10.5" fill="#b45309">• 可带缓养库预设数 distribute_slow_number</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="456" y="106" width="265" height="112" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="588" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">② 报花回库 (biz_item_type=2)</text>
+    <text x="470" y="148" font-size="10.8" fill="#334155">• 来源：减花(3) / 调花调减(4)</text>
+    <text x="470" y="166" font-size="10.8" fill="#334155">• 准入：status=2 &amp; buyback_number &gt; 0</text>
+    <text x="470" y="184" font-size="10.8" fill="#15803d" font-weight="700">• 待回库 = buyback - finish_distribute</text>
+    <text x="470" y="202" font-size="10.5" fill="#475569">• 校验：严禁超额分配回库数</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="742" y="106" width="250" height="112" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="867" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">③ 调拨回库 (biz_item_type=3)</text>
+    <text x="756" y="148" font-size="10.8" fill="#334155">• 来源：t_allocation (虚拟 bizType=20)</text>
+    <text x="756" y="166" font-size="10.8" fill="#334155">• 准入：b.status=1</text>
+    <text x="756" y="184" font-size="10.8" fill="#15803d" font-weight="700">• 待分配 = good_number - finish_dist</text>
+    <text x="756" y="202" font-size="10.5" fill="#475569">• 无物理 t_plant_item 表(全靠 SQL 视图)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1014" y="106" width="306" height="112" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5,3"/>
+    <text x="1167" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">⚠ 未汇入准备池的预留项</text>
+    <text x="1028" y="150" font-size="10.8" fill="#334155">• 日常任务(30)与初摆任务(31)仅前端有</text>
+    <text x="1028" y="167" font-size="10.8" fill="#334155">  下拉枚举，PlantItemMapper.xml 未查询，</text>
+    <text x="1028" y="184" font-size="10.8" fill="#334155">  detailType=2/3/4 为 //TODO。</text>
+    <text x="1028" y="202" font-size="10.5" fill="#1d4ed8">• 实际走各自独立表与初摆采购流程。</text>
+  </g>
+
+  <!-- LANE 2: Pool Dispatch -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="256" width="355" height="156" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="327" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">1. 三级实时库存透视与缓养库预拆</text>
+    <text x="164" y="299" font-size="11" fill="#334155">• 实时查 s_stock_item(status=2) 展示 3 维库存：</text>
+    <text x="174" y="317" font-size="10.8" fill="#1d4ed8">① 全库总库存 · ② 大兴基地(硬编码ID) · ③ 项目缓养库</text>
+    <text x="164" y="337" font-size="11" fill="#334155">• <tspan font-weight="700">缓养库预拆</tspan>：若报花单填了 cyOutNumber &gt; 0，</text>
+    <text x="174" y="354" font-size="10.8" fill="#334155">自动拆为“缓养库出库(type=2)”+“余量市场采购(type=1)”；</text>
+    <text x="164" y="373" font-size="11" fill="#334155">• 调度员可自由手工增删拆行(多库房出库 + 市场采购)</text>
+    <text x="164" y="394" font-size="10.5" fill="#64748b">• 源码实证：无自动按比例算法，全为手工拆行分派</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="545" y="256" width="385" height="156" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="737" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">2. 校验与双路径分派落库（DistributeInfoServiceImpl）</text>
+    <text x="560" y="300" font-size="11" fill="#1e293b">• 校验① checkStorehouse：按(库房,SKU)聚总查库存充足</text>
+    <text x="560" y="318" font-size="11" fill="#1e293b">• 校验② 回库校验不超报花回库数；前端挡超额分配</text>
+    <text x="560" y="338" font-size="10.8" fill="#b91c1c" font-weight="700">• ⚠ 服务端盲区：备货分派 updateFinishDistributeNumber 直接</text>
+    <text x="572" y="354" font-size="10.8" fill="#b91c1c">+= 累加，未校验 ≤ plantNumber（并发存在超量风险）</text>
+    <text x="560" y="374" font-size="11" fill="#15803d">• 备品(10)/调拨(20)在 stockStatus=1 支持直接“缩减数量”</text>
+    <text x="560" y="394" font-size="10.5" fill="#1e40af">• 16 态备货进度：1待分配 / 11~15市场链 / 31~35库房链</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="970" y="266" width="350" height="136" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="1145" y="289" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">PC 与 APP 准备池分工</text>
+    <text x="986" y="311" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#1e3a8a">PC 端（5 Tab 主阵地）</tspan>：备货池、备货汇总、</text>
+    <text x="996" y="328" font-size="10.8" fill="#475569">项目汇总、采购计划汇总、问题记录；唯一分派端</text>
+    <text x="986" y="350" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#0f766e">APP 端（只读进度）</tspan>：pages/choice/ 仅查项目</text>
+    <text x="996" y="367" font-size="10.8" fill="#475569">与明细进度（养护角色自动按本人过滤），不可分派</text>
+    <text x="986" y="388" font-size="10.5" fill="#64748b">• 无项目点单据虚拟归类为“销售/内购/调拨”</text>
+  </g>
+
+  <!-- LANE 3: Downstream Purchase vs Stock Picking -->
+  <g filter="url(#shadow)">
+    <rect x="190" y="454" width="460" height="128" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="420" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">路径 A：转市场采购（distributeType = 1）</text>
+    <text x="204" y="497" font-size="10.2" fill="#334155">1. 生成 t_plan_purchase_info（计采+yyyyMM+4位）与明细 t_plan_purchase_item(status=1)</text>
+    <text x="204" y="516" font-size="10.5" fill="#334155">2. 累加 t_flower_biz_item.finish_distribute_number += planPurchaseNumber</text>
+    <text x="204" y="535" font-size="10.2" fill="#b45309">3. 采购员在 APP 按“历史+未来7天”接单录价(status: 1→2) → 发车配送 → 现场接收(→3)</text>
+    <text x="206" y="556" font-size="10.8" fill="#475569">4. 采购前支持采购员改期、委托他人或退回准备池</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="700" y="454" width="520" height="128" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="960" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">路径 B：库存出库 / 回库 / 调拨提货（t_plant_picking_good）</text>
+    <text x="716" y="497" font-size="11" fill="#334155">1. 按 picking_type(1回库/2报花出库/3调拨出库) 生成 status=1 计划提货单，累加已分配数</text>
+    <text x="716" y="516" font-size="11" fill="#334155">2. 库管 APP 批量备货(batchFinishChoiceGood)：再验库存，部分备货自动拆新单 → status=2</text>
+    <text x="716" y="535" font-size="11" fill="#15803d" font-weight="700">3. 配送员 APP 批量提货(batchTakeGood)：生成 status=5 出库单+原子扣库存+建配送单 → status=3</text>
+    <text x="716" y="556" font-size="10.8" fill="#475569">4. 养护人/目标库管现场签收 → picking_good.status=4，回写成本并推进报花/调拨单</text>
+  </g>
+
+  <!-- LANE 4: Revoke & Problem Record Loop -->
+  <g filter="url(#shadow)">
+    <rect x="220" y="624" width="440" height="114" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="440" y="646" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">采购计划退回（revokePlant / batchRevokePlant）</text>
+    <text x="236" y="667" font-size="11" fill="#334155">• 仅 PlanPurchaseItem.status == 1(待采购) 允许退回；支持部分/全额(-1)</text>
+    <text x="236" y="685" font-size="11" fill="#15803d">• 扣减 t_flower_biz_item.finish_distribute_number → 立即回流准备池重分派</text>
+    <text x="236" y="704" font-size="11" fill="#b91c1c">• 若采购员本人退回，自动写 ProblemRecord(problemType=1, status=1)</text>
+    <text x="236" y="722" font-size="10.5" fill="#475569">  由客服在 PC“问题记录”Tab 核查处理完结</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="700" y="624" width="520" height="114" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="960" y="646" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">备货/提货计划退回（revokePlantPickingGood / batchTakeGoodBack）</text>
+    <text x="716" y="667" font-size="11" fill="#334155">• 备货中(status=1)退回：扣减 goodNumber 或置 -1，反向扣减源单已分配数回流准备池</text>
+    <text x="716" y="685" font-size="11" fill="#b91c1c">• 若库管/养护本人退回，同样自动写 ProblemRecord(problemType=1) 供客服闭环</text>
+    <text x="716" y="704" font-size="11" fill="#334155">• 待提货(status=2)退回(batchTakeGoodBack)：状态从 2 退回 1(交回库管重新备货)</text>
+    <text x="716" y="722" font-size="10.5" fill="#64748b">• 注：旧版采购驳回表(t_purchase_reject)已停写，现全走退回准备池机制</text>
+  </g>
+
+  <!-- ARROWS -->
+  <path d="M 292 218 L 292 254" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 588 218 L 588 242 L 380 242 L 380 254" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 867 218 L 867 242 L 737 242 L 737 254" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 505 334 L 543 334" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 650 412 L 650 432 L 420 432 L 420 452" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 820 412 L 820 432 L 960 432 L 960 452" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 420 582 L 420 622" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <path d="M 960 582 L 960 622" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <!-- Return loop back to Pool -->
+  <path d="M 220 680 L 136 680 L 136 334 L 148 334" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <text x="148" y="575" font-size="10.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 148 575)">释放已分配数 → 回流准备池</text>
+</svg>

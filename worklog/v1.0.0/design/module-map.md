@@ -6,26 +6,26 @@
 
 | 模块包 | 职责 | Feature | 可以依赖 |
 |---|---|---|---|
-| tenancy | 租户声明 | F1 | — |
-| identity | 用户、组织、角色、数据范围 | F3 | — |
-| common（单号、字典、附件、消息、打印、导入导出、审计） | 公共能力，可拆为多个小模块 | F5 | identity |
-| approval | 审批发起、处理、结果 | F6 | identity、common |
-| hr | 员工、请假、薪资 | F7 | approval |
-| catalog | 物品、规格、价格、组合 | F8 | common |
-| project | 客户、合同、项目、团队、位置 | F9 | catalog、approval |
-| placement | 实摆台账、流水、租金计算 | F10 | project、catalog |
-| warehouse | 库存、出入库、调拨、报损、退货、回收 | F13 | project、catalog |
-| supply | 备货需求、采购、配送、自采 | F12 | warehouse、project、catalog |
-| flowerbiz | 报花单据、变更、作废协调 | F11 | placement、warehouse、supply、approval |
-| care | 养护、监管、盘点 | F14 | flowerbiz、placement、warehouse |
-| task | 任务、初摆、决算 | F15 | flowerbiz、supply、warehouse、placement |
-| receivable | 账单、开票、回款 | F16 | placement、flowerbiz、project |
-| payable | 预支、报销、付款 | F17 | supply、task、approval |
-| ledger | 账期、结算、凭证、流水 | F18 | receivable、payable、flowerbiz、task |
-| workspace | 工作台、客户自助 | F20 | 各模块的公开查询 |
-| assistant | AI 业务工具、报花草稿与人工确认 | F24 | project；F11 完成后加 flowerbiz |
+| tenancy | 租户声明 | PF-BASE | — |
+| identity | 用户、组织、角色、数据范围 | PF-BASE | — |
+| common（单号、字典、附件、消息、打印、导入导出、审计） | 公共能力，可拆为多个小模块 | PF-BASE | identity |
+| approval | 审批发起、处理、结果 | PF-APPROVAL | identity、common |
+| hr | 员工、请假、薪资 | PF-APPROVAL | approval |
+| catalog | 物品、规格、价格、组合 | PF-PLACEMENT | common |
+| project | 客户、合同、项目、团队、位置 | PF-PLACEMENT | catalog、approval |
+| placement | 实摆台账、流水、租金计算 | PF-PLACEMENT | project、catalog |
+| warehouse | 库存、出入库、调拨、报损、退货、回收 | PF-FLOWERBIZ | project、catalog |
+| supply | 备货需求、采购、配送、自采 | PF-FLOWERBIZ | warehouse、project、catalog |
+| flowerbiz | 报花单据、变更、作废协调 | PF-FLOWERBIZ | placement、warehouse、supply、approval |
+| care | 养护、监管、盘点 | PF-CARE | flowerbiz、placement、warehouse |
+| task | 任务、初摆、决算 | PF-CARE | flowerbiz、supply、warehouse、placement |
+| receivable | 账单、开票、回款 | PF-FINANCE | placement、flowerbiz、project |
+| payable | 预支、报销、付款 | PF-FINANCE | supply、task、approval |
+| ledger | 账期、结算、凭证、流水 | PF-FINANCE | receivable、payable、flowerbiz、task |
+| workspace | 工作台、客户自助 | PF-UI | 各模块的公开查询 |
+| assistant | 对话与任务、受限工具、问数、图表与报表、导入批次 | PF-ASSISTANT | project；后续按已上线模块的公开服务增加 |
 
-表中省略对 tenancy、identity、common 的依赖。所有模块都不得依赖 workspace 与 assistant。
+表中省略对 tenancy、identity、common 的依赖。所有模块都不得依赖 workspace 与 assistant。 assistant 另以只读方式访问 DTS 的业务视图。
 
 ```mermaid
 flowchart BT
@@ -54,7 +54,7 @@ flowchart BT
 
 仓储与供应只记录 `sourceType + sourceId`，不知道来源是报花还是任务，因此不会反向依赖。
 
-## 主要事件（F19/S1/T01 细化字段）
+## 主要事件（字段在 PF-FLOWERBIZ 排入时细化）
 
 | 事件 | 发布方 | 监听方与结果 | 时点 |
 |---|---|---|---|

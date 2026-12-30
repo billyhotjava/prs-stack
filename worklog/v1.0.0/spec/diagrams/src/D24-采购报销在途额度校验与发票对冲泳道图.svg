@@ -1,0 +1,136 @@
+<svg width="1420" height="780" viewBox="0 0 1420 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1380" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D24  采购报销 PC/APP 对齐、在途额度校验（REQ-051）与发票对冲泳道图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">溯源：ExpenseAccountInfoServiceImpl / VoucherItemServiceImpl / SettlementPurchaseInvoiceServiceImpl / PayRecordServiceImpl（含 efe11829 回滚核实）</text>
+
+  <!-- 3 Swimlanes -->
+  <!-- Lane 1: 采购员 (PC/APP) y=88..252 -->
+  <rect x="20" y="88" width="1380" height="164" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <rect x="20" y="88" width="44" height="164" rx="8" fill="#2563eb"/>
+  <text x="42" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" writing-mode="tb">采购员 PC / APP</text>
+
+  <!-- Lane 2: 服务端校验 & Flowable 审批 y=260..428 -->
+  <rect x="20" y="260" width="1380" height="168" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+  <rect x="20" y="260" width="44" height="168" rx="8" fill="#7c3aed"/>
+  <text x="42" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" writing-mode="tb">校验与出纳付款</text>
+
+  <!-- Lane 3: 采购发票台账与对冲引擎 y=436..626 -->
+  <rect x="20" y="436" width="1380" height="190" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3"/>
+  <rect x="20" y="436" width="44" height="190" rx="8" fill="#c2410c"/>
+  <text x="42" y="531" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" writing-mode="tb">采购发票台账库</text>
+
+  <!-- LANE 1 NODES -->
+  <rect x="82" y="106" width="276" height="128" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="220" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">① 查个人采购发票汇总/明细</text>
+  <text x="94" y="146" font-size="10.2" fill="#334155">• APP（REQ-048）：/app/purchaseInvoice/</text>
+  <text x="104" y="161" font-size="10" fill="#334155">summary &amp; list，强制绑定 loginUserId</text>
+  <text x="94" y="178" font-size="10.2" fill="#334155">• 支持按账期 accountPeriod(yyyyMM) 筛选</text>
+  <text x="94" y="196" font-size="10.2" fill="#334155">• APP 汇总页右上角直达“发起采购报销”</text>
+  <text x="94" y="216" font-size="9.6" fill="#b91c1c">注：台账汇总接口未扣在途，报销页取真额度</text>
+
+  <rect x="394" y="106" width="330" height="128" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="559" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">② 填写报销单（PC/APP 统一接口对齐）</text>
+  <text x="406" y="146" font-size="10.2" fill="#334155">• 自动带出上次收款人/账户/银行 + 可报销额度</text>
+  <text x="406" y="162" font-size="10.2" fill="#334155">• APP(1e28abf/dab62bd)：锁当前采购人、删采</text>
+  <text x="414" y="177" font-size="10" fill="#334155">购明细/描述/附件/暂存按钮，仅留“立即发起”</text>
+  <text x="406" y="194" font-size="10.2" fill="#334155">• PC 端保留选择采购人、描述、附件能力</text>
+  <text x="406" y="214" font-size="10" font-weight="700" fill="#1d4ed8">• 前端校验 0 &lt; totalAmount ≤ expenseLimit</text>
+
+  <rect x="1084" y="106" width="296" height="128" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="1232" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">⑥ 有票未交补票 / 终结</text>
+  <text x="1096" y="148" font-size="10.2" fill="#334155">• 付款时若勾选“有发票未提供”：</text>
+  <text x="1104" y="164" font-size="10.2" fill="#334155">流转至 tgfp 节点 → status = 9(待提供发票)</text>
+  <text x="1096" y="182" font-size="10.2" fill="#334155">• 补交电子发票后完结 → status = 3(已结束)</text>
+  <text x="1096" y="200" font-size="10.2" fill="#334155">• 已付清无待补票 → 直接 status = 3(已结束)</text>
+  <text x="1096" y="218" font-size="9.6" fill="#64748b">注：Entity注释误写10，全链路实为9</text>
+
+  <!-- LANE 2 NODES -->
+  <rect x="394" y="278" width="330" height="132" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="559" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">③ 服务端二次强校验与落库（saveExpenseData）</text>
+  <text x="406" y="318" font-size="10.2" font-weight="700" fill="#991b1b">• 强校验：totalPrice ≤ getUserExpenseLimit(userId)</text>
+  <text x="406" y="335" font-size="10.2" fill="#334155">• 单号 BX+yyyyMMdd+4位；expense_type = 1</text>
+  <text x="406" y="352" font-size="10.2" fill="#334155">• 自动构 1 条应付科目明细（查采购人应付科目，</text>
+  <text x="414" y="367" font-size="10" fill="#334155">未匹配兜底 subjectId=-1 "采购报销"），不写商品明细</text>
+  <text x="406" y="384" font-size="10.2" fill="#5b21b6">• 置 status = 2(待付款)，启动 Flowable bizType=7</text>
+  <text x="406" y="400" font-size="9.6" fill="#0f766e">→ 进入在途占用：status IN (1, 2) 立即扣减可用额度！</text>
+
+  <rect x="760" y="278" width="300" height="132" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="910" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">④ 出纳付款（finishPayTask → finishPay）</text>
+  <text x="772" y="318" font-size="10.2" fill="#334155">• 推送流程变量 invoiceStatus / purchase_user_id</text>
+  <text x="772" y="335" font-size="10.2" fill="#334155">• 校验 draweePrice ≤ oldAmount</text>
+  <text x="772" y="352" font-size="10.2" fill="#334155">• 插入 f_pay_record(ZC单号, businessType=7)</text>
+  <text x="772" y="369" font-size="10.2" fill="#334155">• 自动生成付款凭证 f_voucher(bizType=17)</text>
+  <text x="772" y="386" font-size="10.2" font-weight="700" fill="#c2410c">• 触发 createOffsetInvoice 生成负向对冲行</text>
+  <text x="772" y="401" font-size="9.6" fill="#0f766e">status 离 (1,2) 后释放“在途”改由对冲行扣减</text>
+
+  <!-- LANE 3 NODES -->
+  <rect x="82" y="454" width="366" height="154" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="265" y="474" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">发票台账 3 类来源（f_settlement_purchase_invoice）</text>
+  <text x="94" y="495" font-size="10.2" fill="#334155">• <tspan font-weight="700" fill="#c2410c">bizType = 1（结算单自动生成）</tspan>：仅现金采购</text>
+  <text x="104" y="510" font-size="10" fill="#334155">(payType=1)，goodType 1/2/3→花木票，其余→非花木票；</text>
+  <text x="104" y="525" font-size="10" fill="#334155">账期优先取 6 位 settlement.financePeriod(99c0d24c)</text>
+  <text x="94" y="544" font-size="10.2" fill="#334155">• <tspan font-weight="700" fill="#c2410c">bizType = 2（财务手工录入）</tspan>：单号 票+yyyyMM+4位</text>
+  <text x="104" y="559" font-size="10" fill="#334155">录实收票 / 立项扣减票；作废置 status = -1</text>
+  <text x="94" y="578" font-size="10.2" fill="#334155">• <tspan font-weight="700" fill="#c2410c">bizType = 3（付款自动对冲）</tspan>：写入负向金额行</text>
+  <text x="94" y="596" font-size="9.6" fill="#64748b">6 列金额：应有/立项/实收 × (花木票 / 非花木票)</text>
+
+  <rect x="478" y="454" width="388" height="154" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="672" y="474" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">REQ-051 可报销额度公式（fcaacc03 防超额重复报）</text>
+  <rect x="488" y="486" width="368" height="36" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="672" y="508" text-anchor="middle" font-size="10.1" font-weight="700" fill="#9a3412">可报销 = (Σ实收花木 + Σ实收非花木) − (Σ立项花木 + Σ立项非花木) − 在途额</text>
+  <text x="494" y="542" font-size="10.2" fill="#334155">• 发票汇总条件：WHERE status &gt; 0 AND purchase_user_id = #{userId}</text>
+  <text x="494" y="560" font-size="10.2" fill="#334155">• 在途额 SQL：f_expense_account_info WHERE expense_type = 1</text>
+  <text x="504" y="576" font-size="10.2" fill="#334155">AND purchase_user_id = #{userId} AND status IN (1, 2)</text>
+  <text x="494" y="596" font-size="9.8" fill="#0f766e">✓ 避免已付款(3)双扣：已付清靠 bizType=3 负向行自动冲减 Σ实收</text>
+
+  <rect x="896" y="454" width="484" height="154" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1138" y="474" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">⑤ 采购发票负向对冲顺序与 HEAD 实证差异</text>
+  <text x="908" y="496" font-size="10.2" font-weight="700" fill="#1e293b">对冲写入规则（bizType=3，账期取当前自然月，立项两列置 0）：</text>
+  <text x="908" y="514" font-size="10.2" fill="#334155">1. 优先冲非花木票：offsetNonFlower = min(付款额, 可冲非花木额)</text>
+  <text x="908" y="531" font-size="10.2" fill="#334155">2. 余量冲花木票：offsetFlower = min(付款额 − offsetNonFlower, 可冲花木额)</text>
+  <text x="908" y="548" font-size="10.2" fill="#334155">3. 应有与实收两列同时写入 −offsetNonFlower 与 −offsetFlower</text>
+  <rect x="908" y="558" width="460" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="918" y="574" font-size="9.8" font-weight="700" fill="#b91c1c">⚠ 重大源码实证（efe11829 回滚 b580e577）：HEAD 当前未对负数差额 clamp 到 0，</text>
+  <text x="918" y="589" font-size="9.8" fill="#7f1d1d">欠票场景可能产生负负得正反向加额！新系统规格须显式 max(0, 实收−立项) 并由财务签字。</text>
+
+  <!-- Bottom Summary Banner -->
+  <rect x="20" y="642" width="1380" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="40" y="666" font-size="12" font-weight="700" fill="#0f172a">采购报销链路状态码与新系统收敛要求：</text>
+  <text x="40" y="688" font-size="10.5" fill="#334155">• 报销单状态 f_expense_account_info.status：-1 已作废 ｜ 0 草稿 ｜ 1 审核中 ｜ 2 待付款(yf_pay，采购报销直入) ｜ 9 待提供发票(tgfp) ｜ 3 已结束 ｜ 20 已驳回</text>
+  <text x="40" y="708" font-size="10.5" fill="#334155">• 历史单号缺陷：ExpenseAccountInfoServiceImpl.getCode() 使用 oldCode.substring(11) 截断了 14 位流水号首位，新系统改按当日序列安全递增。</text>
+  <text x="40" y="728" font-size="10.5" fill="#334155">• 口径收敛：将“台账汇总页可用额（summaryByPurchaser）”与“报销页可报销额度（getUserExpenseLimit）”统一为同一减在途公式，消除采购员看到的额度偏差。</text>
+  <text x="40" y="748" font-size="10.5" font-weight="700" fill="#0f766e">• 对应守恒 6：采购可报销 = 实收发票 − 立项额 − 在途报销；发票对冲额度 = max(0, 实收 − 立项)，先冲非花木再冲花木。</text>
+
+  <!-- Arrows -->
+  <path d="M 358 170 L 392 170" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 559 234 L 559 276" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr-purple)"/>
+  <path d="M 724 344 L 758 344" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#arr-purple)"/>
+  <path d="M 1060 344 L 1232 344 L 1232 236" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+  <!-- Quota query from Lane 3 to Lane 2 -->
+  <path d="M 559 454 L 559 412" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-amber)"/>
+  <!-- Offset trigger from Lane 2 Pay to Lane 3 Offset -->
+  <path d="M 960 410 L 960 452" stroke="#c2410c" stroke-width="1.8" fill="none" marker-end="url(#arr-amber)"/>
+  <!-- Invoice ledger to APP view -->
+  <path d="M 220 454 L 220 236" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-amber)"/>
+</svg>

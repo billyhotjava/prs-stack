@@ -1,0 +1,154 @@
+<svg width="1360" height="780" viewBox="0 0 1360 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D16  仓库管理：7 类入库 × 10 类出库与实时库存（移动算术平均）总览图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：s_storehouse_info / s_stock_info / s_stock_item · t_warehousing_info / t_ex_warehouse_info · commit e6f7582d</text>
+
+  <!-- LEFT: 7 Inbound Sources (In-stock) -->
+  <rect x="20" y="90" width="420" height="568" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="20" y="90" width="420" height="34" rx="10" fill="#15803d"/>
+  <text x="230" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">一、7 类入库来源（t_warehousing_info · 入库+yyyyMM+4位）</text>
+
+  <g transform="translate(36, 138)">
+    <rect x="0" y="0" width="388" height="52" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="14" y="21" font-size="11.5" font-weight="700" fill="#14532d">1. 报花回收回库 (warehousingType=1)</text>
+    <text x="14" y="39" font-size="10.5" fill="#334155">减/调减回库；确认联动回收置3；拒收自动转现场留用</text>
+
+    <rect x="0" y="60" width="388" height="52" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="14" y="81" font-size="11.5" font-weight="700" fill="#14532d">2. 自主采购入库 (warehousingType=2)</text>
+    <text x="14" y="99" font-size="10.5" fill="#334155">自采配送签收/入库确认 → 推动自采单至 status=3(待报销)</text>
+
+    <rect x="0" y="120" width="388" height="52" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="14" y="141" font-size="11.5" font-weight="700" fill="#14532d">3. 仓库调拨入库 (warehousingType=3)</text>
+    <text x="14" y="159" font-size="10.5" fill="#334155">调入库签收/确认 → 推动调拨单 t_allocation.status=4</text>
+
+    <rect x="0" y="180" width="388" height="56" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="14" y="201" font-size="11.5" font-weight="700" fill="#14532d">4. 客户/内购退货入库 (warehousingType=4)</text>
+    <text x="14" y="218" font-size="10.5" fill="#334155">t_back_good_info(非供应商退货!)；退售价联动作废售花账单</text>
+
+    <rect x="0" y="244" width="388" height="52" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="14" y="265" font-size="11.5" font-weight="700" fill="#1e3a8a">5. 单据作废/退回反向入库 (warehousingType=5)</text>
+    <text x="14" y="283" font-size="10.5" fill="#334155">报花/调拨/报损回退或作废已出库单时自动建并直入(status=2)</text>
+
+    <rect x="0" y="304" width="388" height="52" rx="6" fill="#ffffff" stroke="#0f766e"/>
+    <text x="14" y="325" font-size="11.5" font-weight="700" fill="#115e59">6. 品种变更入库 / 7. 成本变更入库 (type=6/7)</text>
+    <text x="14" y="343" font-size="10.5" fill="#334155">由 t_change_info(2/3) 确认触发，先出旧再按新价入库</text>
+
+    <rect x="0" y="366" width="388" height="136" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+    <text x="14" y="388" font-size="11.8" font-weight="700" fill="#14532d">APP 确认入库双重幂等防重（2026-12 e6f7582d）</text>
+    <text x="14" y="408" font-size="10.5" fill="#1e293b">• 状态机：1待入库 → 2已入库 / -1已作废</text>
+    <text x="14" y="426" font-size="10.5" fill="#15803d" font-weight="700">• 后端原子 CAS：UPDATE t_warehousing_info SET status=2</text>
+    <text x="22" y="442" font-size="10.5" fill="#15803d" font-weight="700">  WHERE id=? AND status=1（影响行=0直接幂等返回）</text>
+    <text x="14" y="460" font-size="10.5" fill="#1e293b">• 前端提交锁：APP 详情页 submitting 锁防连点(7ca7e55)</text>
+    <text x="14" y="478" font-size="10.5" fill="#334155">• 支持部分/全部拒收；仅管辖库管可确认(handle放行超管)</text>
+    <text x="14" y="494" font-size="10.5" fill="#b45309">• 作废已入库单：自动建 type=8 反向出库单扣减库存再置-1</text>
+  </g>
+
+  <!-- CENTER: Stock Ledger Engine -->
+  <rect x="470" y="90" width="420" height="568" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="470" y="90" width="420" height="34" rx="10" fill="#1e3a8a"/>
+  <text x="680" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">二、仓库与双层实时库存台账核心</text>
+
+  <g transform="translate(488, 138)">
+    <!-- Storehouse -->
+    <rect x="0" y="0" width="384" height="86" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="192" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">s_storehouse_info（仓库档案）</text>
+    <text x="14" y="42" font-size="10.8" fill="#334155">• storehouse_type：1基地库房 / 2项目点缓养库(绑project_id)</text>
+    <text x="14" y="60" font-size="10.8" fill="#334155">• lead_user_id（库管 ROOM_ROLE）驱动 APP 端数据权限隔离</text>
+    <text x="14" y="77" font-size="10.5" fill="#64748b">• PC 端库存/出入库列表默认全局可见；status: 1启用/2停用</text>
+
+    <!-- Stock Info -->
+    <rect x="0" y="102" width="384" height="122" rx="7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="192" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">s_stock_info（SKU 级库存汇总）</text>
+    <text x="14" y="145" font-size="10.8" fill="#0f172a">键：(storehouse_info_id, good_price_id) · status(0启/1停)</text>
+    <text x="14" y="164" font-size="10.8" fill="#15803d" font-weight="700">• good_number：当前可用库存（无独立锁定列！）</text>
+    <text x="14" y="182" font-size="10.5" fill="#b45309">  (历史锁库存代码已注释，备货验数、提货/出库时原子扣减)</text>
+    <text x="14" y="201" font-size="10.8" fill="#1d4ed8" font-weight="700">• out_cost：移动算术平均出库单价（四舍五入2位小数）</text>
+    <text x="14" y="217" font-size="10.5" fill="#475569">  good_number=0 时 out_cost 归零</text>
+
+    <!-- Stock Item -->
+    <rect x="0" y="240" width="384" height="118" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="192" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">s_stock_item（一物一行单品明细台账）</text>
+    <text x="14" y="282" font-size="10.8" fill="#334155">• 每次入库 N 件即插 N 条单品行，记录入库价 price 与时间</text>
+    <text x="14" y="300" font-size="10.8" fill="#334155">• status：1待入库 / <tspan font-weight="700" fill="#15803d">2闲置可用</tspan> / 3已出库 / 4待出库</text>
+    <text x="14" y="318" font-size="10.8" fill="#334155">• 出库按前 N 条 status=2 改置 3，写 out_price = out_cost</text>
+    <text x="14" y="338" font-size="10.5" fill="#0f766e">• 均价公式：SUM(price WHERE status=2) / COUNT(*)</text>
+    <text x="14" y="352" font-size="10.2" fill="#64748b">  (全品类不区分绿植与盆架，统一按移动算术平均)</text>
+
+    <!-- Conservation Formula & Manual Ops -->
+    <rect x="0" y="374" width="384" height="128" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="192" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">库存守恒与 PC 手工运维能力</text>
+    <text x="192" y="418" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">期末库存 = 期初 + 入库 − 出库 ± 手工调整</text>
+    <text x="14" y="440" font-size="10.8" fill="#334155">• PC 独有：Excel 导入/导出库存、手工新增、改数/改价、</text>
+    <text x="24" y="456" font-size="10.8" fill="#334155">启停库存、同步商品资料（改数改价均重算 out_cost）</text>
+    <text x="14" y="476" font-size="10.5" fill="#b91c1c">• 风险提示：一物一行在大数据量下表膨胀快，且无悲观锁；</text>
+    <text x="24" y="492" font-size="10.5" fill="#b91c1c">新系统 F13 需由财务拍板成本法(加权平均/FIFO)并建流水。</text>
+  </g>
+
+  <!-- RIGHT: 10 Outbound Types -->
+  <rect x="920" y="90" width="420" height="568" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <rect x="920" y="90" width="420" height="34" rx="10" fill="#b45309"/>
+  <text x="1130" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三、10 类出库与备货提货（t_ex_warehouse_info）</text>
+
+  <g transform="translate(936, 138)">
+    <rect x="0" y="0" width="388" height="106" rx="6" fill="#ffffff" stroke="#d97706"/>
+    <text x="14" y="21" font-size="11.5" font-weight="700" fill="#92400e">1. 报花/缓养/初摆/任务出库 (outHouseType=1/6/2/7)</text>
+    <text x="14" y="40" font-size="10.5" fill="#334155">• 2024 新链路：t_plant_picking_good (1备货→2待提→3配送→4完)</text>
+    <text x="14" y="57" font-size="10.5" fill="#15803d" font-weight="700">• 司机 APP 批量提货(batchTakeGood)时生成 status=5 出库单、</text>
+    <text x="22" y="73" font-size="10.5" fill="#15803d">原子扣减库存取 out_cost，并同步生成配送单</text>
+    <text x="14" y="92" font-size="10.5" fill="#334155">• 现场签收后按加权平均公式将出库价回写 t_flower_biz_item.cost</text>
+
+    <rect x="0" y="116" width="388" height="60" rx="6" fill="#ffffff" stroke="#d97706"/>
+    <text x="14" y="137" font-size="11.5" font-weight="700" fill="#92400e">2. 仓库间调拨出库 (outHouseType=3)</text>
+    <text x="14" y="155" font-size="10.5" fill="#334155">提货扣调出库，签收自动生成 type=3 入调入库(支持部分拒收恢复出库)</text>
+    <text x="14" y="170" font-size="10.2" fill="#475569">老路径：status=1 仅调拨允许拒绝出库(rejectOutHouse)</text>
+
+    <rect x="0" y="186" width="388" height="66" rx="6" fill="#ffffff" stroke="#dc2626"/>
+    <text x="14" y="207" font-size="11.5" font-weight="700" fill="#991b1b">3. 库房报损出库 (outHouseType=4)</text>
+    <text x="14" y="225" font-size="10.5" fill="#334155">审核路由：基地库→客服经理 · 项目缓养库→项目业务经理</text>
+    <text x="14" y="242" font-size="10.5" fill="#b91c1c">confirmOutHouse 扣库存并回写 FrmLossItem.price，报损单直置 3</text>
+
+    <rect x="0" y="262" width="388" height="62" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="14" y="283" font-size="11.5" font-weight="700" fill="#1e3a8a">4. 退回/作废冲销出库 (outHouseType=5 / 8)</text>
+    <text x="14" y="301" font-size="10.5" fill="#334155">作废已入库单(type=8)或调拨冲减(type=5)时自动生成 status=5 扣库</text>
+    <text x="14" y="317" font-size="10.2" fill="#475569">详见图 D18 重保存先全量作废再重建闭环</text>
+
+    <rect x="0" y="334" width="388" height="56" rx="6" fill="#ffffff" stroke="#0f766e"/>
+    <text x="14" y="355" font-size="11.5" font-weight="700" fill="#115e59">5. 品种/成本变更出库 (outHouseType=9 / 10)</text>
+    <text x="14" y="373" font-size="10.5" fill="#334155">由 t_change_info(2/3) 确认触发，扣旧品种/旧成本并取原出库价</text>
+
+    <rect x="0" y="400" width="388" height="102" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="14" y="422" font-size="11.5" font-weight="700" fill="#78350f">出库单状态机与单据打印</text>
+    <text x="14" y="442" font-size="10.8" fill="#334155">• 状态：1待出库 → 2待提货 → 5已完成 (10拒绝 / -1作废)</text>
+    <text x="14" y="460" font-size="10.8" fill="#334155">• 未指定提货人时 confirmOutHouse 自动跳提货直达 5</text>
+    <text x="14" y="478" font-size="10.8" fill="#334155">• 打印模板：good-in-house / good-out-house / allocation /</text>
+    <text x="24" y="493" font-size="10.5" fill="#475569">good-frmloss / back-good / good-self (.docx)</text>
+  </g>
+
+  <!-- Main horizontal arrows -->
+  <path d="M 440 350 L 468 350" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <path d="M 890 350 L 918 350" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#arrow-red)"/>
+
+  <!-- Footer -->
+  <rect x="20" y="676" width="1320" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="700" font-size="12" font-weight="700" fill="#0f172a">源码纠偏与架构关注点：</text>
+  <text x="40" y="721" font-size="11.2" fill="#334155">1. 库表命名差异：仓库与库存表为 s_storehouse_info / s_stock_info / s_stock_item，出入库与备货表为 t_warehousing_info / t_ex_warehouse_info / t_plant_picking_good。</text>
+  <text x="40" y="741" font-size="11.2" fill="#334155">2. t_back_good_info 为客户/内购退货入我方仓库（非供应商退货）；出库确认已无库存锁定机制，并发领料存在超卖窗口，新系统 F13 需引入乐观锁或库存预占表。</text>
+</svg>

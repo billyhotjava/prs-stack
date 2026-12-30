@@ -1,0 +1,252 @@
+<svg width="1360" height="820" viewBox="0 0 1360 820" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="820" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D01  馨懿诚园林花卉租赁系统（PRS）端到端业务价值链全景图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">覆盖 5 大价值阶段 · 15 个功能模块 · 5 条跨模块业务闭环（按实际菜单与数据流向绘制）</text>
+
+  <!-- Stage Headers (5 columns) -->
+  <!-- Stage 1 -->
+  <g transform="translate(20, 92)">
+    <rect x="0" y="0" width="248" height="44" rx="8" fill="#166534"/>
+    <text x="124" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">一、主数据与项目建档</text>
+    <text x="124" y="36" text-anchor="middle" font-size="11" fill="#bbf7d0">信息管理 · 项目点管理</text>
+  </g>
+  <!-- Stage 2 -->
+  <g transform="translate(288, 92)">
+    <rect x="0" y="0" width="248" height="44" rx="8" fill="#0f766e"/>
+    <text x="124" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">二、需求发起与统一审批</text>
+    <text x="124" y="36" text-anchor="middle" font-size="11" fill="#ccfbf1">报花管理 · 任务中心 · 流程审批</text>
+  </g>
+  <!-- Stage 3 -->
+  <g transform="translate(556, 92)">
+    <rect x="0" y="0" width="248" height="44" rx="8" fill="#1d4ed8"/>
+    <text x="124" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">三、备货、采购与仓储履约</text>
+    <text x="124" y="36" text-anchor="middle" font-size="11" fill="#dbeafe">准备池 · 采购管理 · 仓库管理</text>
+  </g>
+  <!-- Stage 4 -->
+  <g transform="translate(824, 92)">
+    <rect x="0" y="0" width="248" height="44" rx="8" fill="#b45309"/>
+    <text x="124" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">四、现场接收、实摆与监管</text>
+    <text x="124" y="36" text-anchor="middle" font-size="11" fill="#fef3c7">实摆台账 · 养护记录 · 监管盘点</text>
+  </g>
+  <!-- Stage 5 -->
+  <g transform="translate(1092, 92)">
+    <rect x="0" y="0" width="248" height="44" rx="8" fill="#6d28d9"/>
+    <text x="124" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">五、应收、报销、结算与凭证</text>
+    <text x="124" y="36" text-anchor="middle" font-size="11" fill="#ede9fe">财务管理 · 运营管理 · 统计报表</text>
+  </g>
+
+  <!-- Column Background Panels -->
+  <rect x="20" y="144" width="248" height="474" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.2"/>
+  <rect x="288" y="144" width="248" height="474" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <rect x="556" y="144" width="248" height="474" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="824" y="144" width="248" height="474" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <rect x="1092" y="144" width="248" height="474" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2"/>
+
+  <!-- Column 1 Cards -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="162" width="216" height="94" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="144" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">物品库与组合设计库</text>
+    <text x="144" y="205" text-anchor="middle" font-size="11.5" fill="#334155">绿植/花盆/花架/辅料多规格</text>
+    <text x="144" y="222" text-anchor="middle" font-size="11.5" fill="#334155">成本价 · 租摆月租价 · 销售价</text>
+    <text x="144" y="241" text-anchor="middle" font-size="9.5" fill="#15803d">b_goods / b_goods_price / b_design_compose</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="36" y="274" width="216" height="104" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="144" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">客户与合同管理</text>
+    <text x="144" y="317" text-anchor="middle" font-size="11.5" fill="#334155">客户建档 · 外链客户账号</text>
+    <text x="144" y="334" text-anchor="middle" font-size="11.5" fill="#334155">合同起止日 · 月租 · 折扣率</text>
+    <text x="144" y="351" text-anchor="middle" font-size="11.5" fill="#b45309">合同租金变动（&gt;15日次月生效）</text>
+    <text x="144" y="368" text-anchor="middle" font-size="9.5" fill="#15803d">p_customer / p_contract / p_contract_rentfee</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="36" y="396" width="216" height="100" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="144" y="419" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">项目点与摆位树</text>
+    <text x="144" y="439" text-anchor="middle" font-size="11.5" fill="#334155">楼栋/楼层/房间摆位档案</text>
+    <text x="144" y="456" text-anchor="middle" font-size="11.5" fill="#334155">绑定团队：项目经理/客服/养护/监管</text>
+    <text x="144" y="473" text-anchor="middle" font-size="11.5" fill="#334155">设定监管盘点周期 check_cycle</text>
+    <text x="144" y="489" text-anchor="middle" font-size="10.5" fill="#15803d">p_project / p_position / p_project_role</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="36" y="514" width="216" height="86" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="144" y="537" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">会计科目与基础字典</text>
+    <text x="144" y="557" text-anchor="middle" font-size="11.5" fill="#334155">多级会计科目树（借贷/费用归类）</text>
+    <text x="144" y="574" text-anchor="middle" font-size="11.5" fill="#334155">业务字典 · 通知公告 · 组织角色</text>
+    <text x="144" y="591" text-anchor="middle" font-size="10" fill="#15803d">b_subject / sys_dict / sys_user / sys_role</text>
+  </g>
+
+  <!-- Column 2 Cards -->
+  <g filter="url(#shadow)">
+    <rect x="304" y="162" width="216" height="122" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="412" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">报花单据中心（9类）</text>
+    <text x="412" y="205" text-anchor="middle" font-size="11.5" fill="#334155">核心租摆：换花 · 加花 · 减花 · 调花</text>
+    <text x="412" y="222" text-anchor="middle" font-size="11.5" fill="#334155">衍生业务：售花 · 内购 · 坏账</text>
+    <text x="412" y="239" text-anchor="middle" font-size="11.5" fill="#334155">配套单据：盆架增减 · 辅料申请</text>
+    <text x="412" y="257" text-anchor="middle" font-size="11.5" fill="#0f766e">预锁实摆数量 · 支持按房间批量建单</text>
+    <text x="412" y="274" text-anchor="middle" font-size="10.5" fill="#0f766e">t_flower_biz_info / t_flower_biz_item</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="304" y="302" width="216" height="106" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="412" y="325" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">任务中心与初摆</text>
+    <text x="412" y="345" text-anchor="middle" font-size="11.5" fill="#334155">项目初摆任务 · 绿化/临时任务立项</text>
+    <text x="412" y="362" text-anchor="middle" font-size="11.5" fill="#334155">任务执行日志关联单据(报花/报损/退货)</text>
+    <text x="412" y="379" text-anchor="middle" font-size="11.5" fill="#334155">任务总成本自动归集与决算</text>
+    <text x="412" y="397" text-anchor="middle" font-size="10.5" fill="#0f766e">t_task_info / t_task_item / t_task_log</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="304" y="426" width="216" height="92" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="412" y="449" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">统一流程审批（8类）</text>
+    <text x="412" y="469" text-anchor="middle" font-size="11.5" fill="#334155">Flowable 6.8 审批流 + 路由条件</text>
+    <text x="412" y="486" text-anchor="middle" font-size="11.5" fill="#334155">报花/采购报销/日常报销/预支/请假等</text>
+    <text x="412" y="505" text-anchor="middle" font-size="10.5" fill="#0f766e">rs-flowable ↔ rs-flowers-base 回调</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="304" y="534" width="216" height="66" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="412" y="556" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">业务变更与摆位调整</text>
+    <text x="412" y="575" text-anchor="middle" font-size="11.5" fill="#334155">报花单在途变更 · 同项目内摆位迁移</text>
+    <text x="412" y="591" text-anchor="middle" font-size="10.5" fill="#0f766e">t_change_info / p_position_adjustment</text>
+  </g>
+
+  <!-- Column 3 Cards -->
+  <g filter="url(#shadow)">
+    <rect x="572" y="162" width="216" height="104" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="680" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">准备池（备货调度中枢）</text>
+    <text x="680" y="205" text-anchor="middle" font-size="11.5" fill="#334155">汇集全部审批通过/免审的报花需求</text>
+    <text x="680" y="222" text-anchor="middle" font-size="11.5" fill="#334155">优先分配现货库存，不足转采购派单</text>
+    <text x="680" y="239" text-anchor="middle" font-size="11.5" fill="#1d4ed8">支持按比例分配与超量校验</text>
+    <text x="680" y="256" text-anchor="middle" font-size="10.5" fill="#2563eb">t_plant_item / t_plant_picking_good</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="572" y="284" width="216" height="114" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="680" y="307" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">采购、自采与配送</text>
+    <text x="680" y="327" text-anchor="middle" font-size="11.5" fill="#334155">采购计划接单 → 市场采购录价</text>
+    <text x="680" y="344" text-anchor="middle" font-size="11.5" fill="#334155">直送项目现场（配送单）或采入仓库</text>
+    <text x="680" y="361" text-anchor="middle" font-size="11.5" fill="#334155">自主采购入库 · 异常采购驳回</text>
+    <text x="680" y="388" text-anchor="middle" font-size="10.5" fill="#2563eb">t_purchase_* / t_delivery_* / t_reject</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="572" y="416" width="216" height="184" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="680" y="439" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">仓储与回收管理</text>
+    <text x="680" y="460" text-anchor="middle" font-size="11.5" fill="#334155">• 多仓库实时库存台账</text>
+    <text x="680" y="478" text-anchor="middle" font-size="11.5" fill="#334155">• 采购/自采/退回入库（APP幂等防重）</text>
+    <text x="680" y="496" text-anchor="middle" font-size="11.5" fill="#334155">• 备货领料出库 · 仓库间调拨</text>
+    <text x="680" y="514" text-anchor="middle" font-size="11.5" fill="#334155">• 报损与供应商退货（重存先废后建）</text>
+    <text x="680" y="532" text-anchor="middle" font-size="11.5" fill="#1d4ed8">• 换花/减花回收分配：</text>
+    <text x="680" y="549" text-anchor="middle" font-size="11.5" fill="#1d4ed8">  应回收 = 回库 + 留用 + 报损</text>
+    <text x="680" y="586" text-anchor="middle" font-size="10.5" fill="#2563eb">s_store_info / s_warehousing / t_recovery</text>
+  </g>
+
+  <!-- Column 4 Cards -->
+  <g filter="url(#shadow)">
+    <rect x="840" y="162" width="216" height="122" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+    <text x="948" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">现场接收与实摆台账</text>
+    <text x="948" y="205" text-anchor="middle" font-size="11.5" fill="#334155">养护人 APP 确认现场收货</text>
+    <text x="948" y="222" text-anchor="middle" font-size="11.5" fill="#334155">联动更新实摆台账（加/减/换/起止租）</text>
+    <text x="948" y="239" text-anchor="middle" font-size="11.5" fill="#334155">支持期初 Excel 批量导入实摆</text>
+    <text x="948" y="256" text-anchor="middle" font-size="11.5" fill="#b45309">每日 03:00 实摆全量日备份</text>
+    <text x="948" y="274" text-anchor="middle" font-size="10.5" fill="#b45309">p_project_green / a_back_green</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="840" y="302" width="216" height="90" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+    <text x="948" y="325" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">日常养护与工作记录</text>
+    <text x="948" y="345" text-anchor="middle" font-size="11.5" fill="#334155">APP 填报分楼层养护记录/日报</text>
+    <text x="948" y="362" text-anchor="middle" font-size="11.5" fill="#334155">PC 端月历统计与楼层覆盖率核查</text>
+    <text x="948" y="381" text-anchor="middle" font-size="10.5" fill="#b45309">t_curing_record / t_curing_record_item</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="840" y="410" width="216" height="190" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+    <text x="948" y="433" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">监管考核与周期盘点</text>
+    <text x="948" y="454" text-anchor="middle" font-size="11.5" fill="#334155">• iPad 横屏五区：盘点+监管+在途核对</text>
+    <text x="948" y="472" text-anchor="middle" font-size="11.5" fill="#334155">• 强制换花即刻免审生单；建议换花</text>
+    <text x="948" y="489" text-anchor="middle" font-size="11.5" fill="#b45309">  按 zrcg_time 每小时定时生单</text>
+    <text x="948" y="508" text-anchor="middle" font-size="11.5" fill="#334155">• 每日 03:00 自动初始化盘点批次</text>
+    <text x="948" y="526" text-anchor="middle" font-size="11.5" fill="#334155">• 盈亏台账（盘点不直接改实摆表）</text>
+    <text x="948" y="544" text-anchor="middle" font-size="11.5" fill="#334155">• 养护人 APP 整改落实 → 自动结案</text>
+    <text x="948" y="586" text-anchor="middle" font-size="10.5" fill="#b45309">t_supervise_info / t_supervise_check_*</text>
+  </g>
+
+  <!-- Column 5 Cards -->
+  <g filter="url(#shadow)">
+    <rect x="1108" y="162" width="216" height="114" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="1216" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">应收对账、开票与回款</text>
+    <text x="1216" y="205" text-anchor="middle" font-size="11.5" fill="#334155">月度租摆/绿化/销售对账单</text>
+    <text x="1216" y="222" text-anchor="middle" font-size="11.5" fill="#334155">每日 04:00 月租快照 · 客户开票</text>
+    <text x="1216" y="239" text-anchor="middle" font-size="11.5" fill="#334155">收款录入与账单核销分配</text>
+    <text x="1216" y="264" text-anchor="middle" font-size="9.5" fill="#7c3aed">a_month_accounting / a_invoice / a_collection</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1108" y="294" width="216" height="106" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="1216" y="317" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">费用报销、预支与付款</text>
+    <text x="1216" y="337" text-anchor="middle" font-size="11.5" fill="#334155">采购报销（扣在途额度 + 发票对冲）</text>
+    <text x="1216" y="354" text-anchor="middle" font-size="11.5" fill="#334155">日常报销（业务线路由）· 预支申请</text>
+    <text x="1216" y="371" text-anchor="middle" font-size="11.5" fill="#334155">出纳支出付款确认与打款记录</text>
+    <text x="1216" y="390" text-anchor="middle" font-size="10.5" fill="#7c3aed">f_expense / f_advance / f_pay_record</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1108" y="418" width="216" height="182" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="1216" y="441" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">账期、结算、凭证与资金</text>
+    <text x="1216" y="462" text-anchor="middle" font-size="11.5" fill="#334155">• 财务账期开/关账（关账自动顺延）</text>
+    <text x="1216" y="480" text-anchor="middle" font-size="11.5" fill="#334155">• 结算单（业务/租金变动/手工结算）</text>
+    <text x="1216" y="498" text-anchor="middle" font-size="11.5" fill="#334155">• SpEL 规则引擎生成结算明细</text>
+    <text x="1216" y="516" text-anchor="middle" font-size="11.5" fill="#334155">• 自动/导入凭证（借贷平衡+分流）</text>
+    <text x="1216" y="534" text-anchor="middle" font-size="11.5" fill="#334155">• 银行流水模板导入 · 资金日报</text>
+    <text x="1216" y="586" text-anchor="middle" font-size="9.5" fill="#7c3aed">f_account_period / f_settlement / f_voucher</text>
+  </g>
+
+  <!-- Main horizontal flow arrows between stages -->
+  <path d="M 268 350 L 286 350" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <path d="M 536 350 L 554 350" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <path d="M 804 350 L 822 350" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <path d="M 1072 350 L 1090 350" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+  <!-- Feedback Loop Arrow: Supervise -> FlowerBiz -->
+  <path d="M 948 600 L 948 640 L 412 640 L 412 602" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="570" y="628" width="236" height="22" rx="11" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="688" y="643" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">监管反馈环：强制/建议自动生成换花单</text>
+
+  <!-- Bottom Cross-cutting Foundation Bar -->
+  <rect x="20" y="666" width="1320" height="134" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="40" y="692" font-size="13.5" font-weight="700" fill="#0f172a">横切支撑体系与数据出口（覆盖全生命周期）</text>
+
+  <g transform="translate(40, 706)">
+    <rect x="0" y="0" width="295" height="76" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="147" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">员工管理与组织权限（第14章）</text>
+    <text x="147" y="44" text-anchor="middle" font-size="11" fill="#475569">员工档案 · 日程 · 薪资/调休 · 请销假</text>
+    <text x="147" y="62" text-anchor="middle" font-size="11" fill="#475569">部门/角色/项目职责过滤 · 租户隔离(旧固定20)</text>
+  </g>
+  <g transform="translate(355, 706)">
+    <rect x="0" y="0" width="305" height="76" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="152" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">多端工作台与消息推送（第1章）</text>
+    <text x="152" y="44" text-anchor="middle" font-size="11" fill="#475569">PC 后台 + 手机 APP + iPad 现场端</text>
+    <text x="152" y="62" text-anchor="middle" font-size="11" fill="#475569">个推原生推送 · 短信 · WebSocket · 首页配置</text>
+  </g>
+  <g transform="translate(680, 706)">
+    <rect x="0" y="0" width="305" height="76" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="152" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">打印导出与定时调度（第15章）</text>
+    <text x="152" y="44" text-anchor="middle" font-size="11" fill="#475569">30个Word模板(poi-tl+Aspose PDF) + 积木报表</text>
+    <text x="152" y="62" text-anchor="middle" font-size="11" fill="#475569">4个有效定时任务（盘点/换花/实摆备份/快照）</text>
+  </g>
+  <g transform="translate(1005, 706)">
+    <rect x="0" y="0" width="315" height="76" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="157" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">统计报表、大屏与智能问数（第2/12章）</text>
+    <text x="157" y="44" text-anchor="middle" font-size="11" fill="#475569">帆软报表 · BI 看板 · rs-ai 智能问数</text>
+    <text x="157" y="62" text-anchor="middle" font-size="11" fill="#1d4ed8">新系统归口：数据中台只读视图(F23) + AI助手(F24)</text>
+  </g>
+</svg>

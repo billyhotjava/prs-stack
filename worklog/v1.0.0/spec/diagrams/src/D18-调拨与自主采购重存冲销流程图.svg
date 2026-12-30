@@ -1,0 +1,132 @@
+<svg width="1360" height="720" viewBox="0 0 1360 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D18  自主采购、调拨与报损重保存“先全量作废冲销再重建”一致性流程图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：2026-12-11 commit ea3d314d（消除修改重提导致入库/出库单多张残留与成本翻倍根因）</text>
+
+  <!-- 3 Parallel Horizontal Swimlanes for SelfMining, Allocation, FrmLoss -->
+  <!-- Lane 1: Self Mining -->
+  <rect x="20" y="90" width="1320" height="178" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="20" y="90" width="175" height="178" rx="10" fill="#166534"/>
+  <text x="107" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">一、自主采购</text>
+  <text x="107" y="177" text-anchor="middle" font-size="11" fill="#bbf7d0">t_self_mining_info</text>
+  <text x="107" y="196" text-anchor="middle" font-size="10.5" fill="#dcfce7">重审/重新确认前</text>
+  <text x="107" y="213" text-anchor="middle" font-size="10.5" fill="#dcfce7">cancelExistingDocs</text>
+
+  <g transform="translate(212, 108)">
+    <rect x="0" y="10" width="265" height="122" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="132" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">步骤 0：作废/冲销旧入库单</text>
+    <text x="14" y="53" font-size="10.8" fill="#334155">• cancelWarehouseingInfoByBizId</text>
+    <text x="14" y="71" font-size="10.8" fill="#334155">• status=-1 幂等跳过；status=1 直置 -1</text>
+    <text x="14" y="89" font-size="10.8" fill="#b91c1c" font-weight="700">• status=2(已入库)：自动建 type=8</text>
+    <text x="22" y="106" font-size="10.8" fill="#b91c1c">反向出库单扣减库存后再置 -1</text>
+    <text x="14" y="124" font-size="10.2" fill="#475569">  (备注关联反向出库单号留痕)</text>
+
+    <rect x="300" y="10" width="255" height="122" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+    <text x="427" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">步骤 1：清理旧采购与配送单</text>
+    <text x="314" y="54" font-size="10.8" fill="#334155">• 作废旧配送单 t_delivery_info(-1)</text>
+    <text x="314" y="73" font-size="10.8" fill="#334155">• 作废旧采购计划主/明细(-1)</text>
+    <text x="314" y="92" font-size="10.8" fill="#334155">• 逻辑删旧采购单(del_flag="1")</text>
+    <text x="314" y="114" font-size="10.5" fill="#c2410c">• 彻底消灭同一 biz_id 多张有效单</text>
+
+    <rect x="590" y="10" width="255" height="122" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="717" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">步骤 2：重建单据并待入库</text>
+    <text x="604" y="54" font-size="10.8" fill="#334155">• 部门经理确认(本人即经理自动确认)</text>
+    <text x="604" y="73" font-size="10.8" fill="#334155">• 重建采购计划(type=4)+采购单(2)</text>
+    <text x="604" y="92" font-size="10.8" fill="#334155">• 重建待接收配送单(mode=7, status=3)</text>
+    <text x="604" y="114" font-size="10.5" fill="#15803d">• 现金不含税自动折算含税单价</text>
+
+    <rect x="880" y="18" width="225" height="106" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+    <text x="992" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">步骤 3：库管实收 &amp; 防扇出</text>
+    <text x="894" y="64" font-size="10.8" fill="#1e293b">• 库管 APP 实收(支持部分/全拒)</text>
+    <text x="894" y="83" font-size="10.8" fill="#1e293b">• 生成新 type=2 入库单增库存</text>
+    <text x="894" y="103" font-size="10.5" fill="#15803d">• 任务成本 SQL 过滤 f1.status!=-1</text>
+
+    <path d="M 265 71 L 298 71" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+    <path d="M 555 71 L 588 71" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <path d="M 845 71 L 878 71" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- Lane 2: Allocation -->
+  <rect x="20" y="284" width="1320" height="196" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="20" y="284" width="175" height="196" rx="10" fill="#1e3a8a"/>
+  <text x="107" y="356" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">二、仓库间调拨</text>
+  <text x="107" y="377" text-anchor="middle" font-size="11" fill="#bfdbfe">t_allocation</text>
+  <text x="107" y="396" text-anchor="middle" font-size="10.5" fill="#dbeafe">isReSave(id≠null)</text>
+  <text x="107" y="413" text-anchor="middle" font-size="10.5" fill="#dbeafe">&amp; BizBack 回退</text>
+
+  <g transform="translate(212, 300)">
+    <rect x="0" y="6" width="540" height="152" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="270" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">重保存先全量作废 4 类下游单据（cancelAllocationRelatedDocs）</text>
+    <text x="16" y="50" font-size="10.8" fill="#334155">1. <tspan font-weight="700" fill="#991b1b">冲销出库单</tspan>：已完结(status=5)建 <tspan font-weight="700" fill="#15803d">type=5 反向入库单</tspan> 恢复调出库库存；未出库置 -1</text>
+    <text x="16" y="72" font-size="10.8" fill="#334155">2. <tspan font-weight="700" fill="#991b1b">冲销入库单</tspan>：已入库(status=2)建 <tspan font-weight="700" fill="#b91c1c">type=5 反向出库单</tspan> 扣减调入库库存；未入库置 -1</text>
+    <text x="16" y="94" font-size="10.8" fill="#334155">3. <tspan font-weight="700">作废提货计划</tspan>：关联 t_plant_picking_good 置 status=-1 且清空 biz_item_id</text>
+    <text x="16" y="116" font-size="10.8" fill="#334155">4. <tspan font-weight="700">作废配送单</tspan>：关联 t_delivery_info 置 status=-1 且清空 biz_id</text>
+    <text x="16" y="142" font-size="10.8" fill="#1e40af" font-weight="700">★ 同步加固 BizBackServiceImpl(L644)：调拨回退在冲出库后补调 handleInToOutByBizId 冲入库！</text>
+
+    <rect x="576" y="6" width="529" height="152" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="840" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">重建调拨明细与正常流转（禁止同库调拨 + SKU 防重）</text>
+    <text x="592" y="52" font-size="10.8" fill="#334155">• 校验出库库房库存充足后重建 t_allocation_item；关联任务自动写 TaskLog</text>
+    <text x="592" y="74" font-size="10.8" fill="#1d4ed8">• 新链路(指定配送员)：建 pickingType=3 提货计划 → 提货扣出库库房库存 →</text>
+    <text x="602" y="92" font-size="10.8" fill="#15803d">  配送签收时加权回写单价并自动建 type=3 入库单加调入库房库存 → status=4</text>
+    <text x="592" y="114" font-size="10.8" fill="#b45309">• 签收部分拒收：按差额调 stockRecoveryOut 恢复调出库库存并同步缩减 4 表数量</text>
+    <text x="592" y="138" font-size="10.5" fill="#475569">• 运费处理：外送运费自动记入 t_flower_extra_cost(bizType=20)</text>
+
+    <path d="M 540 82 L 574 82" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- Lane 3: FrmLoss -->
+  <rect x="20" y="496" width="1320" height="154" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <rect x="20" y="496" width="175" height="154" rx="10" fill="#b45309"/>
+  <text x="107" y="556" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">三、库房报损</text>
+  <text x="107" y="577" text-anchor="middle" font-size="11" fill="#fef3c7">t_frm_loss</text>
+  <text x="107" y="596" text-anchor="middle" font-size="10.5" fill="#fde68a">isReSave(id≠null)</text>
+  <text x="107" y="613" text-anchor="middle" font-size="10.5" fill="#fde68a">先废旧出库与明细</text>
+
+  <g transform="translate(212, 514)">
+    <rect x="0" y="4" width="380" height="110" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="190" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">步骤 1：冲销旧报损出库 &amp; 清空旧明细</text>
+    <text x="14" y="48" font-size="10.8" fill="#334155">• handleExWarehouseByFrmLossId：</text>
+    <text x="22" y="66" font-size="10.8" fill="#15803d" font-weight="700">已完结出库(status=5) → 建 type=5 反向入库单恢复库存</text>
+    <text x="22" y="84" font-size="10.8" fill="#334155">未出库 → 直接置出库单 status=-1</text>
+    <text x="14" y="103" font-size="10.8" fill="#b91c1c">• 调用 deleteFrmLossItemByFrmLossId 清空旧明细</text>
+
+    <rect x="416" y="4" width="320" height="110" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <text x="576" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">步骤 2：重建明细 &amp; 按库型路由审批</text>
+    <text x="430" y="48" font-size="10.8" fill="#334155">• 必填报损原因与现场照片，置 status=1(待确认)</text>
+    <text x="430" y="68" font-size="10.8" fill="#b45309">• 基地库(type=1) → 客服经理(KFJL)审批</text>
+    <text x="430" y="86" font-size="10.8" fill="#b45309">• 项目缓养库(type=2) → 项目业务经理审批</text>
+    <text x="430" y="104" font-size="10.5" fill="#475569">• 确认后置 status=2 并建 type=4 待出库单</text>
+
+    <rect x="772" y="4" width="333" height="110" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="938" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">步骤 3：报损出库确认 &amp; 成本入任务</text>
+    <text x="786" y="48" font-size="10.8" fill="#1e293b">• confirmOutHouse(outHouseType=4) 扣库存</text>
+    <text x="786" y="67" font-size="10.8" fill="#15803d">• 真实出库均价回写 FrmLossItem.price</text>
+    <text x="786" y="86" font-size="10.8" fill="#1e293b">• 报损单直置 status=3(已结束)，出库单→5</text>
+    <text x="786" y="104" font-size="10.5" fill="#166534">• 日志关联编码自动并入任务总成本(REQ-036)</text>
+
+    <path d="M 380 59 L 414 59" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <path d="M 736 59 L 770 59" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- Footer -->
+  <rect x="20" y="666" width="1320" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="690" font-size="11.2" fill="#334155"><tspan font-weight="700" fill="#0f172a">新系统设计原则（architecture.md）：</tspan>提交后的单据禁止原地覆盖重存，统一采用“作废冲销 + 复制新建”或显式红冲单，从根本上杜绝重存产生脏单据。</text>
+</svg>

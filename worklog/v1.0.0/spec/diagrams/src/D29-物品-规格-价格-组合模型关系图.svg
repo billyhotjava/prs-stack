@@ -1,0 +1,157 @@
+<svg width="1360" height="740" viewBox="0 0 1360 740" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="740" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D29  信息管理：物品-属性-SKU价格-组合设计与会计科目模型图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：b_goods · b_goods_price · b_goods_attribute* · b_design_compose · b_subject · sys_dict</text>
+
+  <!-- LEFT: Goods & SKU Model (width 840) -->
+  <rect x="20" y="88" width="845" height="540" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="20" y="88" width="845" height="34" rx="10" fill="#166534"/>
+  <text x="40" y="110" font-size="13.5" font-weight="700" fill="#ffffff">一、物品库、多维属性、SKU 价格与组合设计库模型</text>
+
+  <!-- b_goods_classify -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="140" width="215" height="92" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="147" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">b_goods_classify（二级分类）</text>
+    <text x="54" y="182" font-size="11" fill="#334155">• id / type (1~4) / name</text>
+    <text x="54" y="200" font-size="11" fill="#334155">• 原为备品(4)建表，现支持</text>
+    <text x="54" y="216" font-size="11" fill="#334155">  全部 4 类物品分类</text>
+  </g>
+
+  <!-- b_goods -->
+  <g filter="url(#shadow)">
+    <rect x="295" y="140" width="265" height="128" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="427" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">b_goods（物品主表）</text>
+    <text x="310" y="182" font-size="11" fill="#0f172a">PK: id · code · name · unit</text>
+    <text x="310" y="200" font-size="11" fill="#334155">• type: 1绿植 / 2花盆 / 3花架 / 4备品</text>
+    <text x="310" y="218" font-size="11" fill="#b91c1c" font-weight="700">• status: 1正常 / 2停用（与SKU相反!）</text>
+    <text x="310" y="236" font-size="11" fill="#334155">• 现行一体化保存：1:1 同步建 SKU</text>
+    <text x="310" y="254" font-size="10.5" fill="#15803d">• 改物品级联同步 SKU 与 p_project_green</text>
+  </g>
+
+  <!-- b_goods_attribute / item -->
+  <g filter="url(#shadow)">
+    <rect x="600" y="140" width="245" height="128" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="722" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">多维属性字典（2张表）</text>
+    <text x="614" y="182" font-size="11" fill="#334155">• b_goods_attribute：属性名</text>
+    <text x="624" y="198" font-size="11" fill="#334155">（如“规格”“描述”“类别”）</text>
+    <text x="614" y="217" font-size="11" fill="#334155">• b_goods_attribute_item：属性值</text>
+    <text x="614" y="236" font-size="11" fill="#0f766e">• 强制要求含“规格”属性</text>
+    <text x="614" y="254" font-size="10.5" fill="#64748b">• 新录属性值自动补写入字典</text>
+  </g>
+
+  <!-- b_goods_price (CENTER HERO) -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="302" width="375" height="190" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2.2"/>
+    <rect x="260" y="302" width="375" height="30" rx="8" fill="#15803d"/>
+    <text x="447" y="322" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">b_goods_price（全系统引用 SKU 主键 good_price_id）</text>
+    <text x="276" y="350" font-size="11" fill="#0f172a">PK: id · FK: goods_id（冗余 name/code/type/unit/norms）</text>
+    <text x="276" y="369" font-size="11" fill="#334155">• goods_att 判重键：按属性名排序拼 “规格:1.2m#描述:xxx”</text>
+    <text x="276" y="388" font-size="11" fill="#1d4ed8" font-weight="700">• guidance_price：采购指导价（市场采购自动覆盖更新）</text>
+    <text x="276" y="407" font-size="11" fill="#334155">• cost_price：销售指导价（手工维护，不随采购变）</text>
+    <text x="276" y="426" font-size="11" fill="#b91c1c" font-weight="700">• ⚠ 不含租金价！（租金按项目独存于 p_project_green）</text>
+    <text x="276" y="445" font-size="11" fill="#b91c1c">• status: 0启用 / 1停用（删 SKU 仅超管且校验无库存/实摆）</text>
+    <text x="276" y="466" font-size="10.5" fill="#475569">明细：b_goods_price_attribute_item（SKU属性项）</text>
+    <text x="276" y="482" font-size="10.5" fill="#475569">下游引用：实摆 · 报花 · 采购 · 仓储 · 盘点全部关联此表 id</text>
+  </g>
+
+  <!-- b_goods_price_record -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="302" width="188" height="130" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="134" y="325" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">b_goods_price_record</text>
+    <text x="134" y="343" text-anchor="middle" font-size="11" fill="#1e40af">（价格变更审计流水）</text>
+    <text x="52" y="366" font-size="11" fill="#334155">• old_price → price</text>
+    <text x="52" y="385" font-size="11" fill="#334155">• price_source：</text>
+    <text x="58" y="402" font-size="11" fill="#1d4ed8">  1 = 手工修改</text>
+    <text x="58" y="419" font-size="11" fill="#1d4ed8">  2 = 市场采购回写</text>
+  </g>
+
+  <!-- b_design_compose -->
+  <g filter="url(#shadow)">
+    <rect x="665" y="302" width="180" height="190" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="755" y="325" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">b_design_compose</text>
+    <text x="755" y="343" text-anchor="middle" font-size="11" fill="#92400e">（组合设计库）</text>
+    <text x="678" y="366" font-size="11" fill="#334155">• parent_id=-1 组合根</text>
+    <text x="678" y="384" font-size="11" fill="#334155">• 子节点引用 SKU</text>
+    <text x="678" y="402" font-size="11" fill="#334155">  goods_price_id + 数量</text>
+    <text x="678" y="420" font-size="11" fill="#334155">• 修改先递归物理删</text>
+    <text x="678" y="436" font-size="11" fill="#334155">  再重建子节点树</text>
+    <text x="678" y="460" font-size="10.5" fill="#b45309" font-weight="700">⚠ 现状：全库无其他</text>
+    <text x="678" y="476" font-size="10.5" fill="#b45309" font-weight="700">业务模块引用(参考库)</text>
+  </g>
+
+  <!-- Purchase price writeback box -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="520" width="805" height="88" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="56" y="544" font-size="12" font-weight="700" fill="#14532d">跨模块价格联动与防错要点：</text>
+    <text x="56" y="566" font-size="11.5" fill="#334155">• 采购录价联动：PurchaseInfoServiceImpl 校验采购价 ≤ guidance_price（或指导价=0），录入后反写最新 guidance_price 并记流水(source=2)。</text>
+    <text x="56" y="588" font-size="10.8" fill="#334155">• 新系统选品（F8/S1）：同名多规格 SKU 高亮差异属性（规格/描述），统一物品与 SKU 状态码，消除 0/1 与 1/2 反转坑。</text>
+  </g>
+
+  <!-- RIGHT: Accounting Subject Tree & Dict/Notice -->
+  <rect x="885" y="88" width="455" height="540" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="885" y="88" width="455" height="34" rx="10" fill="#6d28d9"/>
+  <text x="1112" y="110" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">二、会计科目树（b_subject）与基础字典/公告</text>
+
+  <!-- b_subject -->
+  <g filter="url(#shadow)">
+    <rect x="905" y="140" width="415" height="262" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="1112" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">b_subject（多级会计科目树 · parent_id=-1 为顶级）</text>
+    <text x="920" y="186" font-size="11.5" fill="#0f172a">• order_num：兼具排序号与科目编码；同级 (parent_id, name) 唯一</text>
+    <text x="920" y="206" font-size="11.5" fill="#b91c1c" font-weight="700">• ⚠ 表结构无“借/贷”与“收/支”字段！借贷全靠下游规则决定</text>
+    <text x="920" y="226" font-size="11.5" fill="#334155">• 预算限额字段：allowance / quota / use_quota / last_month_quota</text>
+    <text x="920" y="244" font-size="11" fill="#64748b">  可用额度 = 全司在摆总租金×quota + 上月结余 − 已用</text>
+    <text x="920" y="261" font-size="11" fill="#b45309">  (现状：仅查询展示，报销扣减调用已注释，cutUseQuota 误写为 add)</text>
+    <line x1="920" y1="276" x2="1305" y2="276" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="920" y="296" font-size="11.5" font-weight="700" fill="#5b21b6">下游强依赖与高风险中文名硬匹配：</text>
+    <text x="920" y="316" font-size="11" fill="#334155">1. 自动生凭证（Settlement / Voucher）：按中文名查二级科目</text>
+    <text x="920" y="333" font-size="10.2" fill="#6d28d9">  “应收账款→{项目名}” · “主营业务收入→租摆收入” · “其他应付款→{员工}”</text>
+    <text x="920" y="352" font-size="11" fill="#334155">2. 日常/采购报销、SpEL 规则、任务花销、初摆预算绑定 subjectId</text>
+    <text x="920" y="371" font-size="11" fill="#334155">3. 凭证导出与页面显示递归拼全路径 “主科目/子科目”</text>
+    <text x="920" y="390" font-size="10.5" fill="#b91c1c">风险：修改中文科目名或项目名极易导致自动凭证科目断链！</text>
+  </g>
+
+  <!-- Dict & Notice & Msg -->
+  <g filter="url(#shadow)">
+    <rect x="905" y="422" width="415" height="186" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="1112" y="446" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">基础字典、通知公告与业务消息</text>
+    <text x="920" y="470" font-size="11.5" fill="#334155">• <tspan font-weight="700">数据字典</tspan>（sys_dict_type / data）：Redis 缓存 sys_dict:*，</text>
+    <text x="932" y="488" font-size="11" fill="#475569">核心字典含 green_unit_type / rectify_type / leave_type 等</text>
+    <text x="920" y="512" font-size="11.5" fill="#334155">• <tspan font-weight="700">通知公告</tspan>（sys_notice）：status=0 对 APP 首页跑马灯下发，</text>
+    <text x="932" y="530" font-size="11" fill="#475569">PC 首页公告区尚未接入</text>
+    <text x="920" y="554" font-size="11.5" fill="#334155">• <tspan font-weight="700">站内消息</tspan>（t_msg_info）：msgType(1系统/2业务/3公告) +</text>
+    <text x="932" y="572" font-size="11" fill="#475569">bizType(1~17)，配合个推 GeTuiUtils 推送至 APP 端</text>
+    <text x="920" y="594" font-size="10.5" fill="#1d4ed8">新系统归口：F5 公共业务能力（字典/消息/通知统一模块）</text>
+  </g>
+
+  <!-- Arrows -->
+  <path d="M 255 186 L 293 186" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 427 268 L 427 300" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="454" y="288" font-size="10.5" font-weight="700" fill="#15803d">1 : N (现1:1)</text>
+  <path d="M 600 210 L 580 210 L 580 300" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 260 368 L 230 368" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 635 395 L 663 395" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Footer -->
+  <rect x="20" y="646" width="1320" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="672" font-size="12" font-weight="700" fill="#0f172a">新系统 F8（物品与价格）&amp; F18（会计科目）设计重点：</text>
+  <text x="40" y="694" font-size="11.5" fill="#334155">1. 物品体系建议保留“标准 SKU + 结构化规格属性”模型，显式增加建议月租参考价（不取代合同实摆价），并清理旧版 1:N 与新版 1:1 维护并存的历史包袱。</text>
+  <text x="40" y="712" font-size="11.5" fill="#334155">2. 会计科目必须引入不可变科目编码（ASCII code）与标准借贷方向/辅助核算（项目/员工），彻底替代老系统按中文名称字符串匹配科目的高脆弱做法。</text>
+</svg>

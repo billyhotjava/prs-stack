@@ -1,0 +1,170 @@
+<svg width="1420" height="800" viewBox="0 0 1420 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="800" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1380" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D28  老系统报表/BI/智能问数现状与新系统（OLTP / F23 数据中台 / F24 MCP）归口边界架构图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">涵盖：第 12 章统计报表（4 类现状）+ 第 2 章智能问数（rs-ai）→ 彻底解耦 OLTP 与分析查询，收口 AI 读写安全边界</text>
+
+  <!-- LEFT COLUMN: 老系统现状盘点 -->
+  <rect x="20" y="88" width="524" height="694" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="20" y="88" width="524" height="32" rx="10" fill="#334155"/>
+  <text x="282" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">一、老系统报表、BI 大屏与智能问数现状（5 大板块）</text>
+
+  <!-- Legacy 1: 作业汇总与打印 -->
+  <rect x="36" y="136" width="492" height="106" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="50" y="156" font-size="11.8" font-weight="700" fill="#1e3a8a">① 作业单据查询与套打（强一致交易型）</text>
+  <text x="50" y="175" font-size="10.2" fill="#334155">• 报花单统计(bizFlower) + 30 个 poi-tl Word→PDF 打印模板</text>
+  <text x="50" y="192" font-size="10.2" fill="#334155">• 凭证科目汇总、采购发票台账汇总、2026-12 资金日报</text>
+  <text x="50" y="209" font-size="10.2" fill="#334155">• 成本月报(list-report)：线上已切实时查凭证树，支持下钻</text>
+  <text x="50" y="228" font-size="9.6" fill="#0f766e">特点：直接支撑审批/出纳/关账/打印，要求事务强一致。</text>
+
+  <!-- Legacy 2: 经营分析与宽表统计 -->
+  <rect x="36" y="254" width="492" height="100" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="50" y="274" font-size="11.8" font-weight="700" fill="#115e59">② 经营月报与多维业务宽表统计</text>
+  <text x="50" y="293" font-size="10.2" fill="#334155">• 租摆/销售/绿化月度经营报表（账单率/开票率/回款率/趋势图）</text>
+  <text x="50" y="310" font-size="10.2" fill="#334155">• 报花多维汇总(flowerSum / flowerNewSpaper / projectSummary)</text>
+  <text x="50" y="327" font-size="10.2" fill="#334155">• 旧版快照成本月报(r_month_reprot_*) 与额外费用登记已隐藏</text>
+  <text x="50" y="344" font-size="9.6" fill="#b45309">痛点：直查交易主库大表聚合，易引发慢查询与锁竞争。</text>
+
+  <!-- Legacy 3: 帆软配置 -->
+  <rect x="36" y="366" width="492" height="86" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="50" y="386" font-size="11.8" font-weight="700" fill="#92400e">③ 帆软外挂报表（r_fine_report_config / _role）</text>
+  <text x="50" y="405" font-size="10.2" fill="#334155">• 维护报表路径/图标/端(PC/APP/iPad)，按人/岗/角色三路授权</text>
+  <text x="50" y="422" font-size="10.2" fill="#334155">• 前端 window.open 跳转外部帆软域名，口径与权限割裂</text>
+  <text x="50" y="439" font-size="9.6" fill="#b45309">策略：不迁移配置表，逐步用数据中台统一报表视图替代。</text>
+
+  <!-- Legacy 4: 积木报表 & BI 大屏 -->
+  <rect x="36" y="464" width="492" height="114" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="50" y="484" font-size="11.8" font-weight="700" fill="#991b1b">④ 积木报表（jmreport）与 BI 大屏（bi_* 7 张表）— 下线/废弃</text>
+  <text x="50" y="503" font-size="10.2" fill="#7f1d1d">• jmreport：13 个硬编码 ID；TokenService 硬编码 return true + "admin"</text>
+  <text x="60" y="518" font-size="10" fill="#7f1d1d">存在严重无鉴权漏洞！主力套打已切 BizReport Word→PDF</text>
+  <text x="50" y="536" font-size="10.2" fill="#7f1d1d">• BI 大屏：AutoSyncBiDataJob 全部 7 个同步方法已注释停用；</text>
+  <text x="60" y="551" font-size="10" fill="#7f1d1d">VisualizedController.getRealData 返回硬编码假数据，实质废弃</text>
+  <text x="50" y="568" font-size="9.6" fill="#b91c1c">策略：下线 jmreport 与 7 张 bi_* 表（切换前从生产导出盆架/监管模板）。</text>
+
+  <!-- Legacy 5: 智能问数 rs-ai -->
+  <rect x="36" y="590" width="492" height="176" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="50" y="610" font-size="11.8" font-weight="700" fill="#5b21b6">⑤ 智能问数微服务（rs-ai :9280，第 2 章）— 不迁原服务</text>
+  <text x="50" y="630" font-size="10.2" fill="#334155">• 架构：AgentScope ReActAgent(30步) + Router/Chat/Excel 三 Agent</text>
+  <text x="50" y="646" font-size="10.2" fill="#334155">• 双数据源：只读查业务库(LIMIT 1000/30s) + ai库(会话与消息)</text>
+  <text x="50" y="662" font-size="10.2" fill="#334155">• 防护：仅 SELECT 白名单 + 幻觉护栏(未查库重推2次) + 去千分位</text>
+  <text x="50" y="678" font-size="10.2" fill="#334155">• 通道与记忆：WS /ws/chat + 短期20条 + Mem0长期记忆 + 02:00刷目录</text>
+  <text x="50" y="698" font-size="10" font-weight="700" fill="#b91c1c">⚠ 不迁移原因：① 静态 Schema 直连 OLTP 易漂移并冲击交易库；</text>
+  <text x="58" y="714" font-size="10" fill="#7f1d1d">② WS 信任前端 userId，缺失行级项目/组织数据权限隔离；</text>
+  <text x="58" y="730" font-size="10" fill="#7f1d1d">③ 分析问答与作业操作混杂，易越权或口径不一致。</text>
+  <text x="50" y="752" font-size="9.8" fill="#5b21b6">→ 拆分为“分析问数归 F23 中台” + “行动助手归 F24 MCP”。</text>
+
+  <!-- RIGHT COLUMN: 新系统三层清晰归口 -->
+  <!-- Target 1: 留存新业务系统 OLTP -->
+  <rect x="640" y="88" width="760" height="206" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="640" y="88" width="760" height="32" rx="10" fill="#2563eb"/>
+  <text x="660" y="109" font-size="13" font-weight="700" fill="#ffffff">归口 1：保留在新业务系统 OLTP（强一致交易汇总 &amp; 单据打印引擎 F5/S4 + F18）</text>
+
+  <rect x="658" y="134" width="352" height="144" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="672" y="154" font-size="11.5" font-weight="700" fill="#1e3a8a">实时交易对账汇总（必须强一致）</text>
+  <text x="672" y="174" font-size="10.2" fill="#334155">• 财务凭证跨账期科目汇总与 0 值全科目导出</text>
+  <text x="672" y="191" font-size="10.2" fill="#334155">• 每日资金日报（出纳实时日结与核对）</text>
+  <text x="672" y="208" font-size="10.2" fill="#334155">• 采购发票台账与可用报销额度（统一扣在途）</text>
+  <text x="672" y="225" font-size="10.2" fill="#334155">• 财务成本月报配置与实时凭证明细穿透下钻</text>
+  <text x="672" y="242" font-size="10.2" fill="#334155">• 项目月租台账（期初/变动/应收守恒基线）</text>
+  <text x="672" y="264" font-size="9.6" fill="#1d4ed8">SLA：与业务事务同库强一致，零同步延迟。</text>
+
+  <rect x="1028" y="134" width="354" height="144" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="1042" y="154" font-size="11.5" font-weight="700" fill="#1e3a8a">统一单据打印服务（替代 Aspose + 积木）</text>
+  <text x="1042" y="174" font-size="10.2" fill="#334155">• 承接全部 30 个 poi-tl 作业单据/支出凭证套打</text>
+  <text x="1042" y="191" font-size="10.2" fill="#334155">• 承接生产导出的监管考核报告、盆架等有效模板</text>
+  <text x="1042" y="208" font-size="10.2" fill="#334155">• 替换商业授权 Aspose Words 19.2 为开源/HTML→PDF</text>
+  <text x="1042" y="225" font-size="10.2" fill="#334155">• 彻底关闭无鉴权的 jmreport 独立微服务</text>
+  <text x="1042" y="264" font-size="9.6" fill="#0f766e">收益：单一打印引擎 + 零版权风险 + 统一鉴权。</text>
+
+  <!-- Target 2: F23 数据中台 -->
+  <rect x="640" y="312" width="760" height="236" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <rect x="640" y="312" width="760" height="32" rx="10" fill="#0f766e"/>
+  <text x="660" y="333" font-size="13" font-weight="700" fill="#ffffff">归口 2：DTS 数据中台只读视图与分析问数（F23 / S1~S3，彻底读写隔离）</text>
+
+  <rect x="658" y="358" width="352" height="174" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="672" y="378" font-size="11.5" font-weight="700" fill="#115e59">F23/S2 经营报表与 BI 驾驶舱</text>
+  <text x="672" y="398" font-size="10.2" fill="#334155">• 租摆/销售/绿化月度经营趋势、账单率/回款率</text>
+  <text x="672" y="415" font-size="10.2" fill="#334155">• 跨月报花汇总、项目成本毛利、养护问题分析</text>
+  <text x="672" y="432" font-size="10.2" fill="#334155">• 统一承接原帆软外部报表需求与权限管控</text>
+  <text x="672" y="449" font-size="10.2" fill="#334155">• 基于 DWD/DWS 规范建模（遵循财务 11 项口径）</text>
+  <text x="672" y="472" font-size="10" font-weight="700" fill="#0f766e">关键口径固化：</text>
+  <text x="672" y="490" font-size="9.8" fill="#334155">✓ 确认收入只认账单表，不叠次月快照</text>
+  <text x="672" y="506" font-size="9.8" fill="#334155">✓ 跨月回款按 pay_time 归流、按 item 核欠款</text>
+
+  <rect x="1028" y="358" width="354" height="174" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="1042" y="378" font-size="11.5" font-weight="700" fill="#115e59">F23/S3 分析型智能问数（替代 rs-ai 查数）</text>
+  <text x="1042" y="398" font-size="10.2" fill="#334155">• 复用 DTS 既有智能问数与语义指标层</text>
+  <text x="1042" y="415" font-size="10.2" fill="#334155">• 只读查询数据中台视图，零接触 OLTP 主库</text>
+  <text x="1042" y="432" font-size="10.2" fill="#334155">• 指标口径与经营报表 100% 同源，消除表漂移</text>
+  <text x="1042" y="449" font-size="10.2" fill="#334155">• 保留防幻觉强校验与无千分位安全导出能力</text>
+  <text x="1042" y="472" font-size="10" font-weight="700" fill="#0f766e">安全与权限：</text>
+  <text x="1042" y="490" font-size="9.8" fill="#334155">✓ 统一租户 + 角色 + 项目范围行级权限注入</text>
+  <text x="1042" y="506" font-size="9.8" fill="#334155">✓ 大宽表查询与导出全在分析库执行</text>
+
+  <!-- Target 3: F24 MCP 行动型助手 -->
+  <rect x="640" y="566" width="760" height="216" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <rect x="640" y="566" width="760" height="32" rx="10" fill="#7c3aed"/>
+  <text x="660" y="587" font-size="13" font-weight="700" fill="#ffffff">归口 3：F24 行动型 AI 助手（标准 MCP 工具层 —— 严守“只查询 + 存草稿”安全红线）</text>
+
+  <rect x="658" y="612" width="352" height="154" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.2"/>
+  <text x="672" y="632" font-size="11.5" font-weight="700" fill="#065f46">✓ 允许的 MCP 工具能力（受控白名单）</text>
+  <text x="672" y="652" font-size="10.2" fill="#334155">• 个人权限范围内的业务单据/进度/额度只读查询</text>
+  <text x="672" y="669" font-size="10.2" fill="#334155">• 辅助预填业务草稿（如报花草稿、日常报销草稿、</text>
+  <text x="682" y="685" font-size="10.2" fill="#334155">请假申请草稿），生成草稿链接供人核对</text>
+  <text x="672" y="704" font-size="10.2" fill="#334155">• 强制透传当前登录用户 Token 与数据权限上下文</text>
+  <text x="672" y="726" font-size="9.8" fill="#0f766e">原则：AI 做“查数与填表助手”，人类做“最终决策人”。</text>
+
+  <rect x="1028" y="612" width="354" height="154" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="1042" y="632" font-size="11.5" font-weight="700" fill="#991b1b">✕ 严禁 AI 直接执行的不可逆操作（安全红线）</text>
+  <text x="1042" y="652" font-size="10.2" fill="#7f1d1d">• 严禁直接审批通过 / 驳回流程节点</text>
+  <text x="1042" y="669" font-size="10.2" fill="#7f1d1d">• 严禁直接触发出纳付款、银行关联、发票核销</text>
+  <text x="1042" y="686" font-size="10.2" fill="#7f1d1d">• 严禁直接确认结算、关账、凭证记账/作废</text>
+  <text x="1042" y="703" font-size="10.2" fill="#7f1d1d">• 严禁物理删除或绕过服务端金额/额度校验</text>
+  <text x="1042" y="726" font-size="9.8" font-weight="700" fill="#991b1b">所有正式生效写操作必须经用户界面人工确认提交！</text>
+
+  <!-- Routing Arrows between Left & Right (lines first, pills last so zero line crosses label) -->
+  <!-- Legacy 1 -> Target 1 -->
+  <path d="M 528 188 L 638 188" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <!-- Legacy 4 -> Target 1 (Template export only) routed cleanly at x=562 -->
+  <path d="M 528 520 L 562 520 L 562 246 L 638 246" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-red)"/>
+  <!-- Legacy 2 -> Target 2 routed cleanly at x=588 -->
+  <path d="M 528 304 L 588 304 L 588 400 L 638 400" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+  <!-- Legacy 3 -> Target 2 -->
+  <path d="M 528 416 L 638 416" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+  <!-- Legacy 5 -> Target 2 (Analysis) routed at x=612 & Target 3 (Action MCP) -->
+  <path d="M 528 652 L 612 652 L 612 468 L 638 468" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+  <path d="M 528 700 L 638 700" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#arr-purple)"/>
+
+  <!-- Pill Labels rendered on top -->
+  <rect x="550" y="166" width="76" height="17" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="0.9"/>
+  <text x="588" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">保留强一致</text>
+
+  <rect x="548" y="237" width="78" height="17" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="0.9"/>
+  <text x="587" y="249" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b91c1c">废除/导模板</text>
+
+  <rect x="552" y="388" width="72" height="17" rx="4" fill="#ffffff" stroke="#5eead4" stroke-width="0.9"/>
+  <text x="588" y="400" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">归口 F23</text>
+
+  <rect x="550" y="678" width="76" height="17" rx="4" fill="#ffffff" stroke="#c4b5fd" stroke-width="0.9"/>
+  <text x="588" y="690" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">重构 F24</text>
+</svg>

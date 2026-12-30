@@ -1,0 +1,194 @@
+<svg width="1360" height="840" viewBox="0 0 1360 840" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="840" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D13  客户 → 合同 → 项目点 → 空间摆位 → 实摆台账核心数据模型关系图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：p_customer · p_contract · p_project · p_project_role · p_position · p_project_green · a_back_green</text>
+
+  <!-- Row 1: Customer -> Contract -> Project -->
+  <!-- p_customer -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="100" width="275" height="175" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="30" y="100" width="275" height="32" rx="8" fill="#166534"/>
+    <text x="167" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">p_customer（客户主表）</text>
+    <text x="46" y="152" font-size="11.5" fill="#0f172a">PK: id · code (KH+10位流水)</text>
+    <text x="46" y="172" font-size="11.5" fill="#334155">• name / abbreviation / address</text>
+    <text x="46" y="191" font-size="11.5" fill="#334155">• contacts_name / phone / post</text>
+    <text x="46" y="210" font-size="11.5" fill="#334155">• source (1介绍/2投标/3其他)</text>
+    <text x="46" y="229" font-size="11.5" fill="#334155">• status ("1"正常 / "2"锁定)</text>
+    <text x="46" y="256" font-size="10.5" fill="#b91c1c">注：逻辑删除未强校验关联合同(TODO)</text>
+  </g>
+
+  <!-- p_contract -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="100" width="420" height="232" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect x="380" y="100" width="420" height="32" rx="8" fill="#1e3a8a"/>
+    <text x="590" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">p_contract（合同主表 · 支持主/续签/补充树）</text>
+    <text x="396" y="152" font-size="11.5" fill="#0f172a">PK: id · FK: customer_id · 自关联: parent_id(-1为主) / active_child</text>
+    <text x="396" y="172" font-size="11.5" fill="#334155">• type (1主合同/2续签/3补充) · status (-1作废/1草稿/2履行/3结束)</text>
+    <text x="396" y="191" font-size="11.5" fill="#334155">• signing_time / start_date / end_date（动态算11~14到期态）</text>
+    <text x="396" y="210" font-size="11.5" fill="#334155">• settlement_type (1实摆结算/2固定月额) · month_settlement_money</text>
+    <text x="396" y="229" font-size="11.5" fill="#334155">• verify_type (1自然月/2指定日) · settlement_period · discount_ratio</text>
+    <text x="396" y="248" font-size="11.5" fill="#334155">• invoice_type (1无需/2普票/3专票) · invoicing_tax_rate</text>
+    <text x="396" y="268" font-size="11.5" fill="#1d4ed8">• settlement_id / settlement_code（关联租金变动结算单）</text>
+    <text x="396" y="294" font-size="10.5" fill="#475569">续签子合同置 status=2 时，自动接管父合同 active_child 并结束旧子合同</text>
+    <text x="396" y="314" font-size="10.5" fill="#1e40af">子表：p_contract_dept（甲方部门） · p_contract_rentfee / log（调价）</text>
+  </g>
+
+  <!-- p_project -->
+  <g filter="url(#shadow)">
+    <rect x="875" y="100" width="455" height="232" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect x="875" y="100" width="455" height="32" rx="8" fill="#0f766e"/>
+    <text x="1102" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">p_project（项目点主表 · 业务核心聚合根）</text>
+    <text x="891" y="152" font-size="11.5" fill="#0f172a">PK: id · FK: contract_id · code (XM{yyyy}+10位流水) · name(全局唯一)</text>
+    <text x="891" y="172" font-size="11.5" fill="#334155">• type (1租摆 / 2节日摆放) · status (1正常 / 2已停用)</text>
+    <text x="891" y="191" font-size="11.5" fill="#334155">• customer_type (1央企/2国企/3私企/4政府/5其他)</text>
+    <text x="891" y="210" font-size="11.5" fill="#334155">• 团队冗余：manager_id / biz_user_id / supervisor_id / curing_director</text>
+    <text x="891" y="229" font-size="11.5" fill="#334155">• check_cycle（监管盘点周期：0不监管，1/2/3/6/12个月）</text>
+    <text x="891" y="248" font-size="11.5" fill="#334155">• building_number_rules / floor_rules（空间解析规则）</text>
+    <text x="891" y="268" font-size="11.5" fill="#0f766e">• 停用守卫：仅当 p_project_green 无 status&gt;0 实摆方可停用</text>
+    <text x="891" y="294" font-size="10.5" fill="#475569">附属配置：p_project_settlement_config（备品额度）· p_project_good_alias</text>
+    <text x="891" y="314" font-size="10.5" fill="#475569">（客户别名：摆位&gt;楼层&gt;楼号&gt;项目）· p_project_extra_green（额外绿植）</text>
+  </g>
+
+  <!-- Row 2 Left: p_customer_user & p_project_role -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="302" width="275" height="148" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="30" y="302" width="275" height="30" rx="8" fill="#475569"/>
+    <text x="167" y="322" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">p_customer_user（外链客户账号）</text>
+    <text x="46" y="350" font-size="11.5" fill="#0f172a">PK: id · FK: project_id（直绑项目点!）</text>
+    <text x="46" y="370" font-size="11.5" fill="#334155">• user_name(唯一) / password / phone</text>
+    <text x="46" y="389" font-size="11.5" fill="#334155">• status (0正常 / 1停用)</text>
+    <text x="46" y="408" font-size="11" fill="#0f766e">• 仅可看本项目实摆 + 发起换花</text>
+    <text x="46" y="427" font-size="10.5" fill="#475569">  (bizType=1, sourceType=2)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="30" y="476" width="275" height="230" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="30" y="476" width="275" height="30" rx="8" fill="#6d28d9"/>
+    <text x="167" y="496" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">p_project_role（项目职责权限）</text>
+    <text x="46" y="524" font-size="11.5" fill="#0f172a">FK: project_id · status (0正常/1停用)</text>
+    <text x="46" y="544" font-size="11.5" fill="#334155">• role_type: 1人 / 2岗位 / 3角色</text>
+    <text x="46" y="564" font-size="11.5" fill="#334155">• 四类必填角色（缺一不可保存）：</text>
+    <text x="46" y="582" font-size="11" fill="#5b21b6">  项目经理 · 业务经理 · 养护 · 监管经理</text>
+    <text x="46" y="602" font-size="11.5" fill="#334155">• 字段可见：view_rent / cost / real_green</text>
+    <text x="46" y="622" font-size="11.5" fill="#334155">• data_scope：0仅项目/1养护实摆/2全实摆</text>
+    <text x="46" y="646" font-size="10.5" fill="#6d28d9">• 保存回写 p_project 4 个负责人字段</text>
+    <text x="46" y="665" font-size="10.5" fill="#6d28d9">• 换监管指定人同步刷未执行盘点批次</text>
+    <text x="46" y="688" font-size="10.5" fill="#475569">主力数据过滤源：getProjectRoleSql()</text>
+  </g>
+
+  <!-- Row 2 Middle: Spatial Hierarchy -->
+  <g filter="url(#shadow)">
+    <rect x="345" y="388" width="295" height="318" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <rect x="345" y="388" width="295" height="32" rx="8" fill="#b45309"/>
+    <text x="492" y="409" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三级空间层级（楼号 → 楼层 → 摆位）</text>
+
+    <rect x="363" y="434" width="259" height="58" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+    <text x="492" y="454" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">① p_floor_number（楼号）</text>
+    <text x="492" y="473" text-anchor="middle" font-size="11" fill="#334155">project_id + building_code 项目内唯一</text>
+
+    <rect x="363" y="510" width="259" height="58" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+    <text x="492" y="530" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">② p_floor_layer（楼层）</text>
+    <text x="492" y="549" text-anchor="middle" font-size="11" fill="#334155">floor_name_full="{楼号}/{楼层}" 唯一</text>
+
+    <rect x="363" y="586" width="259" height="108" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+    <text x="492" y="606" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">③ p_position（摆位 · 养护与实摆挂载点）</text>
+    <text x="375" y="625" font-size="11" fill="#334155">• region_full="{楼号}/{楼层}/{摆位}" 唯一</text>
+    <text x="375" y="642" font-size="11" fill="#334155">• curing_user_id (养护人) · contract_dept_id</text>
+    <text x="375" y="659" font-size="11" fill="#334155">• status (0正常/1停用) · follow_type(1~3)</text>
+    <text x="375" y="678" font-size="10.5" fill="#b45309">停用/删强校验：无实摆且无[1..4]在途报花</text>
+  </g>
+
+  <!-- Row 2 Right: p_project_green + a_back_green -->
+  <g filter="url(#shadow)">
+    <rect x="680" y="388" width="650" height="318" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+    <rect x="680" y="388" width="650" height="32" rx="8" fill="#15803d"/>
+    <text x="1005" y="409" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">p_project_green（实摆台账树）与备份快照体系</text>
+
+    <!-- Left box: Main Placement Tree -->
+    <rect x="698" y="434" width="372" height="256" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="712" y="455" font-size="12.5" font-weight="700" fill="#14532d">p_project_green（父子自关联树）</text>
+    <text x="712" y="475" font-size="11" fill="#0f172a">FK: project_id · position_id · good_price_id · parent_id(-1根)</text>
+    <text x="712" y="495" font-size="11" fill="#334155">• green_type=1 单品：绿植为根(good_type=1) → 盆/架为1级子</text>
+    <text x="712" y="513" font-size="11" fill="#334155">• green_type=2 组合：虚拟根(挂套租金) → 绿植/公用盆架(1级)</text>
+    <text x="712" y="530" font-size="11" fill="#334155">  → 单株独立盆架(2级子节点)</text>
+    <text x="712" y="551" font-size="11" fill="#15803d" font-weight="700">• 业务锁计数（替代状态切换）：</text>
+    <text x="712" y="569" font-size="10.8" fill="#334155">  可用数 = total_number - (lock_change + lock_cut</text>
+    <text x="712" y="585" font-size="10.8" fill="#334155">          + lock_transfer + lock_bad)</text>
+    <text x="712" y="606" font-size="11" fill="#334155">• import_status：1待确认(导入草稿) → 2正式生效</text>
+    <text x="712" y="624" font-size="11" fill="#334155">• status：1正常 · -1作废（新版减完直接物理删）</text>
+    <text x="712" y="644" font-size="11" fill="#334155">• pose_time 起租日（无止租日，止租在 item/sett 辅表）</text>
+    <text x="712" y="666" font-size="10.5" fill="#166534">• 租金 rent / 成本 cost（加花合并按加权平均重算 cost）</text>
+
+    <!-- Right box: Backup & Aux Tables -->
+    <rect x="1086" y="434" width="228" height="122" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="1200" y="455" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">a_back_green（日备份快照）</text>
+    <text x="1098" y="476" font-size="11" fill="#334155">• 每日 03:00 定时全量备份</text>
+    <text x="1098" y="494" font-size="11" fill="#334155">• back_time = 昨日 23:59:59</text>
+    <text x="1098" y="512" font-size="11" fill="#0f766e">• 用途：历史实摆查询、合同</text>
+    <text x="1098" y="529" font-size="11" fill="#0f766e">  调价前后对比、对账在摆单</text>
+    <text x="1098" y="546" font-size="10.5" fill="#64748b">  (已取代注释掉的月末备份)</text>
+
+    <rect x="1086" y="568" width="228" height="122" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="1200" y="589" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">实摆辅表与外部参照</text>
+    <text x="1098" y="610" font-size="11" fill="#334155">• p_project_green_sett：结算周期</text>
+    <text x="1098" y="628" font-size="11" fill="#334155">• p_project_green_item：逐盆明细</text>
+    <text x="1098" y="646" font-size="11" fill="#64748b">  (导入时插入代码已注释)</text>
+    <text x="1098" y="666" font-size="11" fill="#1d4ed8">• 引用 b_goods_price.id (SKU)</text>
+    <text x="1098" y="682" font-size="10.5" fill="#475569">  (租金独存于实摆，不在商品库)</text>
+  </g>
+
+  <!-- Connectors -->
+  <!-- Customer -> Contract (1:N) -->
+  <path d="M 305 188 L 378 188" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="341" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">1 : N</text>
+
+  <!-- Contract -> Project (1:N) -->
+  <path d="M 800 188 L 873 188" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="836" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">1 : N</text>
+
+  <!-- Project -> Spatial -->
+  <path d="M 940 332 L 940 364 L 492 364 L 492 386" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="668" y="354" width="96" height="19" rx="4" fill="#ffffff"/>
+  <text x="716" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">1 : N 空间结构</text>
+
+  <!-- Project -> Placement -->
+  <path d="M 1030 332 L 1030 386" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="1070" y="366" font-size="11" fill="#15803d">1 : N 实摆</text>
+
+  <!-- Project -> CustomerUser & ProjectRole (routed cleanly via y=346 & x=322) -->
+  <path d="M 875 316 L 838 316 L 838 346 L 322 346 L 322 376 L 307 376" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M 322 376 L 322 570 L 307 570" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- FloorNumber -> FloorLayer -> Position -->
+  <path d="M 492 492 L 492 508" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 492 568 L 492 584" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Position -> ProjectGreen -->
+  <path d="M 622 640 L 696 640" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="659" y="632" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">1 : N</text>
+
+  <!-- Footer -->
+  <rect x="20" y="726" width="1320" height="94" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="750" font-size="12.5" font-weight="700" fill="#0f172a">实摆导入与合并核心规则摘要（ProjectGreenImportServiceImpl / ProjectGreenNewServiceImpl）：</text>
+  <text x="40" y="772" font-size="11.5" fill="#334155">1. Excel 导入（29列，第3行起）前置全量校验商品库 SKU 存在性，自动补建楼号/楼层/摆位/合同部门；组合凭“编码+成本价为空行”识别主行；导入后处于 import_status=1，需人工确认生效置 2。</text>
+  <text x="40" y="793" font-size="11.5" fill="#334155">2. 加花合并判定：同摆位下父子树各层“层级_goodPriceId_4位租金”签名集合与单组数完全一致时，直接累加 total_number 并按加权平均公式重算 cost，否则新建一棵实摆树。</text>
+  <text x="40" y="812" font-size="11.5" fill="#b45309">3. 新系统重构注意（F10）：老实摆主表缺止租日与标准化变动流水，每天靠全量拷贝 a_back_green 支撑历史查询；新系统 F10/S4 改用不可变实摆流水还原任意时点实摆。</text>
+</svg>

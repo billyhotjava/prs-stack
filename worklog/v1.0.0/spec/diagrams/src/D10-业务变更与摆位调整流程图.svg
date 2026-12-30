@@ -1,0 +1,145 @@
+<svg width="1360" height="720" viewBox="0 0 1360 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D10  业务变更单（4类变更）与摆位调整（移位/对调）流程图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：ChangeInfoServiceImpl（t_change_info）· PositionAdjustmentServiceImpl（p_position_adjustment）</text>
+
+  <!-- TOP PANEL: Business Change Order -->
+  <rect x="20" y="88" width="1320" height="314" rx="10" fill="#eff6ff" fill-opacity="0.5" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="20" y="88" width="1320" height="32" rx="10" fill="#1e3a8a"/>
+  <text x="40" y="109" font-size="13" font-weight="700" fill="#ffffff">一、业务变更单流程（t_change_info · 单号 BG+yyyyMM+4位 · 注：不含“变租金”且不直改实摆表）</text>
+
+  <!-- Step 1 -->
+  <g filter="url(#shadow)">
+    <rect x="42" y="146" width="215" height="126" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="149" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">1. 发起变更申请</text>
+    <text x="56" y="189" font-size="11" fill="#334155">• 状态初始 status = 1 (确认中)</text>
+    <text x="56" y="207" font-size="11" fill="#334155">• 按变更类型自动指派确认人</text>
+    <text x="56" y="225" font-size="11" fill="#15803d" font-weight="700">• 特例：发起人 == 确认人时</text>
+    <text x="56" y="242" font-size="11" fill="#15803d">  免审立即执行 confirm → 2</text>
+    <text x="56" y="260" font-size="10.5" fill="#b91c1c">• status=1 时允许作废(-1)</text>
+  </g>
+
+  <!-- Step 2: 4 Types Matrix -->
+  <g filter="url(#shadow)">
+    <rect x="302" y="136" width="535" height="246" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="569" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">2. 四类变更的前置校验与指定确认人</text>
+
+    <rect x="318" y="170" width="503" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="330" y="188" font-size="11.5" font-weight="700" fill="#5b21b6">① 销售金额变更 (change_type=1)</text>
+    <text x="330" y="205" font-size="10.8" fill="#334155">校验：售花单 status=4(待结算) · 确认人：售花负责人(curingUserId)</text>
+
+    <rect x="318" y="220" width="503" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="330" y="238" font-size="11.5" font-weight="700" fill="#0f766e">② 库房品种变更 (change_type=2)</text>
+    <text x="330" y="255" font-size="10.8" fill="#334155">校验：t_stock_info(status=0) 原品种库存 ≥ 变更数 · 确认人：KFJL 客服经理首位</text>
+
+    <rect x="318" y="270" width="503" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="330" y="288" font-size="11.5" font-weight="700" fill="#b45309">③ 库房成本变更 (change_type=3)</text>
+    <text x="330" y="305" font-size="10.8" fill="#334155">校验：t_stock_info 原库存 ≥ 变更数 · 确认人：KFJL 客服经理首位</text>
+
+    <rect x="318" y="320" width="503" height="48" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="330" y="338" font-size="11.5" font-weight="700" fill="#1d4ed8">④ 跨月起/减租日期变更 (change_type=4)</text>
+    <text x="330" y="356" font-size="10.8" fill="#334155">强校验：目标月份 ≠ finishTime 月份（同月禁止走变更单）· 确认人：业务经理</text>
+  </g>
+
+  <!-- Step 3: Confirm Writebacks -->
+  <g filter="url(#shadow)">
+    <rect x="884" y="136" width="434" height="246" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+    <text x="1101" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">3. 确认生效（status: 1 → 2）后的精确回写</text>
+
+    <text x="900" y="188" font-size="11.2" font-weight="700" fill="#5b21b6">① 销售金额：</text>
+    <text x="900" y="205" font-size="10.8" fill="#1e293b">更新销售台账 t_sale_account.receivable_amount = 变更后金额</text>
+
+    <text x="900" y="236" font-size="11.2" font-weight="700" fill="#0f766e">② 库房品种 / ③ 库房成本（先出后入置换）：</text>
+    <text x="900" y="253" font-size="10.8" fill="#1e293b">• 建出库单(type=9/10, status=5) 调 stockOut 扣旧库存</text>
+    <text x="900" y="269" font-size="10.8" fill="#1e293b">• 建入库单(type=6/7, status=2) 调 inStockInfo 按新单价入库</text>
+
+    <text x="900" y="302" font-size="11.2" font-weight="700" fill="#1d4ed8">④ 跨月起/减租日：</text>
+    <text x="900" y="319" font-size="10.8" fill="#1e293b">直接更新 t_flower_biz_info.start_lease_time = 新起止租日</text>
+
+    <text x="900" y="352" font-size="10.5" fill="#166534">打印模板：40(销售) / 41(品种) / 42(成本) / 43(租期) 对应 change-*.docx</text>
+    <text x="900" y="369" font-size="10.5" fill="#b45309">注：租金修改不走本表，分别走复核前改租、调花(6)与合同调价(ContractRentFee)</text>
+  </g>
+
+  <path d="M 257 209 L 300 209" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 837 259 L 882 259" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- BOTTOM PANEL: Position Adjustment -->
+  <rect x="20" y="420" width="1320" height="280" rx="10" fill="#f0fdf4" fill-opacity="0.55" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="20" y="420" width="1320" height="32" rx="10" fill="#0f766e"/>
+  <text x="40" y="441" font-size="13" font-weight="700" fill="#ffffff">二、摆位调整流程（p_position_adjustment · 单号 摆调+yyyyMM+4位 · 1摆位调整 / 2植物对调 / 3盆架对调）</text>
+
+  <!-- Node B1 -->
+  <g filter="url(#shadow)">
+    <rect x="42" y="476" width="265" height="126" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="174" y="498" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">1. 发起摆位调整 &amp; 前置校验</text>
+    <text x="56" y="519" font-size="11" fill="#334155">• 不可同摆位调整 (oldPos ≠ newPos)</text>
+    <text x="56" y="537" font-size="11" fill="#334155">• 调整组数 ≤ 实摆可用数 useNumber</text>
+    <text x="56" y="555" font-size="11" fill="#b91c1c">• 强校验：新旧摆位均须配养护人，</text>
+    <text x="56" y="572" font-size="11" fill="#b91c1c">  且全单必须归属同一养护人！</text>
+    <text x="56" y="591" font-size="10.5" fill="#64748b">• 草稿 status=10 · 作废 status=-1</text>
+  </g>
+
+  <!-- Diamond: Initiator == CuringUser? -->
+  <g filter="url(#shadow)">
+    <polygon points="445,484 555,539 445,594 335,539" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="445" y="534" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">发起人 ==</text>
+    <text x="445" y="552" text-anchor="middle" font-size="11.5" fill="#92400e">摆位养护人?</text>
+  </g>
+
+  <!-- Branch Yes: Direct update -->
+  <g filter="url(#shadow)">
+    <rect x="615" y="468" width="320" height="84" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+    <text x="775" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">是（养护人本人发起）：即刻生效</text>
+    <text x="630" y="510" font-size="11" fill="#1e293b">• 直接置 status = 1（已结束），无需确认</text>
+    <text x="630" y="528" font-size="11" fill="#15803d">• 立即扣旧摆位实摆(cutProjectGreenData 4/5)</text>
+    <text x="630" y="544" font-size="11" fill="#15803d">  并在新摆位新增/合并实摆(addProjectGreenData)</text>
+  </g>
+
+  <!-- Branch No: Lock + Wait Curing Confirm -->
+  <g filter="url(#shadow)">
+    <rect x="615" y="572" width="320" height="106" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="775" y="594" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">否（项目经理等发起）：锁实摆待确认</text>
+    <text x="630" y="614" font-size="11" fill="#334155">1. 主单置 status = 0（待养护确认）</text>
+    <text x="630" y="632" font-size="11" fill="#b45309">2. 对原实摆(含子节点)加锁类型 5 (lock_adjustment)</text>
+    <text x="630" y="650" font-size="11" fill="#334155">3. 养护人在 APP/PC 调 curingConfirm(id)</text>
+    <text x="630" y="668" font-size="10.5" fill="#15803d">   → 扣旧实摆并释放锁 5 + 新摆位增实摆 → status=1</text>
+  </g>
+
+  <!-- End Box -->
+  <g filter="url(#shadow)">
+    <rect x="985" y="510" width="330" height="122" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <rect x="985" y="510" width="330" height="32" rx="8" fill="#15803d"/>
+    <text x="1150" y="531" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">调整完成（status = 1）与关联产出</text>
+    <text x="1000" y="562" font-size="11" fill="#1e293b">• 类型 1 摆位调整：整组绿植/组合移至新摆位</text>
+    <text x="1000" y="581" font-size="11" fill="#1e293b">• 类型 2/3 对调：两个摆位互换植物或盆架</text>
+    <text x="1000" y="600" font-size="11" fill="#0f766e">• 支持关联任务单记入 TaskLog 执行日志</text>
+    <text x="1000" y="619" font-size="11" fill="#475569">• 支持打印摆位调整单（position-adjus.docx）</text>
+  </g>
+
+  <!-- Bottom Arrows -->
+  <path d="M 307 539 L 333 539" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 555 539 L 585 539 L 585 510 L 613 510" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="580" y="502" font-size="10.5" font-weight="700" fill="#15803d">是</text>
+  <path d="M 555 539 L 585 539 L 585 625 L 613 625" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="580" y="618" font-size="10.5" font-weight="700" fill="#b45309">否</text>
+  <path d="M 935 510 L 960 510 L 960 560 L 983 560" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 935 625 L 960 625 L 960 585 L 983 585" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+</svg>

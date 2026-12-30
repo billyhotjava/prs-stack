@@ -1,0 +1,207 @@
+<svg width="1360" height="780" viewBox="0 0 1360 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D08  9 类报花单据（换/加/减/调/坏账/售花/内购/备品/加盆架）差异流程对比矩阵图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：t_flower_biz_info.biz_type (1,2,3,4,6,7,8,10,11) · 注：明细 biz_type 4=调减 / 5=调加（与源码注释相反）</text>
+
+  <!-- Column Headers -->
+  <g transform="translate(20, 88)">
+    <rect x="0" y="0" width="150" height="36" rx="6" fill="#1e293b"/>
+    <text x="75" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">单据类型 / 前缀</text>
+
+    <rect x="158" y="0" width="228" height="36" rx="6" fill="#0f766e"/>
+    <text x="272" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">审批与确认机制</text>
+
+    <rect x="394" y="0" width="180" height="36" rx="6" fill="#b45309"/>
+    <text x="484" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">实摆锁定类型</text>
+
+    <rect x="582" y="0" width="248" height="36" rx="6" fill="#1d4ed8"/>
+    <text x="706" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">备货 / 回收履约路径</text>
+
+    <rect x="838" y="0" width="278" height="36" rx="6" fill="#15803d"/>
+    <text x="977" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">复核落账实摆与租金/应收</text>
+
+    <rect x="1124" y="0" width="196" height="36" rx="6" fill="#6d28d9"/>
+    <text x="1222" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">终态与特殊约束</text>
+  </g>
+
+  <!-- Row 1: 换花 (1) -->
+  <g transform="translate(20, 132)">
+    <rect x="0" y="0" width="1320" height="62" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="6" y="8" width="138" height="46" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="75" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">1. 换花（换）</text>
+    <text x="75" y="45" text-anchor="middle" font-size="10.5" fill="#166534">正常/建议/强制换花</text>
+    <text x="166" y="28" font-size="11.5" font-weight="700" fill="#15803d">免审批（提交直达 status=2）</text>
+    <text x="166" y="46" font-size="10.5" fill="#475569">examineUserId = 发起人</text>
+    <text x="402" y="28" font-size="11" font-weight="700" fill="#b45309">锁类型 1</text>
+    <text x="402" y="46" font-size="10.5" fill="#334155">lock_change_number</text>
+    <text x="590" y="28" font-size="11" fill="#1e3a8a">进准备池 → 采购/出库 → 配送接收</text>
+    <text x="590" y="46" font-size="10.5" fill="#475569">支持提交后缓养库直出；不触发回收</text>
+    <text x="846" y="28" font-size="11" fill="#14532d">仅更新实摆 last_cost 并解锁</text>
+    <text x="846" y="46" font-size="10.5" fill="#475569">不影响实摆数量与月租金</text>
+    <text x="1132" y="28" font-size="11" font-weight="700" fill="#5b21b6">复核完结 → 5</text>
+    <text x="1132" y="46" font-size="10.5" fill="#475569">支持外链客户发起</text>
+  </g>
+
+  <!-- Row 2: 加花 (2) -->
+  <g transform="translate(20, 200)">
+    <rect x="0" y="0" width="1320" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="6" y="8" width="138" height="46" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="75" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">2. 加花（加）</text>
+    <text x="75" y="45" text-anchor="middle" font-size="10.5" fill="#166534">单株/组合/导入</text>
+    <text x="166" y="28" font-size="11.5" fill="#0f766e">项目/业务经理 rentConfirm 确认租金</text>
+    <text x="166" y="46" font-size="10.5" fill="#475569">经理本人发起免审直达 2(必填租金)</text>
+    <text x="402" y="36" font-size="11" fill="#64748b">不锁实摆（新增物）</text>
+    <text x="590" y="28" font-size="11" fill="#1e3a8a">进准备池 → 采购/出库 → 配送接收</text>
+    <text x="590" y="46" font-size="10.5" fill="#475569">支持引用项目绿植 &amp; Excel 导入</text>
+    <text x="846" y="28" font-size="11" font-weight="700" fill="#15803d">新增/合并实摆树(pose_time=起租)</text>
+    <text x="846" y="46" font-size="10.5" fill="#475569">按 start_lease_time 计月度增租</text>
+    <text x="1132" y="28" font-size="11" font-weight="700" fill="#5b21b6">复核完结 → 5</text>
+    <text x="1132" y="46" font-size="10.5" fill="#475569">生成逐盆占位明细</text>
+  </g>
+
+  <!-- Row 3: 减花 (3) -->
+  <g transform="translate(20, 268)">
+    <rect x="0" y="0" width="1320" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="6" y="10" width="138" height="48" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="75" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">3. 减花（减）</text>
+    <text x="75" y="48" text-anchor="middle" font-size="10.5" fill="#b91c1c">plant_number 存负数</text>
+    <text x="166" y="26" font-size="11.2" font-weight="700" fill="#9a3412">双阶段：养护填去处 + 经理审核</text>
+    <text x="166" y="43" font-size="10.5" fill="#475569">cut_confirm_status: 1→2；若报损+留</text>
+    <text x="166" y="57" font-size="10.5" fill="#475569">用=0(全回库)自动短路完成去处确认</text>
+    <text x="402" y="30" font-size="11" font-weight="700" fill="#b45309">锁类型 2</text>
+    <text x="402" y="48" font-size="10.5" fill="#334155">lock_cut_number</text>
+    <text x="590" y="26" font-size="11" fill="#1e3a8a">不进准备池；status=2 触发自动回库</text>
+    <text x="590" y="43" font-size="10.5" fill="#475569">AutoReceipt 自动入项目缓养库→3</text>
+    <text x="590" y="57" font-size="10.5" fill="#b45309">(旧链路走 RecoveryInfo 人工回收)</text>
+    <text x="846" y="30" font-size="11" font-weight="700" fill="#b91c1c">扣减实摆并解锁(全减删实摆树)</text>
+    <text x="846" y="48" font-size="10.5" fill="#475569">按 start_lease_time 计月度减租</text>
+    <text x="1132" y="28" font-size="11" font-weight="700" fill="#5b21b6">现行复核完结 → 5</text>
+    <text x="1132" y="48" font-size="10.5" fill="#b45309">(旧回收代码残留写 4)</text>
+  </g>
+
+  <!-- Row 4: 调花 (4) -->
+  <g transform="translate(20, 342)">
+    <rect x="0" y="0" width="1320" height="76" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="6" y="10" width="138" height="56" rx="5" fill="#fef3c7" stroke="#d97706"/>
+    <text x="75" y="29" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">4. 调花（调）</text>
+    <text x="75" y="46" text-anchor="middle" font-size="10.5" fill="#92400e">仅同项目内(6子类)</text>
+    <text x="75" y="60" text-anchor="middle" font-size="10" fill="#b45309">明细:4调减 / 5调加</text>
+    <text x="166" y="26" font-size="11.2" font-weight="700" fill="#9a3412">双阶段同减花（去处 + 经理审核）</text>
+    <text x="166" y="44" font-size="10.5" fill="#475569">特例：transferType=6(调租金)由经理</text>
+    <text x="166" y="60" font-size="10.5" fill="#15803d">发起直接 status=3 并即刻复核→5</text>
+    <text x="402" y="30" font-size="11" font-weight="700" fill="#b45309">锁类型 3(仅调减)</text>
+    <text x="402" y="48" font-size="10.5" fill="#334155">lock_transfer_number</text>
+    <text x="402" y="63" font-size="10" fill="#64748b">(父子节点均锁)</text>
+    <text x="590" y="26" font-size="11" fill="#1e3a8a">双轨并行：调加(5)且增量&gt;0进准备池</text>
+    <text x="590" y="44" font-size="11" fill="#1e3a8a">调减(4)且回库&gt;0自动入缓养库</text>
+    <text x="590" y="60" font-size="10.5" fill="#475569">沿用旧物不采购，直接继承加权成本</text>
+    <text x="846" y="28" font-size="11" font-weight="700" fill="#14532d">按 old_green_id 组先扣旧再增新</text>
+    <text x="846" y="46" font-size="10.5" fill="#475569">月租净额 = 调加(5) − 调减(4)</text>
+    <text x="846" y="62" font-size="10.5" fill="#475569">已替代“加/减盆架”独立单据</text>
+    <text x="1132" y="28" font-size="11" font-weight="700" fill="#5b21b6">复核完结 → 5</text>
+    <text x="1132" y="48" font-size="10.5" fill="#475569">6类:盆架/加减盆架/</text>
+    <text x="1132" y="62" font-size="10.5" fill="#475569">绿植/调花/调租金</text>
+  </g>
+
+  <!-- Row 5: 坏账 (6) -->
+  <g transform="translate(20, 424)">
+    <rect x="0" y="0" width="1320" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="6" y="7" width="138" height="44" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="75" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">6. 坏账（坏）</text>
+    <text x="75" y="43" text-anchor="middle" font-size="10.5" fill="#b91c1c">1公司付费/2客户付费</text>
+    <text x="166" y="26" font-size="11.2" fill="#0f766e">项目/业务经理 applyAdopt 审批</text>
+    <text x="166" y="44" font-size="10.5" fill="#475569">经理本人发起免审直达 2</text>
+    <text x="402" y="26" font-size="11" font-weight="700" fill="#b45309">锁类型 4</text>
+    <text x="402" y="44" font-size="10.5" fill="#334155">lock_bad_number</text>
+    <text x="590" y="26" font-size="11" fill="#1e3a8a">进准备池 → 采购/出库 → 配送接收</text>
+    <text x="590" y="44" font-size="10.5" fill="#475569">支持客户/经理电子签字(saveSignData)</text>
+    <text x="846" y="26" font-size="11" fill="#14532d">更新实摆 last_cost 并解锁</text>
+    <text x="846" y="44" font-size="10.5" fill="#475569">客户付费计入坏账应收/结算</text>
+    <text x="1132" y="26" font-size="11" font-weight="700" fill="#5b21b6">复核完结 → 5</text>
+    <text x="1132" y="44" font-size="10.5" fill="#475569">有客户确认打印单</text>
+  </g>
+
+  <!-- Row 6: 售花 (7) -->
+  <g transform="translate(20, 488)">
+    <rect x="0" y="0" width="1320" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="6" y="8" width="138" height="46" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="75" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">7. 售花（售）</text>
+    <text x="75" y="45" text-anchor="middle" font-size="10.5" fill="#6d28d9">个人/单结/摊入租摆</text>
+    <text x="166" y="28" font-size="11.2" fill="#0f766e">销售负责人(curingUserId)审并可改价</text>
+    <text x="166" y="46" font-size="10.5" fill="#475569">本人即负责人直达 2；非库管须绑任务</text>
+    <text x="402" y="36" font-size="11" fill="#64748b">不锁实摆</text>
+    <text x="590" y="28" font-size="11" fill="#1e3a8a">进准备池 → 采购/出库 → 配送接收</text>
+    <text x="590" y="46" font-size="10.5" fill="#475569">支持任务单直通生成 status=3</text>
+    <text x="846" y="28" font-size="11" font-weight="700" fill="#6d28d9">不改实摆；复核生成 SaleAccount</text>
+    <text x="846" y="46" font-size="10.5" fill="#475569">结算凭证应收单独分流至销售收入</text>
+    <text x="1132" y="28" font-size="11" font-weight="700" fill="#b91c1c">复核→4(待结算)</text>
+    <text x="1132" y="46" font-size="10.5" fill="#15803d">全额回款后 → 5</text>
+  </g>
+
+  <!-- Row 7: 内购 (8) -->
+  <g transform="translate(20, 556)">
+    <rect x="0" y="0" width="1320" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="6" y="7" width="138" height="44" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="75" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">8. 内购（内）</text>
+    <text x="75" y="43" text-anchor="middle" font-size="10.5" fill="#0369a1">旧注“赠花”</text>
+    <text x="166" y="26" font-size="11.2" fill="#0f766e">内购负责人(curingUserId)审</text>
+    <text x="166" y="44" font-size="10.5" fill="#b91c1c">强约束：必须关联任务单 taskItemId</text>
+    <text x="402" y="34" font-size="11" fill="#64748b">不锁实摆</text>
+    <text x="590" y="26" font-size="11" fill="#1e3a8a">进准备池 → 采购/出库 → 配送接收</text>
+    <text x="590" y="44" font-size="10.5" fill="#475569">不触发回收</text>
+    <text x="846" y="26" font-size="11" fill="#14532d">不改实摆与租金；仅归集成本与费用</text>
+    <text x="846" y="44" font-size="10.5" fill="#475569">custom_hide=2 时详情/打印自动脱敏</text>
+    <text x="1132" y="26" font-size="11" font-weight="700" fill="#5b21b6">复核完结 → 5</text>
+    <text x="1132" y="44" font-size="10.5" fill="#475569">归集至任务总成本</text>
+  </g>
+
+  <!-- Row 8: 备品 (10) -->
+  <g transform="translate(20, 620)">
+    <rect x="0" y="0" width="1320" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="6" y="7" width="138" height="44" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="75" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">10. 备品（备）</text>
+    <text x="75" y="43" text-anchor="middle" font-size="10.5" fill="#0369a1">养护辅料耗材</text>
+    <text x="166" y="26" font-size="11.2" font-weight="700" fill="#15803d">免审批（提交直达 status=2）</text>
+    <text x="166" y="44" font-size="10.5" fill="#475569">curingUserId = 当前登录人</text>
+    <text x="402" y="34" font-size="11" fill="#64748b">不锁实摆</text>
+    <text x="590" y="26" font-size="11" fill="#1e3a8a">进准备池 → 采购/出库 → 配送接收</text>
+    <text x="590" y="44" font-size="10.5" fill="#475569">支持未分配数部分退回(flowerItemBack)</text>
+    <text x="846" y="26" font-size="11" fill="#14532d">不改实摆与租金；扣减年度备品预算</text>
+    <text x="846" y="44" font-size="10.5" fill="#475569">参考 ProjectSettlementConfig 年额</text>
+    <text x="1132" y="26" font-size="11" font-weight="700" fill="#5b21b6">复核完结 → 5</text>
+    <text x="1132" y="44" font-size="10.5" fill="#475569">草稿同时落明细表</text>
+  </g>
+
+  <!-- Row 9: 加盆架 (11) Legacy -->
+  <g transform="translate(20, 684)">
+    <rect x="0" y="0" width="1320" height="58" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5,3"/>
+    <rect x="6" y="7" width="138" height="44" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="75" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">11. 加盆架(遗留)</text>
+    <text x="75" y="43" text-anchor="middle" font-size="10.5" fill="#64748b">12 减盆架为空壳</text>
+    <text x="166" y="26" font-size="11" fill="#475569">旧接口 applyAddBasket (1通过/21驳回)</text>
+    <text x="166" y="44" font-size="10.5" fill="#64748b">未接入新版统一审核与复核链路</text>
+    <text x="402" y="26" font-size="10.8" fill="#64748b">锁旧明细表</text>
+    <text x="402" y="44" font-size="10.5" fill="#64748b">project_green_item</text>
+    <text x="590" y="26" font-size="11" fill="#475569">未接入新准备池(PlantItemMapper不含11)</text>
+    <text x="590" y="44" font-size="10.5" fill="#b45309">仅旧 DistributionSreviceImpl 残留</text>
+    <text x="846" y="26" font-size="11" fill="#b91c1c">实摆回写方法已注释停用</text>
+    <text x="846" y="44" font-size="10.5" fill="#475569">现行统一由调花 transferType=2/3 替代</text>
+    <text x="1132" y="26" font-size="11" font-weight="700" fill="#475569">建议新系统合并</text>
+    <text x="1132" y="44" font-size="10.5" fill="#64748b">不独立建单据类型</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="24" y="764" font-size="11" fill="#475569">注：biz_type=5 不存在主表（仅明细调加）；biz_type=9 不存在；biz_type=20(调拨)/21(报损)/22(自采) 仅用于统一作废回退、日志与额外费用表分类。</text>
+</svg>

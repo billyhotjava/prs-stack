@@ -1,0 +1,208 @@
+<svg width="1360" height="780" viewBox="0 0 1360 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1320" height="58" rx="10" fill="#0f3d2e"/>
+  <text x="42" y="42" font-size="19" font-weight="700" fill="#ffffff">图 D05  8 类 Flowable 审批路由拓扑与双轨审批边界图</text>
+  <text x="42" y="62" font-size="12" fill="#bbf7d0">源码溯源：FlowKeyProperties · PublicMethod.startFlow/startLeaveFlow · rs_cloud_flowable BPMN · commit f7a81a22</text>
+
+  <!-- Track 1: 4 BPMN Flow Families (covering all 8 bizTypes) -->
+  <!-- Family 1: Expense (1, 6, 7) -->
+  <rect x="20" y="88" width="1320" height="128" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="20" y="88" width="165" height="128" rx="8" fill="#1e3a8a"/>
+  <text x="102" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">一、报销审批流</text>
+  <text x="102" y="152" text-anchor="middle" font-size="11" fill="#bfdbfe">bizType = 1 / 6 / 7</text>
+  <text x="102" y="170" text-anchor="middle" font-size="10.5" fill="#93c5fd">日常(2)·采购(1)·结算(3)</text>
+  <text x="102" y="188" text-anchor="middle" font-size="10" fill="#dbeafe">f_expense_account_info</text>
+
+  <g transform="translate(200, 106)">
+    <rect x="0" y="14" width="115" height="54" rx="6" fill="#ffffff" stroke="#2563eb"/>
+    <text x="57" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">sqfq 发起</text>
+    <text x="57" y="54" text-anchor="middle" font-size="10" fill="#475569">自动完成首节点</text>
+
+    <rect x="142" y="14" width="142" height="54" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="213" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">lead==0 → bmfzr</text>
+    <text x="213" y="50" text-anchor="middle" font-size="10" fill="#78350f">部门经理(lead=1跳过)</text>
+    <text x="213" y="63" text-anchor="middle" font-size="9.5" fill="#b45309">日常含 businessLine(1/2)</text>
+
+    <rect x="310" y="14" width="118" height="54" rx="6" fill="#ffffff" stroke="#2563eb"/>
+    <text x="369" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">财务经理审批</text>
+    <text x="369" y="54" text-anchor="middle" font-size="10" fill="#475569">FIN_ROLE</text>
+
+    <rect x="454" y="14" width="110" height="54" rx="6" fill="#ffffff" stroke="#2563eb"/>
+    <text x="509" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">总经理审批</text>
+    <text x="509" y="54" text-anchor="middle" font-size="10" fill="#475569">LEAD_ROLE</text>
+
+    <rect x="590" y="14" width="168" height="54" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="674" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">yf_pay 出纳付款</text>
+    <text x="674" y="50" text-anchor="middle" font-size="10" fill="#166534">CN_ROLE · 回调 status=2</text>
+    <text x="674" y="63" text-anchor="middle" font-size="9.5" fill="#15803d">生支付单/凭证/对冲发票</text>
+
+    <rect x="786" y="14" width="180" height="54" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="876" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">发票网关 → tgfp</text>
+    <text x="876" y="50" text-anchor="middle" font-size="10" fill="#78350f">有票未提供→status=9</text>
+    <text x="876" y="63" text-anchor="middle" font-size="9.5" fill="#b45309">发起人/采购员补票</text>
+
+    <rect x="992" y="20" width="124" height="42" rx="21" fill="#15803d"/>
+    <text x="1054" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">结束 (status=3)</text>
+
+    <path d="M 115 41 L 140 41" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 284 41 L 308 41" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 428 41 L 452 41" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 564 41 L 588 41" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 758 41 L 784 41" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 966 41 L 990 41" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <text x="0" y="96" font-size="10.5" fill="#1e40af">注：无金额阈值网关；采购报销提交前校验不超可报销额度(扣在途单)；采购报销新单走 bizType=7(结算报销同7且初始status=2)，历史单走6，回调已统一兼容。</text>
+  </g>
+
+  <!-- Family 2: Advance (2, 3, 4) -->
+  <rect x="20" y="226" width="1320" height="148" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <rect x="20" y="226" width="165" height="148" rx="8" fill="#6d28d9"/>
+  <text x="102" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">二、预支与冲抵流</text>
+  <text x="102" y="296" text-anchor="middle" font-size="11" fill="#ddd6fe">bizType = 2 / 3 / 4</text>
+  <text x="102" y="314" text-anchor="middle" font-size="10.5" fill="#ede9fe">工资(1)·任务(2)·备用金(3)</text>
+  <text x="102" y="332" text-anchor="middle" font-size="10" fill="#e9d5ff">f_advance_info (共用模型)</text>
+
+  <g transform="translate(200, 238)">
+    <rect x="0" y="32" width="160" height="58" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+    <text x="80" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">发起→部门→财务→总经</text>
+    <text x="80" y="72" text-anchor="middle" font-size="10" fill="#475569">status=2(lead=1跳部门)</text>
+
+    <rect x="184" y="32" width="126" height="58" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="247" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">yf_pay 付款</text>
+    <text x="247" y="72" text-anchor="middle" font-size="10" fill="#166534">CN_ROLE · status=3</text>
+
+    <rect x="334" y="32" width="142" height="58" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="405" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">yf_dk 发起人冲抵</text>
+    <text x="405" y="68" text-anchor="middle" font-size="10" fill="#78350f">status=4 · 算 deduct</text>
+    <text x="405" y="82" text-anchor="middle" font-size="9.5" fill="#b45309">(预支额 ≥ 冲抵额?)</text>
+
+    <!-- Upper branch: deduct = true -->
+    <rect x="518" y="4" width="248" height="48" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="642" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">未超额(deduct=true) → cn_qr 出纳确认</text>
+    <text x="642" y="41" text-anchor="middle" font-size="10" fill="#334155">CN_ROLE · status=7 · 差额挂账凭证</text>
+
+    <!-- Lower branch: deduct = false -->
+    <rect x="518" y="66" width="380" height="54" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="708" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">超额(deduct=false) → cz_sp总经(5) → 财务超额 → dk_fk会计二次付款(6)</text>
+    <text x="708" y="105" text-anchor="middle" font-size="10" fill="#7f1d1d">LEAD_ROLE → FIN_ROLE → KJ(会计角色) 补付差额</text>
+
+    <rect x="930" y="32" width="186" height="58" rx="6" fill="#15803d"/>
+    <text x="1023" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">发票网关(tgfp=9) → 结束</text>
+    <text x="1023" y="74" text-anchor="middle" font-size="10.5" fill="#dcfce7">GlobalEvent 置 status=10</text>
+
+    <path d="M 160 61 L 182 61" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 310 61 L 332 61" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 476 50 L 496 50 L 496 28 L 516 28" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+    <path d="M 476 72 L 496 72 L 496 93 L 516 93" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 766 28 L 912 28 L 912 52 L 928 52" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+    <path d="M 898 93 L 912 93 L 912 70 L 928 70" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- Family 3: Leave (5) -->
+  <rect x="20" y="384" width="1320" height="148" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <rect x="20" y="384" width="165" height="148" rx="8" fill="#0f766e"/>
+  <text x="102" y="436" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三、请销假审批流</text>
+  <text x="102" y="456" text-anchor="middle" font-size="11" fill="#ccfbf1">bizType = 5</text>
+  <text x="102" y="474" text-anchor="middle" font-size="10.5" fill="#99f6e4">单次 ≤ 7 天</text>
+  <text x="102" y="492" text-anchor="middle" font-size="10" fill="#ccfbf1">u_leave_info</text>
+
+  <g transform="translate(200, 396)">
+    <rect x="0" y="36" width="135" height="54" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="67" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">判定 pm 变量</text>
+    <text x="67" y="75" text-anchor="middle" font-size="10" fill="#78350f">有在营项目角色?</text>
+
+    <!-- pm=0: Project Line -->
+    <rect x="172" y="4" width="546" height="56" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="184" y="23" font-size="11" font-weight="700" fill="#115e59">pm=0 项目线（按 pr 分流，支持多项目并行全员会签 MultiInstanceHandler）：</text>
+    <text x="184" y="42" font-size="9.6" fill="#334155">pr=0(业务经理)→总经 · pr=1(项目经理/监管)→所涉项目业务经理全员会签 · pr=2(养护)→所涉项目经理全员会签</text>
+
+    <!-- pm=1: Dept Line -->
+    <rect x="172" y="68" width="546" height="56" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="184" y="87" font-size="11" font-weight="700" fill="#115e59">pm=1 部门线（按 ur 分流，LeaveUserTaskListener 注入 approve_user_ids）：</text>
+    <text x="184" y="106" font-size="9.6" fill="#334155">ur=0(普通员工)→本部门负责人 · ur=1(客服部 deptId=119L 负责人)→副总(FZJL) · ur=2(其他部门负责人)→总经</text>
+
+    <rect x="748" y="34" width="178" height="58" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="837" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">qj_xj 申请人销假</text>
+    <text x="837" y="74" text-anchor="middle" font-size="10" fill="#1d4ed8">回调 status=2 · 重算实休天数</text>
+
+    <rect x="954" y="42" width="162" height="42" rx="21" fill="#15803d"/>
+    <text x="1035" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">已结束 (status=3)</text>
+
+    <path d="M 135 52 L 154 52 L 154 32 L 170 32" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 135 74 L 154 74 L 154 96 L 170 96" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 712 32 L 730 32 L 730 54 L 746 54" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+    <path d="M 712 96 L 730 96 L 730 72 L 746 72" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+    <path d="M 926 63 L 952 63" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- Family 4: Invoice (10) -->
+  <rect x="20" y="542" width="1320" height="86" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <rect x="20" y="542" width="165" height="86" rx="8" fill="#b45309"/>
+  <text x="102" y="576" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">四、开票申请流</text>
+  <text x="102" y="596" text-anchor="middle" font-size="11" fill="#fef3c7">bizType = 10</text>
+  <text x="102" y="613" text-anchor="middle" font-size="10" fill="#fde68a">a_invoice_info (无监听器)</text>
+
+  <g transform="translate(200, 558)">
+    <rect x="0" y="4" width="150" height="46" rx="6" fill="#ffffff" stroke="#d97706"/>
+    <text x="75" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">sqfq 发起开票</text>
+    <text x="75" y="41" text-anchor="middle" font-size="10" fill="#475569">status = 1 (审批中)</text>
+
+    <rect x="184" y="4" width="215" height="46" rx="6" fill="#ffffff" stroke="#d97706"/>
+    <text x="291" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">财务审批 (CN/KJ/FIN)</text>
+    <text x="291" y="41" text-anchor="middle" font-size="10" fill="#475569">业务侧直置 status = 2 (待开票)</text>
+
+    <rect x="433" y="4" width="235" height="46" rx="6" fill="#ffffff" stroke="#d97706"/>
+    <text x="550" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">财务开票 (CN/KJ)</text>
+    <text x="550" y="41" text-anchor="middle" font-size="10" fill="#475569">写 a_invoice_record · status = 3</text>
+
+    <rect x="702" y="4" width="235" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="819" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">qrlqfp 发起人确认领票</text>
+    <text x="819" y="41" text-anchor="middle" font-size="10" fill="#166534">更新月账单→4 · 开票单 status=4</text>
+
+    <rect x="970" y="7" width="146" height="40" rx="20" fill="#15803d"/>
+    <text x="1043" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">回款核销后 → 10</text>
+
+    <path d="M 150 27 L 182 27" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 399 27 L 431 27" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 668 27 L 700 27" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 937 27 L 968 27" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  </g>
+
+  <!-- Track 2: Non-Flowable Single-Table Approvals -->
+  <rect x="20" y="644" width="1320" height="116" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="40" y="668" font-size="13" font-weight="700" fill="#0f172a">五、不走 Flowable 引擎的单表 status 审批业务（直改业务表状态字段）</text>
+
+  <g transform="translate(40, 682)">
+    <rect x="0" y="0" width="308" height="62" rx="6" fill="#ffffff" stroke="#64748b"/>
+    <text x="154" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">报花单据审批（加/减/调/坏/售/内）</text>
+    <text x="154" y="42" text-anchor="middle" font-size="10.5" fill="#475569">t_flower_biz_info.status(1→2/21) + 日志表</text>
+  </g>
+  <g transform="translate(364, 682)">
+    <rect x="0" y="0" width="290" height="62" rx="6" fill="#ffffff" stroke="#64748b"/>
+    <text x="145" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">初摆预算 &amp; 自主采购 &amp; 报损</text>
+    <text x="145" y="42" text-anchor="middle" font-size="10.5" fill="#475569">PendulumBudget / SelfMining / FrmLoss 审批</text>
+  </g>
+  <g transform="translate(670, 682)">
+    <rect x="0" y="0" width="305" height="62" rx="6" fill="#ffffff" stroke="#64748b"/>
+    <text x="152" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">业务变更 &amp; 摆位调整 &amp; 退货</text>
+    <text x="152" y="42" text-anchor="middle" font-size="10.5" fill="#475569">ChangeInfo / PositionAdjustment / BackGood</text>
+  </g>
+  <g transform="translate(991, 682)">
+    <rect x="0" y="0" width="329" height="62" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="164" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">已知遗留缺口（F6 统一审批须修复）</text>
+    <text x="164" y="42" text-anchor="middle" font-size="10.2" fill="#334155">APP 待办缺 5/7/10 跳转 · listProcessId 写死报销=1</text>
+  </g>
+</svg>
